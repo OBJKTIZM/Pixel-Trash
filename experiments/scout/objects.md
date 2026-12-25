@@ -1735,3 +1735,71 @@ Ten went back: the teapot, cookie jar, dish rack, kitchen canister, casserole di
 - **Clear glass worked first time** with the Lab's notes on glass in the sheet.
 
 Scraps' coffee grounds is also a used filter: a mouldy cone heaped with grounds. This one is an open basket with a dry cake in the bottom, so both can stay.
+
+### Twenty-ninth batch: Phones, Computers and Audio (forty-eight)
+
+13,180 triangles for the forty-eight: 3,427 for the thirteen phones and radios, 5,031 for the sixteen office machines, 4,722 for the nineteen hi-fi and video things. The lineups are `models/lineup-phones-hero.png`, `lineup-computers-hero.png` and `lineup-audio-hero.png`. The sheets are `batches/phones.json`, `batches/computers.json` and `batches/audio.json`. The rotary phone, boombox and desktop tower already had models, so these three categories are whole.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| push-button phone | 299 | 219 x 116 x 215 |
+| cordless phone | 291 | 120 x 210 x 151 |
+| flip phone | 170 | 52 x 48 x 180 |
+| smartphone | 118 | 71 x 12 x 146 |
+| car phone | 320 | 88 x 121 x 235 |
+| payphone | 563 | 191 x 530 x 208 |
+| answering machine | 150 | 220 x 60 x 175 |
+| fax machine | 385 | 360 x 194 x 327 |
+| modem | 139 | 165 x 43 x 256 |
+| two-way radio | 279 | 81 x 256 x 41 |
+| CB radio | 295 | 197 x 65 x 200 |
+| pager | 118 | 75 x 20 x 52 |
+| telephone terminal box | 300 | 456 x 98 x 382 |
+| laptop | 194 | 343 x 247 x 324 |
+| computer keyboard | 258 | 455 x 40 x 165 |
+| computer mouse | 216 | 62 x 36 x 116 |
+| inkjet printer | 330 | 420 x 283 x 343 |
+| laser printer | 268 | 400 x 309 x 610 |
+| scanner | 170 | 290 x 75 x 450 |
+| photocopier | 611 | 644 x 1000 x 700 |
+| paper shredder | 257 | 354 x 437 x 223 |
+| typewriter | 632 | 379 x 220 x 350 |
+| cash register | 440 | 400 x 330 x 555 |
+| server rack | 640 | 600 x 1200 x 1013 |
+| circuit board | 200 | 300 x 35 x 210 |
+| hard drive | 140 | 147 x 29 x 102 |
+| tablet computer | 128 | 245 x 9 x 175 |
+| adding machine | 330 | 210 x 95 x 300 |
+| toner cartridge | 217 | 340 x 90 x 114 |
+| tabletop radio | 318 | 345 x 220 x 202 |
+| stereo receiver | 257 | 440 x 146 x 340 |
+| floor speaker | 252 | 478 x 850 x 355 |
+| bookshelf speaker | 218 | 238 x 360 x 223 |
+| record player | 458 | 472 x 160 x 359 |
+| vinyl record | 148 | 302 x 22 x 302 |
+| cassette tape | 140 | 100 x 12 x 89 |
+| VHS tape | 109 | 187 x 30 x 141 |
+| compact disc | 108 | 120 x 1 x 120 |
+| VCR | 189 | 430 x 95 x 371 |
+| headphones | 477 | 190 x 74 x 218 |
+| portable cassette player | 250 | 91 x 64 x 120 |
+| car speaker | 318 | 157 x 133 x 118 |
+| reel-to-reel deck | 591 | 440 x 430 x 222 |
+| cable box | 124 | 281 x 60 x 218 |
+| clock radio | 177 | 213 x 68 x 130 |
+| DVD player | 141 | 430 x 60 x 330 |
+| disc case | 128 | 208 x 190 x 125 |
+| emergency radio | 319 | 192 x 187 x 84 |
+
+Seventeen went back: the push-button phone, cordless phone, car phone, payphone, fax machine, modem, laptop, computer mouse, photocopier, floor speaker, bookshelf speaker, VHS tape, headphones (twice), portable cassette player, reel-to-reel deck, disc case and emergency radio. Boxy machines with painted keys, vents and dials mostly came right first time. Colour and wear did not:
+
+- **Yellowed plastic is greyish old paper, not orange.** Three came back orange. Naming the colour in the sheet (#b9ae93 on beige, #c4bda8 on off-white) fixed the rest.
+- **Dust is one thin, pale grey haze.** Tan dust read as sandstone, hard patches as peeling paint, and clouds as marble. Thicker at the back edge and corners, fading softly.
+- **A worn patch is only a little lighter.** Around a tenth, with no bright middle: the laptop's palm rests glowed like lamps.
+- **A missing key is a dark well.** Painted white, the gaps read as sparkles.
+- **A broken edge is thin and barely paler.** A white outline makes a crack look like a drawing.
+- **Name the raw material's colour.** Bare chipboard came back orange, which reads as rust; loose tape came back orange too, and is nearly black-brown.
+- **Battery crust and toner stay small.** Spread over a corner in hard patches, the crust read as camouflage and the toner as cow spots.
+- **Turn the side that names it to the front.** A payphone on its back was a rusty box, and an open disc case showed only its black inside.
+- **A missing part leaves its own shape.** The mouse read as a cracked stone until the lost button's hole matched the button.
+- **Soft things need thickness.** The first headphone cushions were flat rings and read as metal frames.

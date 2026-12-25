@@ -1,0 +1,223 @@
+{
+ "set": "hi-fi, video and radio things from an empty living room",
+ "notes": [
+  "Old moulded plastic yellows unevenly, most on top and on the side that faced a window, as one slow soft change of tone. It dulls and holds grey-brown grime in seams, vents and round keys. It never rusts: only steel screws, brackets, hinges and chassis do. Chrome goes grey and pits; aluminium goes dull with a chalky bloom. Yellowed means a dull, greyish old-paper tone (about #b9ae93 on beige, #c4bda8 on off-white), never orange, butter or tan, with the sides and front staying greyer. Dust is a thin pale grey haze, never tan and never over the whole top.",
+  "Keys, buttons, grilles, vents, sockets, dials' numbers and seams go in the texture, laid out as a real one has them, evenly spaced and straight, each with a soft light edge above and a dark edge below. Model only what stands out of the outline or is deep enough to throw a shadow at the judging distance.",
+  "Boxy cases are not bare boxes: give the long front and top edges a small chamfer or a rounded corner that catches the light, and keep the factory's slopes and steps in the outline.",
+  "Screens and windows are off: dark grey glass, faintly green or blue, with a soft dust haze that is thicker at the bottom edge. Opaque, no picture, no glow, no bright reflection painted in. A crack is a few hairlines running from one knocked corner or edge, never a star or a web across the whole screen.",
+  "Print is small, plain and worn: numbers, a few short words such as POWER, VOLUME, TUNING, and an invented maker's name in plain letters. No real names, logos or trademarks, and no real product's exact design.",
+  "No loose cord trailing on the ground. Where a cord belongs, it is gone, or a stub of 30 to 80 mm hangs where it was cut.",
+  "Dents and melts are smooth hollows, not folds. A broken case shows a real opening with the wall's 2 to 3 mm thickness at its pale edge, and a dim, dusty inside, not a black hole. Round knobs, cones and reels show their corners at once: 14 to 18 sides on the widest, smooth normals."
+ ],
+ "objects": [
+  {
+   "name": "tabletop radio",
+   "class": "medium",
+   "triangles": "100 to 340",
+   "texture": 1024,
+   "size": "an old wooden table radio, 330 wide, 190 deep, 220 tall",
+   "shape": "a rounded-shouldered wooden case, a cloth speaker grille behind three wooden bars, a glass tuning dial, two round knobs",
+   "colour": "dull walnut-brown veneer, tan grille cloth, cream dial",
+   "wear": "veneer lifting and greyed along the bottom, dust on top, a pale water ring stain on the top",
+   "damage": "one knob gone, a finger-sized tear in the cloth, a strip of veneer missing at one shoulder"
+  },
+  {
+   "name": "stereo receiver",
+   "class": "medium",
+   "triangles": "60 to 260",
+   "texture": 1024,
+   "size": "a stereo receiver, 440 wide, 340 deep, 145 tall",
+   "shape": "a low wide box with a brushed metal front: one large tuning knob, a row of small knobs and levers, a long dark dial window; a slotted steel cover and wooden end panels",
+   "colour": "dull silver front, dark brown wood ends, black cover",
+   "wear": "rust freckling into one band along the cover's back edge, dust on top, grime round the knobs",
+   "damage": "one knob missing, the cover dented down in the middle, one wooden end split"
+  },
+  {
+   "name": "floor speaker",
+   "class": "large",
+   "triangles": "60 to 280",
+   "texture": 1024,
+   "size": "a floor-standing speaker, 330 wide, 300 deep, 850 tall",
+   "shape": "a tall wooden box with a recessed front: a big woofer, a mid speaker and a small tweeter; its cloth grille is half off, leaning on the front",
+   "colour": "dull dark wood veneer, black front, dark grey cones",
+   "wear": "the bottom 80 mm swollen, greyed and flaking from damp, dust on top",
+   "damage": "the woofer's cone torn and pushed in, the grille frame hanging by one corner with its cloth ripped"
+  },
+  {
+   "name": "bookshelf speaker",
+   "class": "medium",
+   "triangles": "50 to 220",
+   "texture": 1024,
+   "size": "a bookshelf speaker, 220 wide, 210 deep, 360 tall",
+   "shape": "a plain box with a round woofer and a small tweeter set in the front, a round port hole, the grille missing leaving four peg holes",
+   "colour": "black ash-look vinyl, dark grey cones, a dull silver ring",
+   "wear": "vinyl peeling up from the bottom edge showing brown chipboard, dust in the cones",
+   "damage": "the tweeter's dome pushed in, one top corner crushed to swollen chipboard"
+  },
+  {
+   "name": "record player",
+   "class": "medium",
+   "triangles": "150 to 460",
+   "texture": 1024,
+   "size": "a record player, 430 wide, 350 deep, 150 tall with its lid part open",
+   "shape": "a low plinth with a round platter and rubber mat, a slim S-shaped tone arm on a round base with its counterweight, two small knobs, a smoky clear lid hinged at the back and standing half open",
+   "colour": "dull wood-look plinth, dark grey platter, smoky brown lid",
+   "wear": "dust on the mat and lid, the veneer lifting at a front corner, pitting on the metal arm",
+   "damage": "the lid cracked with a piece gone from its front corner, the tone arm swung off its rest and hanging over the edge"
+  },
+  {
+   "name": "vinyl record",
+   "class": "small",
+   "triangles": "50 to 150",
+   "texture": 1024,
+   "size": "a vinyl record, 302 mm across, 3 mm thick, warped, lying flat",
+   "shape": "a thin disc of 28 or more sides with a true round edge, a small centre hole, fine grooves in a few bands, a round paper label",
+   "colour": "dull black with a soft grey sheen, a faded dull red label",
+   "wear": "dust haze over half of it, the label water-stained and lifting at one edge",
+   "damage": "warped in two slow waves so parts of the edge lift 10 to 15 mm, one bite broken out of the rim"
+  },
+  {
+   "name": "cassette tape",
+   "class": "small",
+   "triangles": "30 to 140",
+   "texture": 512,
+   "size": "a cassette tape, 100 by 64 mm, 12 thick, lying flat",
+   "shape": "a flat case with a thicker wedge along the tape edge, two toothed hub holes as cutouts, a small window, five screws, a paper label",
+   "colour": "smoky grey clear-look plastic painted opaque, a yellowed cream label",
+   "wear": "label stained brown and curling at one corner, grime in the hubs and screw holes",
+   "damage": "a loop of thin brown tape pulled out along the open edge, lying limp in two or three soft curls; a crack across one corner"
+  },
+  {
+   "name": "VHS tape",
+   "class": "small",
+   "triangles": "24 to 120",
+   "texture": 512,
+   "size": "a video cassette, 187 by 103 mm, 25 thick, lying flat",
+   "shape": "a flat box with a hinged flap along the front edge, two round windows showing the tape reels, a stepped edge, a label in its recess",
+   "colour": "dull black plastic, a yellowed white label with handwritten-looking title lines",
+   "wear": "dust on the top, white mould haze behind one window, the label stained and peeling",
+   "damage": "the front flap broken off, the brown tape sagging out in one limp fold; one corner chipped"
+  },
+  {
+   "name": "compact disc",
+   "class": "small",
+   "triangles": "40 to 110",
+   "texture": 512,
+   "size": "a compact disc, 120 mm across, 1.2 thick, lying label side down",
+   "shape": "a thin disc of 28 or more sides, a clear ring round its 15 mm centre hole",
+   "colour": "dull silver with a faint soft rainbow sheen painted low and pale",
+   "wear": "dust haze, a wedge of fine curved scratches, a brown dried drip",
+   "damage": "a piece snapped out of the edge, one crack running from it to the centre, the silver flaked to clear in a patch at the rim"
+  },
+  {
+   "name": "VCR",
+   "class": "medium",
+   "triangles": "40 to 200",
+   "texture": 1024,
+   "size": "a video cassette recorder, 430 wide, 340 deep, 95 tall",
+   "shape": "a low wide box with a flapped cassette slot at the left, a dark display window in the middle, a row of buttons under a drop-down door at the right",
+   "colour": "dull black steel cover, dark grey plastic front",
+   "wear": "rust along the cover's lower back edge, thick dust on top, grime round the buttons",
+   "damage": "the slot's flap pushed in and crooked with a tape stuck halfway, the drop-down door gone, the cover dented"
+  },
+  {
+   "name": "headphones",
+   "class": "small",
+   "triangles": "180 to 420",
+   "texture": 512,
+   "size": "a pair of over-ear headphones lying on their side, 180 wide, 200 tall, 85 deep",
+   "shape": "a padded arched band widening over the top, two sliding metal arms, two thick round ear cups with soft ring cushions, a cord stub from one cup",
+   "colour": "dull black plastic and vinyl, grey metal arms",
+   "wear": "the vinyl cushions cracked and flaking to pale foam in one stretch each, grime on the band's inside",
+   "damage": "one ear cushion half torn away and drooping, one arm bent outward"
+  },
+  {
+   "name": "portable cassette player",
+   "class": "small",
+   "triangles": "80 to 260",
+   "texture": 512,
+   "size": "a pocket cassette player, 90 wide, 120 tall, 35 deep, lying on its back",
+   "shape": "a rounded block with a hinged cassette door with a window, a row of chunky keys along the top edge, a round volume wheel in one side, a belt clip behind",
+   "colour": "faded dull blue plastic with a grey door",
+   "wear": "paint worn to pale plastic at the corners, dirt round the keys, green-white crust weeping from the battery door",
+   "damage": "the cassette door sprung open and hanging crooked, one key missing"
+  },
+  {
+   "name": "car speaker",
+   "class": "small",
+   "triangles": "120 to 320",
+   "texture": 512,
+   "size": "a round car speaker, 165 across, 70 deep, lying tilted on its magnet",
+   "shape": "a stamped steel basket with four windows, a wide shallow cone with a foam ring and a round dust cap, a heavy round magnet behind, four mounting ears",
+   "colour": "dull black steel, dark grey paper cone, grey magnet",
+   "wear": "rust on the basket's rim and ears and round the magnet's plate, dust in the cone",
+   "damage": "the foam ring rotted away along a third of the edge, the cone torn there and sagging, the dust cap pushed in"
+  },
+  {
+   "name": "reel-to-reel deck",
+   "class": "medium",
+   "triangles": "240 to 600",
+   "texture": 1024,
+   "size": "a reel-to-reel tape deck, 440 wide, 210 deep, 430 tall, standing up",
+   "shape": "an upright box with two large three-spoked open reels on its face, a head block between and below them, two level meters, a row of levers and knobs, wooden sides",
+   "colour": "brushed dull aluminium face, dull walnut sides, one grey metal reel and one smoky plastic",
+   "wear": "dust on every ledge, chalky bloom along the face's bottom, the wood greyed at the foot",
+   "damage": "one reel cracked with a spoke gone, brown tape spilling from it in two or three limp loops over the front"
+  },
+  {
+   "name": "cable box",
+   "class": "small",
+   "triangles": "30 to 130",
+   "texture": 512,
+   "size": "a cable television box, 280 wide, 200 deep, 60 tall",
+   "shape": "a flat box with a slightly sloped front, a small dark number window, a few buttons, vents on top, sockets behind",
+   "colour": "dull dark brown-grey plastic front, black steel cover",
+   "wear": "dust in the vents, a sticky tape mark on top holding dirt, rust along one back edge",
+   "damage": "the front panel popped loose at one end and standing away from the body, a corner cracked"
+  },
+  {
+   "name": "clock radio",
+   "class": "small",
+   "triangles": "50 to 180",
+   "texture": 512,
+   "size": "a bedside clock radio, 210 wide, 130 deep, 65 tall",
+   "shape": "a low box with rounded edges and a sloped dark front window with dead number segments just visible, a large snooze bar and small buttons on top, a round tuning wheel at the side",
+   "colour": "dull wood-look top with black plastic",
+   "wear": "dust on top, the wood-look film scratched and lifting at one corner, grime round the snooze bar",
+   "damage": "the window cracked from one end, the battery door gone and green-white crust round its bay"
+  },
+  {
+   "name": "DVD player",
+   "class": "medium",
+   "triangles": "40 to 180",
+   "texture": 1024,
+   "size": "a slim DVD player, 430 wide, 240 deep, 50 tall",
+   "shape": "a thin wide box with a disc tray stuck half out, a small display window, three or four buttons",
+   "colour": "dull silver front, grey steel cover",
+   "wear": "rust freckling into one band along the cover's front edge, dust on top and in the tray",
+   "damage": "the tray stuck out and drooping with a scratched disc lying in it, the cover bent up at one back corner"
+  },
+  {
+   "name": "disc case",
+   "class": "small",
+   "triangles": "24 to 130",
+   "texture": 512,
+   "size": "a DVD case standing open like a book, 190 tall, 135 wide per side, 14 thick, opened about 100 degrees",
+   "shape": "two thin rounded panels joined by a flat spine, a raised round hub inside the right side, two clips inside the left, a paper sleeve behind a cloudy clear film outside",
+   "colour": "dull black plastic, the sleeve faded blue-grey with an invented film title",
+   "wear": "the sleeve sun-bleached and water-stained along the bottom, dust and fingerprints on the film",
+   "damage": "the film split and curling at one edge with the paper wrinkled there, the spine cracked, one corner broken off"
+  },
+  {
+   "name": "emergency radio",
+   "class": "small",
+   "triangles": "120 to 320",
+   "texture": 512,
+   "size": "a wind-up emergency radio, 190 wide, 80 deep, 130 tall, 190 with its aerial part out",
+   "shape": "a chunky rounded body with a carry handle on top, a torch lens in one end, a tuning dial and speaker grille on the front, a folding crank on the back or side, a small dark solar panel on top",
+   "colour": "faded dull red plastic, dark grey ends",
+   "wear": "red bleached pinkish-brown on top, mud dried along the bottom, dust on the solar panel",
+   "damage": "the crank snapped off short, the aerial bent halfway, the torch lens cracked"
+  }
+ ]
+}

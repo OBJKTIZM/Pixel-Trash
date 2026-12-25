@@ -1,0 +1,157 @@
+{
+ "set": "old telephones and radio sets left behind in houses, offices and cars",
+ "notes": [
+  "Old moulded plastic yellows unevenly, most on top and on the side that faced a window, as one slow soft change of tone. It dulls and holds grey-brown grime in seams, vents and round keys. It never rusts: only steel screws, brackets, hinges and chassis do. Chrome goes grey and pits; aluminium goes dull with a chalky bloom. Yellowed means a dull, greyish old-paper tone (about #b9ae93 on beige, #c4bda8 on off-white), never orange, butter or tan, with the sides and front staying greyer. Dust is a thin pale grey haze, never tan and never over the whole top.",
+  "Keys, buttons, grilles, vents, sockets, dials' numbers and seams go in the texture, laid out as a real one has them, evenly spaced and straight, each with a soft light edge above and a dark edge below. Model only what stands out of the outline or is deep enough to throw a shadow at the judging distance.",
+  "Boxy cases are not bare boxes: give the long front and top edges a small chamfer or a rounded corner that catches the light, and keep the factory's slopes and steps in the outline.",
+  "Screens and windows are off: dark grey glass, faintly green or blue, with a soft dust haze that is thicker at the bottom edge. Opaque, no picture, no glow, no bright reflection painted in. A crack is a few hairlines running from one knocked corner or edge, never a star or a web across the whole screen.",
+  "Print is small, plain and worn: numbers, a few short words such as POWER, VOLUME, TUNING, and an invented maker's name in plain letters. No real names, logos or trademarks, and no real product's exact design.",
+  "No loose cord trailing on the ground. Where a cord belongs, it is gone, or a stub of 30 to 80 mm hangs where it was cut.",
+  "Dents and melts are smooth hollows, not folds. A broken case shows a real opening with the wall's 2 to 3 mm thickness at its pale edge, and a dim, dusty inside, not a black hole. Round knobs, cones and reels show their corners at once: 14 to 18 sides on the widest, smooth normals."
+ ],
+ "objects": [
+  {
+   "name": "push-button phone",
+   "class": "small",
+   "triangles": "100 to 300",
+   "texture": 512,
+   "size": "a desk telephone with push buttons, 215 deep, 200 wide, 110 tall with the handset on",
+   "shape": "a low wedge body sloping to the front, a cradle across the top, a chunky handset lying in it with full rounded ends; twelve keys in a 3 by 4 block on the slope",
+   "colour": "faded beige plastic, pale grey keys with dark numbers",
+   "wear": "grime round the keys and along the seam, yellowing across the top, dust in the cradle",
+   "damage": "the handset knocked a little askew in its cradle, one key missing leaving a dark square, a chip off one front corner"
+  },
+  {
+   "name": "cordless phone",
+   "class": "small",
+   "triangles": "120 to 300",
+   "texture": 512,
+   "size": "a cordless handset standing in its charging base, 120 wide, 150 deep, 210 tall with its short aerial",
+   "shape": "a slim curved handset leaning back in a wedge-shaped base; a stubby aerial at the handset's top, a small dark display above its keys",
+   "colour": "dull charcoal-grey handset and base, pale worn keys",
+   "wear": "dust thick on the base's top, greenish crust on the charging contacts, the key numbers half rubbed away",
+   "damage": "the battery cover gone from the handset's back, showing the empty bay; the aerial's tip bent"
+  },
+  {
+   "name": "flip phone",
+   "class": "small",
+   "triangles": "60 to 180",
+   "texture": 512,
+   "size": "a flip phone lying open on its back, 95 long folded, 48 wide, 185 long open",
+   "shape": "two slim rounded halves joined by a round hinge barrel, the upper one raised about 20 degrees; a screen in the upper, a keypad and round direction key in the lower",
+   "colour": "dull silver-grey case, dark inner face",
+   "wear": "paint rubbed to dark plastic at the corners and hinge, grime between the keys",
+   "damage": "the screen cracked from one corner, the hinge sprung on one side so the upper half sits twisted"
+  },
+  {
+   "name": "smartphone",
+   "class": "small",
+   "triangles": "24 to 120",
+   "texture": 512,
+   "size": "a smartphone lying face up, 146 by 71 mm, 8 mm thick, slightly bent",
+   "shape": "a thin slab with rounded corners, a flat glass front with a thin dark rim, a camera bump on the back",
+   "colour": "black glass, dull grey metal rim",
+   "wear": "dried brown film across the lower third of the glass, dirt packed in the ports and seams",
+   "damage": "cracks fanning from one bottom corner with that corner's glass gone, the slab bowed a few millimetres along its length"
+  },
+  {
+   "name": "car phone",
+   "class": "small",
+   "triangles": "120 to 320",
+   "texture": 512,
+   "size": "a bag-style car telephone's handset on its cradle and base, 230 long, 90 wide, 120 tall",
+   "shape": "a long blocky handset with a keypad and a thin display on its inner face, lying in a deep cradle on a swivel stalk with a square mounting foot",
+   "colour": "faded black plastic, pale grey keys",
+   "wear": "sun-greyed top, dust in the cradle, rust on the foot's four screws",
+   "damage": "the coiled cord torn off to a stub at the handset's end, the cradle's one side lip snapped off"
+  },
+  {
+   "name": "payphone",
+   "class": "large",
+   "triangles": "200 to 600",
+   "texture": 1024,
+   "size": "a wall payphone, 190 wide, 530 tall, 190 deep with its handset, standing upright on its flat bottom, torn from its wall",
+   "shape": "a tall heavy steel box, its upper part stepped back; a handset hanging in a side cradle on an armoured cord, a 3 by 4 metal keypad, a coin slot at the top, a coin-return flap below",
+   "colour": "dull black enamel face with worn steel edges, stainless keypad",
+   "wear": "rust along the bottom edge and round the lock, the keys polished in the middle, a sticker's torn remains on one side",
+   "damage": "the coin box door pried open and bent, its compartment empty; the armoured cord cut 80 mm below the handset"
+  },
+  {
+   "name": "answering machine",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "a cassette answering machine, 220 wide, 160 deep, 50 tall",
+   "shape": "a low wedge box with a clear-windowed cassette lid at the left, a row of flat buttons along the front, a square speaker grille at the right",
+   "colour": "dark brown-grey plastic with a wood-look strip",
+   "wear": "dust on the top, grime round the buttons, the wood-look strip lifting at one end",
+   "damage": "the cassette lid open and hanging from one hinge, one button sunk in"
+  },
+  {
+   "name": "fax machine",
+   "class": "medium",
+   "triangles": "120 to 400",
+   "texture": 1024,
+   "size": "an office fax machine, 360 wide, 300 deep, 130 tall, 190 with its paper tray",
+   "shape": "a low sloping body with a paper slot across the back and a wire or plastic tray rising from it, a handset in a cradle at the left side, a keypad and a narrow display at the right",
+   "colour": "yellowed off-white plastic, dark grey handset",
+   "wear": "strong yellowing on top, a brown damp tide line up one side, dust in the slot",
+   "damage": "a curled, browned sheet still jammed half out of the front slot; the paper tray snapped off at one side"
+  },
+  {
+   "name": "modem",
+   "class": "small",
+   "triangles": "40 to 140",
+   "texture": 512,
+   "size": "a desktop telephone modem, 165 wide, 240 deep, 40 tall",
+   "shape": "a flat box with a row of small round lamps along its dark front strip, slots along both sides, sockets at the back",
+   "colour": "dull beige plastic, dark smoky front strip",
+   "wear": "yellowing on top with one paler clean square where something stood on it, dust in the slots",
+   "damage": "one front corner crushed and split, the lid sprung up a few millimetres along that side"
+  },
+  {
+   "name": "two-way radio",
+   "class": "small",
+   "triangles": "100 to 280",
+   "texture": 512,
+   "size": "a handheld two-way radio standing up, 60 wide, 38 deep, 260 tall with its aerial",
+   "shape": "a thick block with rounded edges, a stubby rubber aerial and two round knobs on top, a talk button on the side, a round-hole speaker grille on the front",
+   "colour": "dull black plastic, a faded dull yellow band",
+   "wear": "grey sun-fade on the front, mud dried in the grille and round the knobs, green crust at the battery contacts",
+   "damage": "the aerial bent and its rubber split, the belt clip snapped off leaving its two screw holes"
+  },
+  {
+   "name": "CB radio",
+   "class": "small",
+   "triangles": "100 to 300",
+   "texture": 512,
+   "size": "a car CB radio with its microphone, 185 wide, 200 deep, 60 tall",
+   "shape": "a low steel box with a dark front, a big round channel knob with its window, two small knobs and a meter; its hand microphone hangs on a clip at the left side, with a talk bar",
+   "colour": "dull black steel case, brushed grey front plate",
+   "wear": "rust along the case's edges and bottom, dust on top, grime round the knobs",
+   "damage": "one small knob gone showing its bare metal shaft, the mounting bracket bent up on one side"
+  },
+  {
+   "name": "pager",
+   "class": "small",
+   "triangles": "30 to 120",
+   "texture": 256,
+   "size": "a belt pager lying on its clip, 75 wide, 52 deep, 20 tall",
+   "shape": "a small thick block with rounded corners, a narrow display window along the top edge, three small buttons, a spring clip on the back",
+   "colour": "scuffed black plastic, grey buttons",
+   "wear": "edges worn shiny-grey, grime in the seam and round the buttons",
+   "damage": "the window cracked across one end, the battery door gone showing the empty round-ended bay"
+  },
+  {
+   "name": "telephone terminal box",
+   "class": "medium",
+   "triangles": "80 to 300",
+   "texture": 1024,
+   "size": "a wall telephone terminal box, 230 wide, 330 tall, 90 deep, lying on its back",
+   "shape": "a shallow metal box with a hinged door hanging open, inside a board with two columns of brass screw posts and a neat fan of thin cut wires in dull colours; a cable stub enters at the bottom",
+   "colour": "dull grey-green painted steel",
+   "wear": "rust along the bottom edge and hinge and weeping from the door's lip, green on the brass posts",
+   "damage": "the door bent and twisted on one hinge, most of the wires cut and frayed"
+  }
+ ]
+}

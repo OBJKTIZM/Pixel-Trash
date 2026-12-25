@@ -13588,5 +13588,1354 @@
       169
     ],
     "errors": []
+  },
+  "cordless phone": {
+    "level": "bare",
+    "object": "cordless phone",
+    "from": "cordless-phone/model.js",
+    "class": "small",
+    "triangles": 291,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      120,
+      210,
+      151
+    ],
+    "errors": []
+  },
+  "answering machine": {
+    "level": "bare",
+    "object": "answering machine",
+    "from": "answering-machine/model.js",
+    "class": "small",
+    "triangles": 150,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      220,
+      60,
+      175
+    ],
+    "errors": []
+  },
+  "pager": {
+    "level": "bare",
+    "object": "pager",
+    "from": "pager/model.js",
+    "class": "small",
+    "triangles": 118,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      20,
+      52
+    ],
+    "errors": []
+  },
+  "two-way radio": {
+    "level": "bare",
+    "object": "two-way radio",
+    "from": "two-way-radio/model.js",
+    "class": "small",
+    "triangles": 279,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      81,
+      256,
+      41
+    ],
+    "errors": []
+  },
+  "flip phone": {
+    "level": "bare",
+    "object": "flip phone",
+    "from": "flip-phone/model.js",
+    "class": "small",
+    "triangles": 170,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      52,
+      48,
+      180
+    ],
+    "errors": []
+  },
+  "CB radio": {
+    "level": "bare",
+    "object": "CB radio",
+    "from": "cb-radio/model.js",
+    "class": "small",
+    "triangles": 295,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      197,
+      65,
+      200
+    ],
+    "errors": []
+  },
+  "car phone": {
+    "level": "bare",
+    "object": "car phone",
+    "from": "car-phone/model.js",
+    "class": "small",
+    "triangles": 320,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      88,
+      121,
+      235
+    ],
+    "errors": []
+  },
+  "smartphone": {
+    "level": "bare",
+    "object": "smartphone",
+    "from": "smartphone/model.js",
+    "class": "small",
+    "triangles": 118,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      71,
+      12,
+      146
+    ],
+    "errors": []
+  },
+  "push-button phone": {
+    "level": "bare",
+    "object": "push-button phone",
+    "from": "push-button-phone/model.js",
+    "class": "small",
+    "triangles": 299,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      219,
+      116,
+      215
+    ],
+    "errors": []
+  },
+  "modem": {
+    "level": "bare",
+    "object": "modem",
+    "from": "modem/model.js",
+    "class": "small",
+    "triangles": 139,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      165,
+      43,
+      256
+    ],
+    "errors": []
+  },
+  "payphone": {
+    "level": "bare",
+    "object": "payphone",
+    "from": "payphone/model.js",
+    "class": "large",
+    "triangles": 563,
+    "meshes": 3,
+    "draws": 8,
+    "materials": [
+      "enamel",
+      "steel",
+      "inside"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      191,
+      530,
+      208
+    ],
+    "errors": []
+  },
+  "telephone terminal box": {
+    "level": "bare",
+    "object": "telephone terminal box",
+    "from": "telephone-terminal-box/model.js",
+    "class": "medium",
+    "triangles": 300,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "painted steel",
+      "brass"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      456,
+      98,
+      382
+    ],
+    "errors": []
+  },
+  "fax machine": {
+    "level": "bare",
+    "object": "fax machine",
+    "from": "fax-machine/model.js",
+    "class": "medium",
+    "triangles": 385,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      360,
+      194,
+      327
+    ],
+    "errors": []
+  },
+  "laptop": {
+    "level": "bare",
+    "object": "laptop",
+    "from": "laptop/model.js",
+    "class": "medium",
+    "triangles": 194,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      343,
+      247,
+      324
+    ],
+    "errors": []
+  },
+  "scanner": {
+    "level": "bare",
+    "object": "scanner",
+    "from": "scanner/model.js",
+    "class": "medium",
+    "triangles": 170,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      290,
+      75,
+      450
+    ],
+    "errors": []
+  },
+  "paper shredder": {
+    "level": "bare",
+    "object": "paper shredder",
+    "from": "paper-shredder/model.js",
+    "class": "medium",
+    "triangles": 257,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      354,
+      437,
+      223
+    ],
+    "errors": []
+  },
+  "computer mouse": {
+    "level": "bare",
+    "object": "computer mouse",
+    "from": "computer-mouse/model.js",
+    "class": "small",
+    "triangles": 216,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      62,
+      36,
+      116
+    ],
+    "errors": []
+  },
+  "inkjet printer": {
+    "level": "bare",
+    "object": "inkjet printer",
+    "from": "inkjet-printer/model.js",
+    "class": "medium",
+    "triangles": 330,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      420,
+      283,
+      343
+    ],
+    "errors": []
+  },
+  "typewriter": {
+    "level": "bare",
+    "object": "typewriter",
+    "from": "typewriter/model.js",
+    "class": "medium",
+    "triangles": 632,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "enamel",
+      "keys",
+      "arms",
+      "rubber",
+      "type_steel",
+      "steel",
+      "sheet_enamel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      379,
+      220,
+      350
+    ],
+    "errors": []
+  },
+  "server rack": {
+    "level": "bare",
+    "object": "server rack",
+    "from": "server-rack/model.js",
+    "class": "large",
+    "triangles": 640,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "rack_paint",
+      "rack_sheet"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      600,
+      1200,
+      1013
+    ],
+    "errors": []
+  },
+  "photocopier": {
+    "level": "bare",
+    "object": "photocopier",
+    "from": "photocopier/model.js",
+    "class": "large",
+    "triangles": 611,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "copier"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      644,
+      1000,
+      700
+    ],
+    "errors": []
+  },
+  "cash register": {
+    "level": "bare",
+    "object": "cash register",
+    "from": "cash-register/model.js",
+    "class": "medium",
+    "triangles": 440,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      400,
+      330,
+      555
+    ],
+    "errors": []
+  },
+  "laser printer": {
+    "level": "bare",
+    "object": "laser printer",
+    "from": "laser-printer/model.js",
+    "class": "medium",
+    "triangles": 268,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      400,
+      309,
+      610
+    ],
+    "errors": []
+  },
+  "tablet computer": {
+    "level": "bare",
+    "object": "tablet computer",
+    "from": "tablet-computer/model.js",
+    "class": "small",
+    "triangles": 128,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      245,
+      9,
+      175
+    ],
+    "errors": []
+  },
+  "computer keyboard": {
+    "level": "bare",
+    "object": "computer keyboard",
+    "from": "computer-keyboard/model.js",
+    "class": "medium",
+    "triangles": 258,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      455,
+      40,
+      165
+    ],
+    "errors": []
+  },
+  "circuit board": {
+    "level": "bare",
+    "object": "circuit board",
+    "from": "circuit-board/model.js",
+    "class": "small",
+    "triangles": 200,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      35,
+      210
+    ],
+    "errors": []
+  },
+  "hard drive": {
+    "level": "bare",
+    "object": "hard drive",
+    "from": "hard-drive/model.js",
+    "class": "small",
+    "triangles": 140,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "metal",
+      "platter",
+      "paper"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      147,
+      29,
+      102
+    ],
+    "errors": []
+  },
+  "adding machine": {
+    "level": "bare",
+    "object": "adding machine",
+    "from": "adding-machine/model.js",
+    "class": "small",
+    "triangles": 330,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      210,
+      95,
+      300
+    ],
+    "errors": []
+  },
+  "toner cartridge": {
+    "level": "bare",
+    "object": "toner cartridge",
+    "from": "toner-cartridge/model.js",
+    "class": "small",
+    "triangles": 217,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      340,
+      90,
+      114
+    ],
+    "errors": []
+  },
+  "tabletop radio": {
+    "level": "bare",
+    "object": "tabletop radio",
+    "from": "tabletop-radio/model.js",
+    "class": "medium",
+    "triangles": 318,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      345,
+      220,
+      202
+    ],
+    "errors": []
+  },
+  "stereo receiver": {
+    "level": "bare",
+    "object": "stereo receiver",
+    "from": "stereo-receiver/model.js",
+    "class": "medium",
+    "triangles": 257,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "wood_and_steel",
+      "brushed_metal"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      440,
+      146,
+      340
+    ],
+    "errors": []
+  },
+  "compact disc": {
+    "level": "bare",
+    "object": "compact disc",
+    "from": "compact-disc/model.js",
+    "class": "small",
+    "triangles": 108,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      120,
+      1,
+      120
+    ],
+    "errors": []
+  },
+  "vinyl record": {
+    "level": "bare",
+    "object": "vinyl record",
+    "from": "vinyl-record/model.js",
+    "class": "small",
+    "triangles": 148,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "vinyl",
+      "label paper"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      302,
+      22,
+      302
+    ],
+    "errors": []
+  },
+  "bookshelf speaker": {
+    "level": "bare",
+    "object": "bookshelf speaker",
+    "from": "bookshelf-speaker/model.js",
+    "class": "medium",
+    "triangles": 218,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      238,
+      360,
+      223
+    ],
+    "errors": []
+  },
+  "floor speaker": {
+    "level": "bare",
+    "object": "floor speaker",
+    "from": "floor-speaker/model.js",
+    "class": "large",
+    "triangles": 252,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      478,
+      850,
+      355
+    ],
+    "errors": []
+  },
+  "VHS tape": {
+    "level": "bare",
+    "object": "VHS tape",
+    "from": "vhs-tape/model.js",
+    "class": "small",
+    "triangles": 109,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "plastic",
+      "paper",
+      "tape"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      187,
+      30,
+      141
+    ],
+    "errors": []
+  },
+  "record player": {
+    "level": "bare",
+    "object": "record player",
+    "from": "record-player/model.js",
+    "class": "medium",
+    "triangles": 458,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      472,
+      160,
+      359
+    ],
+    "errors": []
+  },
+  "VCR": {
+    "level": "bare",
+    "object": "VCR",
+    "from": "vcr/model.js",
+    "class": "medium",
+    "triangles": 189,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      430,
+      95,
+      371
+    ],
+    "errors": []
+  },
+  "headphones": {
+    "level": "bare",
+    "object": "headphones",
+    "from": "headphones/model.js",
+    "class": "small",
+    "triangles": 477,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      190,
+      74,
+      218
+    ],
+    "errors": []
+  },
+  "portable cassette player": {
+    "level": "bare",
+    "object": "portable cassette player",
+    "from": "portable-cassette-player/model.js",
+    "class": "small",
+    "triangles": 250,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      91,
+      64,
+      120
+    ],
+    "errors": []
+  },
+  "car speaker": {
+    "level": "bare",
+    "object": "car speaker",
+    "from": "car-speaker/model.js",
+    "class": "small",
+    "triangles": 318,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "steel",
+      "matte"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      157,
+      133,
+      118
+    ],
+    "errors": []
+  },
+  "cable box": {
+    "level": "bare",
+    "object": "cable box",
+    "from": "cable-box/model.js",
+    "class": "small",
+    "triangles": 124,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      281,
+      60,
+      218
+    ],
+    "errors": []
+  },
+  "DVD player": {
+    "level": "bare",
+    "object": "DVD player",
+    "from": "dvd-player/model.js",
+    "class": "medium",
+    "triangles": 141,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      430,
+      60,
+      330
+    ],
+    "errors": []
+  },
+  "clock radio": {
+    "level": "bare",
+    "object": "clock radio",
+    "from": "clock-radio/model.js",
+    "class": "small",
+    "triangles": 177,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "film"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      213,
+      68,
+      130
+    ],
+    "errors": []
+  },
+  "cassette tape": {
+    "level": "bare",
+    "object": "cassette tape",
+    "from": "cassette-tape/model.js",
+    "class": "small",
+    "triangles": 140,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "shell",
+      "paper",
+      "tape_film"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      100,
+      12,
+      89
+    ],
+    "errors": []
+  },
+  "disc case": {
+    "level": "bare",
+    "object": "disc case",
+    "from": "disc-case/model.js",
+    "class": "small",
+    "triangles": 128,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      208,
+      190,
+      125
+    ],
+    "errors": []
+  },
+  "reel-to-reel deck": {
+    "level": "bare",
+    "object": "reel-to-reel deck",
+    "from": "reel-to-reel-deck/model.js",
+    "class": "medium",
+    "triangles": 591,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      440,
+      430,
+      222
+    ],
+    "errors": []
+  },
+  "emergency radio": {
+    "level": "bare",
+    "object": "emergency radio",
+    "from": "emergency-radio/model.js",
+    "class": "small",
+    "triangles": 319,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "radio"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      192,
+      187,
+      84
+    ],
+    "errors": []
   }
 }

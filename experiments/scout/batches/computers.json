@@ -1,0 +1,190 @@
+{
+ "set": "computers and office machines from an empty office",
+ "notes": [
+  "Old moulded plastic yellows unevenly, most on top and on the side that faced a window, as one slow soft change of tone. It dulls and holds grey-brown grime in seams, vents and round keys. It never rusts: only steel screws, brackets, hinges and chassis do. Chrome goes grey and pits; aluminium goes dull with a chalky bloom. Yellowed means a dull, greyish old-paper tone (about #b9ae93 on beige, #c4bda8 on off-white), never orange, butter or tan, with the sides and front staying greyer. Dust is a thin pale grey haze, never tan and never over the whole top.",
+  "Keys, buttons, grilles, vents, sockets, dials' numbers and seams go in the texture, laid out as a real one has them, evenly spaced and straight, each with a soft light edge above and a dark edge below. Model only what stands out of the outline or is deep enough to throw a shadow at the judging distance.",
+  "Boxy cases are not bare boxes: give the long front and top edges a small chamfer or a rounded corner that catches the light, and keep the factory's slopes and steps in the outline.",
+  "Screens and windows are off: dark grey glass, faintly green or blue, with a soft dust haze that is thicker at the bottom edge. Opaque, no picture, no glow, no bright reflection painted in. A crack is a few hairlines running from one knocked corner or edge, never a star or a web across the whole screen.",
+  "Print is small, plain and worn: numbers, a few short words such as POWER, VOLUME, TUNING, and an invented maker's name in plain letters. No real names, logos or trademarks, and no real product's exact design.",
+  "No loose cord trailing on the ground. Where a cord belongs, it is gone, or a stub of 30 to 80 mm hangs where it was cut.",
+  "Dents and melts are smooth hollows, not folds. A broken case shows a real opening with the wall's 2 to 3 mm thickness at its pale edge, and a dim, dusty inside, not a black hole. Round knobs, cones and reels show their corners at once: 14 to 18 sides on the widest, smooth normals."
+ ],
+ "objects": [
+  {
+   "name": "laptop",
+   "class": "medium",
+   "triangles": "60 to 200",
+   "texture": 1024,
+   "size": "an old laptop standing open, 330 wide, 240 deep, 25 thick folded; the screen leans back about 20 degrees",
+   "shape": "two thin rounded slabs on a pair of round hinges; a full keyboard and a square touchpad in the base, a screen in a wide frame in the lid",
+   "colour": "dull dark grey plastic",
+   "wear": "palm rests worn paler and greasy, dust between the keys, dried brown splash at one side of the keyboard",
+   "damage": "the screen's lower corner cracked, three keys missing, one hinge cover broken so the screen sits crooked"
+  },
+  {
+   "name": "computer keyboard",
+   "class": "medium",
+   "triangles": "60 to 260",
+   "texture": 1024,
+   "size": "a full desktop keyboard, 455 wide, 165 deep, 38 tall at the back",
+   "shape": "a wedge-shaped case with the keys as stepped, sloped rows: main block, arrow keys and number pad, each block a raised body with the single keys painted in",
+   "colour": "yellowed beige case, pale grey keys, a few darker",
+   "wear": "grime between the keys and along the front, uneven yellowing, one brown dried spill over the number pad",
+   "damage": "about five keys gone, showing small dark square stems; one back foot snapped so it rests twisted"
+  },
+  {
+   "name": "computer mouse",
+   "class": "small",
+   "triangles": "60 to 180",
+   "texture": 256,
+   "size": "a two-button ball mouse, 62 wide, 105 long, 36 tall",
+   "shape": "a smooth rounded wedge, high at the palm and low at the buttons, a groove between two buttons, a short cord stub at the nose",
+   "colour": "yellowed beige plastic",
+   "wear": "greasy grey film where the fingers and palm rested, grime in the groove",
+   "damage": "one button snapped off, showing the hollow and a small green board under it"
+  },
+  {
+   "name": "inkjet printer",
+   "class": "medium",
+   "triangles": "120 to 360",
+   "texture": 1024,
+   "size": "a home inkjet printer, 420 wide, 300 deep, 170 tall, 280 with its paper support up",
+   "shape": "a low rounded box with a hinged top cover, an upright paper support at the back, an open front mouth with a catch tray stuck out",
+   "colour": "faded pale grey plastic, dark grey front",
+   "wear": "ink stains in dull black, blue and magenta dried round the front mouth, dust on top",
+   "damage": "the top cover hanging open and off one hinge, the carriage rail visible inside; the catch tray cracked"
+  },
+  {
+   "name": "laser printer",
+   "class": "medium",
+   "triangles": "80 to 280",
+   "texture": 1024,
+   "size": "an office laser printer, 400 wide, 430 deep, 300 tall",
+   "shape": "a tall squared box with a curved output well scooped into its top, a paper cassette drawer in the base, a front door with a finger grip, a small control strip at the right",
+   "colour": "yellowed off-white plastic, mid grey drawer",
+   "wear": "yellowing on the top and one side, black toner dust smudged round the front door, vents clogged grey",
+   "damage": "the front door open and tilted on one hinge, the paper drawer pulled halfway out and empty"
+  },
+  {
+   "name": "scanner",
+   "class": "medium",
+   "triangles": "50 to 180",
+   "texture": 1024,
+   "size": "a flatbed scanner, 290 wide, 450 deep, 70 tall, its lid propped a little open",
+   "shape": "a flat box with a thin lid hinged at the back, a sheet of glass in a frame under it, a small button strip in front",
+   "colour": "dull pale grey plastic, dark glass",
+   "wear": "dust and a tide line on the glass, yellowing on the lid",
+   "damage": "the lid twisted up at one front corner, the glass broken across that corner with the pale edge showing and the lamp bar dim beneath"
+  },
+  {
+   "name": "photocopier",
+   "class": "large",
+   "triangles": "200 to 640",
+   "texture": 1024,
+   "size": "an office photocopier, 620 wide, 640 deep, 1,000 tall",
+   "shape": "a tall square cabinet on four castors: two paper drawers below, a front door, an output shelf at the left side, a control panel at the right of the top, and a thick document lid",
+   "colour": "yellowed off-white panels, dark grey base and panel",
+   "wear": "brown damp tide line and rust round the base, dust on the lid, black toner smudges round the door",
+   "damage": "the front door hanging open on its lower hinge with rollers dim inside, one drawer missing leaving its bay"
+  },
+  {
+   "name": "paper shredder",
+   "class": "medium",
+   "triangles": "80 to 260",
+   "texture": 1024,
+   "size": "a paper shredder on its waste bin, 330 wide, 200 deep, 420 tall",
+   "shape": "a tapering bin with a heavy flat head sitting across it, a long narrow slot in the head, pale paper strips showing through a window in the bin and poking up at the slot",
+   "colour": "dull black head, dark grey bin",
+   "wear": "dust on the head, paper crumbs and damp-browned strips in the bin",
+   "damage": "the bin cracked down one corner with strips pushing limply out, the head sitting crooked"
+  },
+  {
+   "name": "typewriter",
+   "class": "medium",
+   "triangles": "240 to 640",
+   "texture": 1024,
+   "size": "an old manual typewriter, 370 wide, 350 deep, 220 tall",
+   "shape": "a sloped steel body with rounded shoulders, four stepped rows of round keys on thin arms, a fan-shaped opening showing the type bars, a long roller across the back with round end knobs and a carriage lever at the left",
+   "colour": "dull dark green enamel, black roller, off-white key tops",
+   "wear": "rust on the bars, lever and lower edge, enamel worn to steel at the front corners, dust in the key well",
+   "damage": "several type bars jammed up together, two key tops gone, the carriage slid far to one side"
+  },
+  {
+   "name": "cash register",
+   "class": "medium",
+   "triangles": "200 to 560",
+   "texture": 1024,
+   "size": "an electronic shop cash register, 400 wide, 420 deep, 330 tall with its customer display",
+   "shape": "a wide flat cash drawer as the base, a sloped keyboard body on it, a raised pod with a dark number window, a receipt slot with a clear cover",
+   "colour": "yellowed beige body, dark brown drawer and windows, a few dull red and blue keys",
+   "wear": "grime over the most-used keys, yellowing on top, rust along the drawer's edge",
+   "damage": "the drawer forced open 120 mm, its lip bent, the coin cups empty; one key block corner broken off"
+  },
+  {
+   "name": "server rack",
+   "class": "large",
+   "triangles": "200 to 640",
+   "texture": 1024,
+   "size": "an open server rack, 600 wide, 800 deep, 1,200 tall",
+   "shape": "four upright posts with rows of square holes, a top and base frame, side panels missing; five or six flat machines slid in at uneven depths, their fronts with small drive doors and vents",
+   "colour": "dull black steel, dark grey and faded silver fronts",
+   "wear": "thick dust on every top face, rust at the base frame and the lowest machine, a tide line on the bottom two",
+   "damage": "one machine half pulled out and tilted, a few slots empty, a front handle bent, a bundle of cut cables hanging limp at the back"
+  },
+  {
+   "name": "circuit board",
+   "class": "small",
+   "triangles": "40 to 200",
+   "texture": 1024,
+   "size": "a bare circuit board, 300 by 210 mm, 35 tall over its largest part, lying flat",
+   "shape": "a thin board with rounded notches and holes, a finned metal heat block, a row of upright slots, a stack of sockets along one edge, a few round capacitors; the small chips and traces painted",
+   "colour": "dull dark green board, black slots, grey metal",
+   "wear": "dust and grey fluff in the fins, white-green crust round the battery and sockets, brown scorch by one part",
+   "damage": "one corner snapped off along a ragged line showing pale fibre, two capacitors swollen"
+  },
+  {
+   "name": "hard drive",
+   "class": "small",
+   "triangles": "30 to 140",
+   "texture": 512,
+   "size": "a desktop hard drive, 147 long, 102 wide, 26 tall",
+   "shape": "a thick metal slab with a stepped, shaped lid, six screws, a label in the middle, sockets at one end and a green board underneath",
+   "colour": "dull grey cast aluminium, steel lid, a yellowed white label",
+   "wear": "white chalky bloom on the cast sides, tea-brown stains at the screws, the label peeling and stained",
+   "damage": "the lid pried up at one corner showing the shiny disc's edge dimly beneath, one screw gone"
+  },
+  {
+   "name": "tablet computer",
+   "class": "small",
+   "triangles": "24 to 130",
+   "texture": 512,
+   "size": "a tablet computer lying face up, 245 by 175 mm, 9 mm thick",
+   "shape": "a thin slab with rounded corners, a dark glass front with a broad black border and one round button",
+   "colour": "black glass, dull silver metal back and rim",
+   "wear": "dried mud film along one short side, dust haze, scuffed rim",
+   "damage": "cracks running from one corner, a hand-sized piece of glass gone there showing the dull grey layer beneath; one corner of the rim dented in"
+  },
+  {
+   "name": "adding machine",
+   "class": "small",
+   "triangles": "120 to 340",
+   "texture": 512,
+   "size": "a printing desk calculator, 210 wide, 300 deep, 95 tall with its paper roll",
+   "shape": "a wedge body with a block of square keys, a narrow dark number window, a roll of paper on two arms at the back with a short curl of printed paper coming over the top",
+   "colour": "faded beige plastic, grey and dull orange-brown keys, yellowed paper",
+   "wear": "grime round the keys, yellowing on top, the paper browned at its edges",
+   "damage": "the window cracked, one roll arm snapped so the roll sits tilted, two keys missing"
+  },
+  {
+   "name": "toner cartridge",
+   "class": "small",
+   "triangles": "60 to 220",
+   "texture": 512,
+   "size": "a laser printer's toner cartridge, 340 long, 110 deep, 90 tall",
+   "shape": "a long shaped plastic body with a rounded hopper on one side, a dull green-blue roller showing along its length under a half-open flap, a grip along the top, small gears at one end",
+   "colour": "dull black plastic, the roller dull blue-green",
+   "wear": "black toner powder smudged along the seam and one end, grey dust on top, a torn label",
+   "damage": "the flap broken off at one end and hanging, the roller scratched and dull, one end cap cracked"
+  }
+ ]
+}

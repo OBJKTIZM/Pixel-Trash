@@ -1,0 +1,69 @@
+You are building one 3D model for an experiment. Your brief is below, exactly as written. Follow it.
+
+---
+Make a low-poly 3D model of a **cassette tape**, found as junk after the end of the world, for a library of game assets.
+
+Write it as one JavaScript module for three.js 0.187: `export default function make()` returns a `THREE.Group`. Draw any texture in code on a canvas, and load no files.
+
+- Real size, in metres. Y is up, the origin is on the ground under the middle, and the front faces +Z.
+- Game-ready low poly: **30 to 140** triangles, and one texture of at most **512** px.
+- Realistic, not pixel art or voxels. Give it well-designed forms with some character, and details that still read at arm's length.
+- Use `MeshStandardMaterial`.
+
+Look at your model before you finish, and fix what you see. Then say in a few lines what you made, and what you would change with more time.
+---
+
+This one, one of a set of hi-fi, video and radio things from an empty living room, each built by someone else and found together:
+
+- Real size and what it is: a cassette tape, 100 by 64 mm, 12 thick, lying flat
+- Shape: a flat case with a thicker wedge along the tape edge, two toothed hub holes as cutouts, a small window, five screws, a paper label
+- Colour: smoky grey clear-look plastic painted opaque, a yellowed cream label
+- Wear, in these places only: label stained brown and curling at one corner, grime in the hubs and screw holes
+- Damage: a loop of thin brown tape pulled out along the open edge, lying limp in two or three soft curls; a crack across one corner
+
+The look, the same for the whole set. The owner chose it: crisp true shapes, one muted main colour, heavy age gathered in a few places, and about half of every surface left plain.
+
+- Shape first. Well proportioned, as it left the factory or as it really grew, before any damage. Straight parts straight, round parts round.
+- Plain does not mean smooth. Plain areas carry a very fine, low-contrast grain (1 to 3 px, a few percent lighter or darker than the base) and a slow, soft unevenness, so they read as old real material and not new plastic. No bigger specks, scratches or chips scattered there.
+- Edges of rust, dirt and stains are irregular and soft, built from many small faint dabs or noise, never a polygon or a drawn outline. No wavy lines of one width, no evenly spaced repeats, nothing outlined in white or black, no bright orange. Rust is mostly dull brown, starts at seams, edges, feet and chips as one continuous ragged band, and runs down from there: never separate spots. Pits in it are tiny and only slightly darker, never black dots on orange.
+- A crack is a hairline that starts at an edge or a corner and thins to nothing, not a squiggle on a plain wall. A smear or a dried run has soft ends and no outline.
+- The age must still be plain to see from the judging distance. Too clean is as wrong as too busy.
+- Keep marks in scale with the object. Colours are faded and slightly dirty, never sweet or toy-like, but the main colour stays readable at a glance.
+
+Triangles: spend as few as the shape allows. The target is a ceiling, not a goal.
+- A corner earns its place only if it makes the outline, holds a fold you can see at the judging distance, or keeps something from looking wrong. Grooves, ribs, seams, screws, label edges and small steps go in the texture, each with a soft light and dark edge painted in. A normal map no larger than the texture is allowed too.
+- But never save on the outline: open rims, curled tips, ends, necks and soft bulges need their corners. A round body takes 12 to 16 sides, with rings only where the profile turns; a thin tube 3 to 5 sides.
+- No buried or doubled faces. Flat faces take no centre points. Thin sheets are one surface drawn from both sides.
+- Smooth shading across round shapes, hard edges at real folds. No gaps, floating parts, inside-out faces, z-fighting or stretched textures. The face it rests on is still there, since things get knocked over.
+
+Settled questions:
+- Build to the size above; within about a tenth is right. The size shoot.mjs prints is the box around the model.
+- The object alone: no spill, crumbs, puddle or pad on the ground.
+- Print is invented: no real brand names or logos. Lay print out at its true proportions, and read it the right way round.
+- It rests the way it would really balance, touching the ground at its lowest points, at y = 0. Nothing hovers.
+- A round cap or knob: 10 to 12 sides, and no hidden underside.
+- It must survive export as a GLB file: no shader edits.
+- A part that moves or comes off (a lid, a cap, a handle) is its own mesh with a plain name such as "lid".
+- Old moulded plastic yellows unevenly, most on top and on the side that faced a window, as one slow soft change of tone. It dulls and holds grey-brown grime in seams, vents and round keys. It never rusts: only steel screws, brackets, hinges and chassis do. Chrome goes grey and pits; aluminium goes dull with a chalky bloom. Yellowed means a dull, greyish old-paper tone (about #b9ae93 on beige, #c4bda8 on off-white), never orange, butter or tan, with the sides and front staying greyer. Dust is a thin pale grey haze, never tan and never over the whole top.
+- Keys, buttons, grilles, vents, sockets, dials' numbers and seams go in the texture, laid out as a real one has them, evenly spaced and straight, each with a soft light edge above and a dark edge below. Model only what stands out of the outline or is deep enough to throw a shadow at the judging distance.
+- Boxy cases are not bare boxes: give the long front and top edges a small chamfer or a rounded corner that catches the light, and keep the factory's slopes and steps in the outline.
+- Screens and windows are off: dark grey glass, faintly green or blue, with a soft dust haze that is thicker at the bottom edge. Opaque, no picture, no glow, no bright reflection painted in. A crack is a few hairlines running from one knocked corner or edge, never a star or a web across the whole screen.
+- Print is small, plain and worn: numbers, a few short words such as POWER, VOLUME, TUNING, and an invented maker's name in plain letters. No real names, logos or trademarks, and no real product's exact design.
+- No loose cord trailing on the ground. Where a cord belongs, it is gone, or a stub of 30 to 80 mm hangs where it was cut.
+- Dents and melts are smooth hollows, not folds. A broken case shows a real opening with the wall's 2 to 3 mm thickness at its pale edge, and a dim, dusty inside, not a black hole. Round knobs, cones and reels show their corners at once: 14 to 18 sides on the widest, smooth normals.
+
+How to work. These are mechanics only:
+- Write your module to experiments/scout/cassette-tape/model.js, from the repo root. Import three.js as `import * as THREE from "three"`. Addons are at "three/addons/...", for example "three/addons/utils/BufferGeometryUtils.js". The stage's copy has only utils/ (BufferGeometryUtils, SkeletonUtils), loaders and exporters: no geometries/, so make rounded or convex shapes yourself.
+- To look at it, run from the repo root: node experiments/scout/tools/shoot.mjs "cassette tape"
+  It prints triangles, materials, textures and size. It saves pictures as experiments/scout/models/cassette-tape-hero.png, -back.png, -top.png and -near.png. The near picture is taken from the distance the model will be judged at. Read the pictures to see your model. Compare every rim, end and curve with the real thing, and look at the paint at full size.
+- When you're done, put your few lines, then the scout sheet, in experiments/scout/cassette-tape/notes.md, and give the same as your final answer, in under 200 words.
+- Other builders work beside you. Put any throwaway script or picture in a scratch folder with this object's name, and run only your own.
+- Read and write nothing else. Not library/, not field-guide/, not any other folder in experiments/ (the tools' code included: don't open shoot.mjs), and no other project on this computer. Don't search the web. Don't commit.
+
+The scout sheet, under your few lines, six short labelled lines:
+- Silhouette: what makes it read as a cassette tape from across the room.
+- Must show: the two or three details that must show, even from a distance.
+- Damage and variants: the damage and the kinds you gave it or would give it.
+- Hard parts: what was hard to get right at this budget.
+- Triangles: how many, and where they went.
+- Change: what you would change with more time.
