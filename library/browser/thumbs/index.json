@@ -3935,6 +3935,86 @@
       "file": "sprinkler-scout.webp",
       "from": "b26c93771981",
       "small": true
+    },
+    "birdbath_scout": {
+      "file": "birdbath-scout.webp",
+      "from": "81a4d4228268",
+      "small": true
+    },
+    "bottle_tree_scout": {
+      "file": "bottle-tree-scout.webp",
+      "from": "7cad35801878",
+      "small": true
+    },
+    "tire_planter_scout": {
+      "file": "tire-planter-scout.webp",
+      "from": "687b815b5461",
+      "small": true
+    },
+    "house_flag_scout": {
+      "file": "house-flag-scout.webp",
+      "from": "f555ddeabcd4",
+      "small": true
+    },
+    "gazing_ball_scout": {
+      "file": "gazing-ball-scout.webp",
+      "from": "ac84e51e0e44",
+      "small": true
+    },
+    "pinwheel_scout": {
+      "file": "pinwheel-scout.webp",
+      "from": "fb131e26237f",
+      "small": true
+    },
+    "weathervane_scout": {
+      "file": "weathervane-scout.webp",
+      "from": "b6c3a2750065",
+      "small": true
+    },
+    "wind_chime_scout": {
+      "file": "wind-chime-scout.webp",
+      "from": "7166f04c9f70",
+      "small": true
+    },
+    "lawn_deer_scout": {
+      "file": "lawn-deer-scout.webp",
+      "from": "ba5351b8b053",
+      "small": true
+    },
+    "birdhouse_scout": {
+      "file": "birdhouse-scout.webp",
+      "from": "3c057fb6d972",
+      "small": true
+    },
+    "bird_feeder_scout": {
+      "file": "bird-feeder-scout.webp",
+      "from": "65132937826a",
+      "small": true
+    },
+    "fountain_scout": {
+      "file": "fountain-scout.webp",
+      "from": "e93ed2f89b92",
+      "small": true
+    },
+    "scrap_metal_sculpture_scout": {
+      "file": "scrap-metal-sculpture-scout.webp",
+      "from": "54ad04b4e80d",
+      "small": true
+    },
+    "concrete_goose_scout": {
+      "file": "concrete-goose-scout.webp",
+      "from": "4b61c33f5fae",
+      "small": true
+    },
+    "stone_lion_scout": {
+      "file": "stone-lion-scout.webp",
+      "from": "cd84a71ccc57",
+      "small": true
+    },
+    "fiberglass_statue_scout": {
+      "file": "fiberglass-statue-scout.webp",
+      "from": "10440b6702f0",
+      "small": true
     }
   }
 }
