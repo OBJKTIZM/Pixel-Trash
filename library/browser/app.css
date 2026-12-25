@@ -1030,6 +1030,7 @@ a {
 
 .peek-picture {
   position: relative;
+  container: picture / inline-size;   /* the baseline switch makes room in a narrow one */
   flex: 1 1 0;
   display: flex;
   align-items: center;
@@ -1491,6 +1492,64 @@ a {
 .picture-tools.at-bottom-right {
   bottom: 10px;
   right: 10px;
+}
+
+/* The baseline switch (js/baseline.js): the two models' names at the picture's foot, between its corners, each with
+   its triangles, the one shown lit. No ground and no lines, with the info's soft halo to keep it clear of a model. */
+.baseline-switch {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  display: flex;
+  gap: 14px;
+  height: 34px;
+  align-items: center;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.baseline-switch[hidden],
+.peek-picture:not(.has-model) .baseline-switch {
+  display: none;
+}
+
+.baseline-switch button {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  cursor: pointer;
+  font: 400 var(--small-size)/1.3 Inter, sans-serif;
+  color: var(--mute);
+  text-shadow: 0 0 3px var(--soft), 0 0 6px var(--soft), 0 0 10px var(--soft);
+}
+
+.baseline-switch button:is(:hover, .on) {
+  color: var(--ink);
+}
+
+.baseline-switch button:disabled {
+  opacity: .45;
+  color: var(--mute);
+  cursor: default;
+}
+
+.baseline-switch small {
+  margin-left: 5px;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+
+.baseline-switch .on small {
+  color: var(--mute);
+}
+
+/* In a narrow picture the model's numbers, when on, need the foot's left half: the switch goes to the top */
+@container picture (max-width: 480px) {
+  .picture-info.showing ~ .baseline-switch {
+    top: 10px;
+    bottom: auto;
+  }
 }
 
 /* Pointing at the surface opens the four in a column under it, on a soft ground, the one shown lit */

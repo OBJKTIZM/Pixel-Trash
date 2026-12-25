@@ -32,6 +32,11 @@
 // Triangles slider steps between the rungs, rung 3 as built. Read from results/cup.json and model.js; the pack's cup
 // stays in Pack.
 //
+// The baselines (2026-12-24, the owner's ask): experiments/baseline/ holds a lowest-triangle version of a model that
+// still looks as detailed. results/baselines.json lists them. One made from a scout model goes with that model
+// (made.baseline), and one made from a probe with the library's object (js/catalog.js): the picture's switch shows
+// it (js/baseline.js). One built low from the start, with no detailed model, is its object's own model.
+//
 // What it reads: results/<level>.json and sheets/ratings.json here; the models themselves only when a tile
 // comes near the screen or the object is opened (js/models.js): bare/<object>/model.js, models/card/<object>.glb,
 // or the probe's build.js.
@@ -43,6 +48,7 @@ const ROOT = 'experiments/spec-weight/';
 const SCOUT = 'experiments/scout/';
 const PACK = 'pack/';
 const CUP = 'experiments/cup-detail/';
+const BASELINE = 'experiments/baseline/';
 // The small size class's triangles (library/docs/shared-lists.md), which the cup's rungs are judged against
 const SMALL = { lo: 100, mid: 200, hi: 300, sizeClass: 'small' };
 // [the experiment's key, the level's name, the word in an object's name]. The owner's names, 2026-12-07: the probes'
@@ -59,9 +65,10 @@ const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI)
 export const fileName = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export async function loadExperiment() {
-  const [bare, card, full, ratings, scout, picks, pack, cup, coded] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT), read('index.json', PACK), read('results/cup.json', CUP), read('trailer-park/objects.json', PACK)]);
+  const [bare, card, full, ratings, scout, picks, pack, cup, coded, low] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT), read('index.json', PACK), read('results/cup.json', CUP), read('trailer-park/objects.json', PACK), read('results/baselines.json', BASELINE)]);
   const results = { bare, card, full };
-  if (!bare && !card && !full && !scout && !pack && !cup && !coded) return null;
+  if (!bare && !card && !full && !scout && !pack && !cup && !coded && !low) return null;
+  const baselines = baselinesOf(low);
   const order = Object.keys(bare || card || full || {});   // the experiment's own order
   const levels = LEVELS.filter(([key]) => results[key]).map(([key, name, short]) => ({
       key, name, short,
@@ -91,6 +98,7 @@ export async function loadExperiment() {
         base: each.replace(/ take \d+$/, ''),   // a repeat take ("office chair take 2") is still that object
         code: `${SCOUT}${fileName(each)}/model.js`,
         notes: `${SCOUT}${fileName(each)}/notes.md`,
+        ...(baselines.scout[fileName(each)] ? { baseline: baselines.scout[fileName(each)] } : {}),
       })),
     });
   }
@@ -138,7 +146,23 @@ export async function loadExperiment() {
     seed: model.copies?.[0] ?? 1,
     ...(model.copies?.length > 1 ? { looks: model.copies.map((seed, i) => ({ name: `Copy ${i + 1}`, seed, copy: true })) } : {}),
   }));
-  return { levels, picked, trailerPark };
+  return { levels, picked, trailerPark, baselines };
+}
+
+// The baselines by what each was made from: {scout: {folder: made}, probe: {probe: made}, alone: [made]}
+function baselinesOf(low) {
+  const found = { scout: {}, probe: {}, alone: [] };
+  for (const [name, each] of Object.entries(low || {})) {
+    const made = {
+      name, slug: each.folder, result: each, detailed: each.detailed, of: each.of, rating: {},
+      experiment: 'baseline', level: 'baseline', levelName: 'Baseline', short: 'baseline',
+      code: `${BASELINE}${each.folder}/model.js`,   // the builders' notes are tables of measurements, so About leaves them out
+    };
+    if (each.of?.scout) found.scout[each.of.scout] = made;
+    else if (each.of?.probe) found.probe[each.of.probe] = made;
+    else found.alone.push(made);
+  }
+  return found;
 }
 
 // The cup's ladder (experiments/cup-detail/results/cup.json): its rungs in order, each {rung, name, sides, rings,

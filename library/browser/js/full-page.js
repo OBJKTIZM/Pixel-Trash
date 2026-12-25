@@ -313,6 +313,10 @@ document.addEventListener('shape-changed', ({ detail }) => {
 });
 
 
+// The baseline took the detailed model's place, or went (js/baseline.js): About and Export follow it
+document.addEventListener('baseline-changed', () => { if (state.fullOpen && state.object) fillGroups(groupsOf(state.object).filter(key => key === 'about' || key === 'export')); });
+
+
 // ---- Export: a row for each thing to take (the owner's pick of mockups/export-tab.html, 2026-12-08: B, the
 // downloads first, the preview a row that opens downward, no link to edit the spec). The model, as one .glb
 // file with its setting inside (js/export.js, the same as the picture's export icon); the spec file; the spec,
@@ -323,6 +327,7 @@ const EXPERIMENT_EXPORT = {
   bare: 'Built here from the builder\'s code, as the picture shows it: its parts, materials and texture. Inside, which model it is; nothing here can be changed.',
   card: 'The experiment\'s own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.',
   pack: 'The owner\'s own file, as it was made, at the look chosen: its parts, materials and textures. CC0, like the rest of the library.',
+  baseline: 'Built here from the builder\'s code, as the picture shows it: its parts, material and textures. Inside, which model it is and what it was made from.',
   full: 'The probe\'s model, built here as the library\'s own are, at the variant and state the experiment used, whole. Inside, which model it is.',
   cup: 'Built here from the experiment\'s generator at the rung Shape is on: its two parts, one material and its three textures. Inside, which rung it is.',
 };
@@ -344,7 +349,7 @@ export function exportHtml(object, spec) {
   const file = escapeHtml(exportName(object));
   if (spec.modelOnly) {
     return `<div class="export"><div class="export-rows">${exportRow('Model', file, 'data-export-model', 'down')}</div>
-      <p class="note export-note">${EXPERIMENT_EXPORT[object.experiment.level] || ''}</p></div>`;
+      <p class="note export-note">${EXPERIMENT_EXPORT[state.baseline ? 'baseline' : object.experiment.level] || ''}</p></div>`;
   }
   const changed = changedCount(object);
   const holds = `${versionText(spec).toLowerCase().replaceAll(' · ', ', ')} · ${changed ? `${changed} size${changed > 1 ? 's' : ''} changed` : 'standard sizes'}`;

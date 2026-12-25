@@ -236,6 +236,9 @@ function fillLower() {
   }
 }
 
+// The baseline took the detailed model's place, or went (js/baseline.js): a phone's About and Export follow it
+document.addEventListener('baseline-changed', () => { if (state.object && ['about', 'export'].includes(lowerView())) fillLower(); });
+
 // The versions: variant, damage and look, a row of small pictures each, as in the tools' Version.
 // Each picture is a still of the version it would pick.
 function showPeekVersions() {

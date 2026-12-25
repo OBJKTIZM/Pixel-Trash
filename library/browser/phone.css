@@ -677,7 +677,13 @@ body.panel-moving {
   right: calc(var(--gutter) - 8px);
 }
 
-.peek.sheet .picture-tools {
+/* The baseline switch between them, at the foot whether the numbers show or not: they open at the top here */
+.peek.sheet .peek-picture .baseline-switch {
+  top: auto;
+  bottom: 12px;
+}
+
+.peek.sheet :is(.picture-tools, .baseline-switch) {
   transform: var(--ride, none);
 }
 

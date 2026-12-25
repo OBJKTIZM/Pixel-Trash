@@ -305,7 +305,15 @@ export function showTriangles() {
     if (found?.steps?.length > 1 && found.range) drawSteps(card, found);
     else drawCount(card, spec, found?.range);
     drawMarked(card);
+    noteBaseline(card);
   });
+}
+
+// While the picture shows the baseline (js/baseline.js), the bar above is still the detailed model's
+function noteBaseline(card) {
+  const shown = card.querySelector('.baseline-note');
+  if (!state.baseline) return shown?.remove();
+  if (!shown) card.insertAdjacentHTML('beforeend', `<p class="note baseline-note">The picture shows the baseline. These are the detailed model's: changing one shows it again.</p>`);
 }
 
 // The count alone, read only, against the range. What the range is, and why the bar doesn't move, on its hover

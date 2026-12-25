@@ -12,6 +12,7 @@ export const state = {
                      // and the state chosen in the Shape tab by name (null for the variant's first)
   shapes: {},        // what was changed in the Shape tab, per object id: {variant, sizes, picks, switches} (see shapeOf)
   tints: {},         // the tints chosen in the Texture tab, per object id: {zone: color word}, only those off the default
+  baseline: null,    // the baseline the picture shows in the detailed model's place (js/baseline.js), or null
   format: 'GLB',     // the model format chosen on the Export tab
 };
 

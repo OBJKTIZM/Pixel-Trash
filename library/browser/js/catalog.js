@@ -127,6 +127,17 @@ if (experiment) {
     if (!own.experiment && !own.started) own.experiment = { ...made, picked: true };
     else besides(own, `${own.plainName} (${made.short})`, made);
   }
+  // The baselines (js/baseline.js): one made from a probe goes with the spec's object; one built low from the start is
+  // its object's model where the object shows nothing else, or else a tile just after it
+  for (const own of library) {
+    if (own.started && !own.experiment) own.baseline = experiment.baselines.probe[own.id.replaceAll('_', '-')] ?? null;
+  }
+  for (const made of experiment.baselines.alone) {
+    const own = ownOf(made.name);
+    if (!own) continue;
+    if (!own.experiment && !own.started) own.experiment = { ...made, picked: true };
+    else besides(own, `${own.plainName} (${made.short})`, made);
+  }
   // Every other model, by its object
   const review = { id: 'review', name: 'Review', categories: [] };
   const duplicates = { id: 'duplicates', name: 'Duplicates', group: review, objects: [] };

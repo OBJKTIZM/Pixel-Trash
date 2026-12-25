@@ -301,14 +301,37 @@ async function experimentModel({ experiment: made }, version, shape) {
   const key = `experiment:${made.level}:${made.slug}${rung ? `:${rung.rung}` : ''}${copy ? `:seed-${copy.seed}` : ''}`;
   if (made.code) {   // bare prompt and scout: built here from the builder's own code; the cup at its rung
     const code = new URL(made.code, document.baseURI).href;
-    const make = copy ? () => packBuild(code, copy.seed) : () => import(code).then(module => (rung ? module.build(rung.rung) : module.default()));
-    return { source: { key, ...(rung ? { frame: `experiment:${made.slug}` } : {}), once: true, make }, notes };
+    const make = made.level === 'baseline' ? () => baselineBuild(code) : copy ? () => packBuild(code, copy.seed) : () => import(code).then(module => (rung ? module.build(rung.rung) : module.default()));
+    return { source: { key, ...(rung || made.baseline ? { frame: `experiment:${made.slug}` } : {}), once: true, make }, notes };
   }
   if (made.level === 'card') return { source: { key, once: true, url: new URL(made.url, document.baseURI).href }, notes };
   const probe = made.probe && await probeOf({ id: made.probe.replaceAll('-', '_') });
   if (!probe) return { missing: 'The probe that built it isn’t here' };
   const { variant, state } = result;
   return { source: { key, once: true, make: () => probe.kit.build(probe.spec, { variant, state }).group }, notes: [...notes, `Variant: ${variant} · state: ${state}`] };
+}
+
+// A baseline in its detailed model's place (js/baseline.js): built from the builder's code, in the same frame as the
+// detailed model, so the camera holds still as one takes the other's place.
+export async function baselineModel(object, made) {
+  const { triangles, sizeMm: [wide, tall, deep] } = made.result;
+  const { probe, variant } = made.of;
+  const frame = probe ? `probe:${probe}:${variant}` : `experiment:${object.experiment.slug}`;
+  return { source: { key: `baseline:${made.slug}`, frame, once: true, make: () => baselineBuild(new URL(made.code, document.baseURI).href) },
+    notes: ['Baseline model, from the baseline experiment', `${triangles} triangles · ${wide} × ${tall} × ${deep} mm`] };
+}
+
+// Some builders gave every triangle its own three corners. Corners the same in everything are joined, as the
+// experiment does when it measures (experiments/baseline/tools/stage.js), so the count and the export carry no waste.
+async function baselineBuild(code) {
+  const [module, { mergeVertices }] = await Promise.all([import(code), import('three/addons/utils/BufferGeometryUtils.js')]);
+  const group = module.default(), joined = new Map();
+  group.traverse(part => {
+    if (!part.isMesh) return;
+    if (!joined.has(part.geometry)) joined.set(part.geometry, mergeVertices(part.geometry, 1e-6));
+    part.geometry = joined.get(part.geometry);
+  });
+  return group;
 }
 
 // The pack's code rolls Math.random as it builds, so each build of a piece could differ, and the saved thumbnail

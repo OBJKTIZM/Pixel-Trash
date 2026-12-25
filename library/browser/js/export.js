@@ -16,6 +16,9 @@ import { settingOf } from './shape.js';
 import { loadedViewer } from './models.js';
 import { rungOf } from './experiments.js';
 
+// The baseline shown in the open object's picture, if one is (js/baseline.js): the export is then the baseline
+const baselineShown = object => (object === state.object ? state.baseline : null);
+
 const words = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // The moves off the variant's own sizes, picks and switches, and the tints chosen, or null
@@ -38,7 +41,8 @@ function codeOf(changes) {
 }
 
 // The file's name, for the open object at the version chosen: beer-bottle_longneck-12-oz_sealed_snapped.glb
-export function exportName(object = state.object, version = state.version) {
+export function exportName(object = state.object, version = state.version, baseline = baselineShown(object)) {
+  if (baseline) return [words(object.id), words(baseline.of.variant), 'baseline'].filter(Boolean).join('_') + '.glb';   // couch_baseline.glb, lawn-chair_classic_baseline.glb
   if (object.experiment) {   // the experiment's object: one model, one name; a pack model's look after it
     const look = object.experiment.looks?.length > 1 ? object.experiment.looks[version?.look ?? 0] : null;
     const rung = object.experiment.rungs && rungOf(object.experiment, shapeOf(object)?.step ?? 0);   // the cup's ladder: paper-cup_rung-3.glb
@@ -78,8 +82,8 @@ async function settingFor(object, version) {
 
 // What goes in an experiment's model (js/experiments.js), built here from code: which model it is, as the
 // About panel tells it. Nothing in it can be changed, so there is no setting beyond that.
-function experimentSetting(object) {
-  const { experiment: made } = object, { result } = made;
+function experimentSetting(object, made = object.experiment) {
+  const { result } = made;
   const rung = made.rungs && rungOf(made, shapeOf(object)?.step ?? 0);
   return {
     library: 'Pixel Trash',
@@ -87,27 +91,28 @@ function experimentSetting(object) {
     level: made.levelName,
     object: made.name,
     name: object.name,
-    from: made.level === 'bare' ? `bare/${made.slug}/model.js` : made.level === 'scout' ? `scout/${made.slug}/model.js` : made.rungs ? 'cup-detail/model.js' : result.from ?? null,
+    from: made.level === 'baseline' ? `baseline/${made.slug}/model.js` : made.level === 'bare' ? `bare/${made.slug}/model.js` : made.level === 'scout' ? `scout/${made.slug}/model.js` : made.rungs ? 'cup-detail/model.js' : result.from ?? null,
     ...(rung ? { rung: rung.rung, rungName: rung.name, triangles: rung.triangles } : {}),
+    ...(made.level === 'baseline' ? { triangles: result.triangles, detailedModel: made.of } : {}),
     ...(made.level === 'full' ? { variant: result.variant ?? null, state: result.state ?? null, damage: 'Whole' } : {}),
   };
 }
 
 // Exports the model the picture shows. Resolves to the file's name, or a reason there is none.
 export async function exportModel() {
-  const object = state.object, version = { ...state.version };
+  const object = state.object, version = { ...state.version }, baseline = state.baseline;
   const viewer = loadedViewer();
   // A one-shot model is the experiment's own file, as it is; a pack model, the owner's file for the look chosen
-  const file = object?.experiment?.level === 'card' ? object.experiment.url
+  const file = baseline ? null : object?.experiment?.level === 'card' ? object.experiment.url
     : object?.experiment?.looks && !object.experiment.trailerPark ? (object.experiment.looks[version.look ?? 0] || object.experiment.looks[0]).url : null;   // a copy of the pack's code is built: the build shown
   if (!object || (!file && !viewer?.canExport())) return { problem: 'No model to export' };
-  const name = exportName(object, version);
+  const name = exportName(object, version, baseline);
   if (file) {
     const link = Object.assign(document.createElement('a'), { href: new URL(file, document.baseURI).href, download: name });
     link.click();
     return { name };
   }
-  const setting = object.experiment ? experimentSetting(object) : await settingFor(object, version);
+  const setting = baseline ? experimentSetting(object, baseline) : object.experiment ? experimentSetting(object) : await settingFor(object, version);
   const glb = await viewer.glbOf(setting, words(object.id));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));

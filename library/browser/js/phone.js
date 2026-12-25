@@ -594,7 +594,7 @@ new MutationObserver(() => {
   shownObject = state.object;
   peek.classList.toggle('at-high', at === 'high');
   fitPeek();
-}).observe(peek, { childList: true });
+}).observe(el.peekBody, { childList: true });
 new MutationObserver(() => { if (!peek.classList.contains('open')) shownObject = null; }).observe(peek, { attributes: true, attributeFilter: ['class'] });
 // The info's numbers change its height: the fade follows
 document.addEventListener('picture-changed', () => { if (peek.classList.contains('sheet')) { measureFading(); placeSheet(sheetY); } });

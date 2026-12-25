@@ -2,7 +2,7 @@
 # so both projects go into it:
 #   /           the Field Guide (redirects to site/): its site/, assets/ and data/
 #   /library/   the library browser, with the probes' models beside it under library/probes/, and the
-#               spec-weight, scout and cup detail experiments' models under library/experiments/
+#               spec-weight, scout, cup detail and baseline experiments' models under library/experiments/
 # Only the files the pages load go online.
 name: Pixel Trash on GitHub Pages
 
@@ -25,6 +25,8 @@ on:
       - "experiments/scout/*/notes.md"
       - "experiments/cup-detail/model.js"
       - "experiments/cup-detail/results/cup.json"
+      - "experiments/baseline/results/baselines.json"
+      - "experiments/baseline/*/model.js"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -125,6 +127,20 @@ jobs:
           mkdir -p "$dest/results"
           cp model.js "$dest/"
           cp results/cup.json "$dest/results/"
+          du -sh "$dest"
+      - name: Gather the baselines
+        run: |
+          # Published 2026-12-24 on the owner's go-ahead: the lowest-triangle models the picture's switch shows
+          # (js/baseline.js). The list, and the code of the models it names, built in the page; its briefs, notes,
+          # other tries, tools and pictures stay out.
+          cd experiments/baseline
+          dest=../../_site/library/experiments/baseline
+          mkdir -p "$dest/results"
+          cp results/baselines.json "$dest/results/"
+          jq -r '.[].folder' results/baselines.json | while read -r folder; do
+            mkdir -p "$dest/$folder"
+            cp "$folder/model.js" "$dest/$folder/"
+          done
           du -sh "$dest"
       - name: Tidy
         run: |

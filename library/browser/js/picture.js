@@ -9,8 +9,9 @@
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf, damageGone } from './specs.js';
 import { escapeHtml } from './catalog.js';
-import { modelFor, mayHaveModel, loadedViewer, withViewer } from './models.js';
+import { modelFor, baselineModel, mayHaveModel, loadedViewer, withViewer } from './models.js';
 import { setOutlineOn } from './outline.js';
+import { baselineFor, baselineWanted, setShown, switchHtml, fillSwitch, onSwitchClick } from './baseline.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
 // The owner's order (2026-12-08): the paint, then its triangles drawn on it, then the paint taken off, then the
@@ -122,7 +123,8 @@ export function pictureHtml() {
     <div class="picture-info">
       <dl class="info-stack" data-info-stack title="Click to hide the info"></dl>
       <button class="icon-tool" data-info title="Info: the model's numbers" aria-label="Show the model's numbers">${ICONS.Info}</button>
-    </div>`;
+    </div>
+    ${switchHtml()}`;
 }
 
 // Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
@@ -134,6 +136,7 @@ export function showPicture(picture, after = null) {
   current = picture;
   if (state.object !== shownObject) {
     backToView = true;
+    setShown(null);   // until the new object's model is found
     if (shownObject) {   // a part picked belongs to its object
       loadedViewer()?.choosePart(null);
       document.dispatchEvent(new CustomEvent('pick-part', { detail: { part: null } }));
@@ -145,9 +148,11 @@ export function showPicture(picture, after = null) {
   const landed = after ? waitToLand(picture, object, after) : Promise.resolve();
   landed.then(() => {
     if (state.object !== object) return void dropStandIn(picture);   // closed while its panel was on its way in
-    return mine !== asked ? null : allOn ? lineupModel(object) : modelFor(object, state.version, shapeOf(object));
+    return mine !== asked ? null : modelShown(object);
   }).then(model => {
     if (!model || mine !== asked || picture !== current || !picture.isConnected) return;
+    fillSwitch(picture, model.switch);
+    setShown(model.baseline || null);
     lineupShown = model.lineup || null;
     picture.classList.toggle('has-model', !!model.source);
     picture.querySelector('.no-picture').textContent = model.missing || '';
@@ -187,6 +192,16 @@ export function showPicture(picture, after = null) {
   });
 }
 
+// The model to show: the lineup, the baseline where it is wanted and is of this version (js/baseline.js), else the
+// version's own. "switch" is what the baseline switch says, null to hide it.
+async function modelShown(object) {
+  if (allOn) return { ...await lineupModel(object), switch: null };
+  const found = await baselineFor(object).catch(() => null);
+  if (found?.fits && baselineWanted()) return { ...await baselineModel(object, found.made), switch: found, baseline: found.made };
+  const model = await modelFor(object, state.version, shapeOf(object));
+  return { ...model, switch: model.source ? found : null };
+}
+
 // ---- While the picture's panel is on its way in
 // The first model of a visit loads three.js and starts the 3D viewer, and every model has to be built: work that
 // stops the page for a moment, which shows as a skip in a panel that is moving and not in one that has landed
@@ -213,7 +228,7 @@ function standIn(picture, object) {
   const still = state.openTile?.querySelector('.still');
   const version = state.version || {};
   const asSaved = !version.variant && !version.damage && !version.look && !version.state && !shapeOf(object) && !Object.keys(state.tints[object.id] || {}).length;
-  if (!still?.complete || !still.naturalWidth || !asSaved || allOn || viewAngle || !(surface === 'Textured' || surface === 'TexturedWire')) return;
+  if (!still?.complete || !still.naturalWidth || !asSaved || allOn || (baselineWanted() && (object.baseline || object.experiment?.baseline)) || viewAngle || !(surface === 'Textured' || surface === 'TexturedWire')) return;
   const box = document.createElement('div');
   box.className = 'picture-still';
   const image = Object.assign(new Image(), { src: still.currentSrc || still.src, alt: '', draggable: false });
@@ -334,6 +349,10 @@ function fillInfo() {
 document.addEventListener('click', e => {
   const on = selector => e.target.closest(selector);
   if (!current?.contains(e.target)) return;
+  if (onSwitchClick(e)) {
+    showPicture(current);
+    return;
+  }
   if (on('[data-view-step]')) {
     viewAngle = nextView();
     spinOn = false;   // a view holds still
