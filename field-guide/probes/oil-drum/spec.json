@@ -1,15 +1,15 @@
 {
   "spec": "library/docs/specs/oil-drum.md",
   "status": "draft 0.3, 2026-12-07",
-  "read": "2026-12-07",
-  "head": "1c97930",
-  "specCommit": "",
-  "specSaved": false,
+  "read": "2026-12-25",
+  "head": "5ed27e4",
+  "specCommit": "7245f9b",
+  "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": false,
     "library/docs/builder-notes.md": false,
-    "library/docs/map.md": false,
-    "library/docs/specs/template.md": false
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
   },
   "classes": {
     "55 gallon": {
@@ -66,7 +66,7 @@
       },
       "medium": {
         "triangles": [
-          300,
+          200,
           1500
         ],
         "texture": 1024,
@@ -76,7 +76,7 @@
         ],
         "judgedAt": 2,
         "text": {
-          "tris": "300 to 1,500",
+          "tris": "200 to 1,500",
           "tex": "1024",
           "sides": "12 to 16",
           "judged": "2 m"

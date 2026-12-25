@@ -1,15 +1,15 @@
 {
   "spec": "library/docs/specs/wood-pallet.md",
-  "status": "draft 0.4, 2026-12-07",
-  "read": "2026-12-07",
-  "head": "1c97930",
-  "specCommit": "",
+  "status": "draft 0.5, 2026-12-24",
+  "read": "2026-12-25",
+  "head": "5ed27e4",
+  "specCommit": "7245f9b",
   "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": false,
     "library/docs/builder-notes.md": false,
-    "library/docs/map.md": false,
-    "library/docs/specs/template.md": false
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
   },
   "classes": {
     "gma 48 by 40": {
@@ -62,7 +62,7 @@
       },
       "medium": {
         "triangles": [
-          300,
+          200,
           1500
         ],
         "texture": 1024,
@@ -72,7 +72,7 @@
         ],
         "judgedAt": 2,
         "text": {
-          "tris": "300 to 1,500",
+          "tris": "200 to 1,500",
           "tex": "1024",
           "sides": "12 to 16",
           "judged": "2 m"
@@ -119,7 +119,7 @@
   "facts": {
     "format": 7,
     "name": "Wood pallet",
-    "status": "draft 0.4, 2026-12-07",
+    "status": "draft 0.5, 2026-12-24",
     "reference": "wood-pallet-reference.md",
     "also called": [
       "pallet",

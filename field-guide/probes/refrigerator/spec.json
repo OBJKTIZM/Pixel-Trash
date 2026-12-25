@@ -1,14 +1,15 @@
 {
   "spec": "library/docs/specs/refrigerator.md",
   "status": "draft 0.6, 2026-12-06",
-  "read": "2026-12-07",
-  "head": "0e3e90c",
-  "specCommit": "3295638",
-  "specSaved": false,
+  "read": "2026-12-25",
+  "head": "5ed27e4",
+  "specCommit": "5618e5c",
+  "specSaved": true,
   "sharedSaved": {
-    "library/docs/shared-lists.md": true,
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": false,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": false
+    "library/docs/specs/template.md": true
   },
   "classes": {
     "top freezer": {
@@ -60,19 +61,20 @@
         "texture": 512,
         "sides": [
           10,
-          16
+          16,
+          12
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "10 to 16",
+          "sides": "10 to 16, built at 12",
           "judged": "Arm's length, 0.6 m"
         }
       },
       "medium": {
         "triangles": [
-          300,
+          200,
           1500
         ],
         "texture": 1024,
@@ -82,7 +84,7 @@
         ],
         "judgedAt": 2,
         "text": {
-          "tris": "300 to 1,500",
+          "tris": "200 to 1,500",
           "tex": "1024",
           "sides": "12 to 16",
           "judged": "2 m"

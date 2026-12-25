@@ -84,7 +84,7 @@
       },
       "medium": {
         "triangles": [
-          300,
+          200,
           1500
         ],
         "texture": 1024,
@@ -94,7 +94,7 @@
         ],
         "judgedAt": 2,
         "text": {
-          "tris": "300 to 1,500",
+          "tris": "200 to 1,500",
           "tex": "1024",
           "sides": "12 to 16",
           "judged": "2 m"
@@ -136,7 +136,8 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.75
+    "glassFactor": 1.75,
+    "mediumRangeRead": "2026-12-24"
   },
   "facts": {
     "format": 7,
