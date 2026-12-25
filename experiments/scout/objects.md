@@ -1852,3 +1852,60 @@ Twenty-three went back. Most needed one note, usually on colour; the rubber ball
 - **Check an outline from straight above first.** The jigsaw piece was a scrap until its knobs and sockets had 9 to 11 points each.
 - **An invented design needs its own layout.** The first handheld console was close to a famous real one. Changing the shell colour, thumb disc, button positions and speaker made it our own.
 - **Mud, mildew and grime are soft films.** Hard patches read as camouflage and specks as grit.
+
+### Thirty-first batch: Hand tools (thirty-eight)
+
+15,394 triangles for the thirty-eight. The lineups are `models/lineup-hand-tools-small-hero.png` and `lineup-hand-tools-large-hero.png`. The sheet is `batches/hand-tools.json`. The hammer was left out because the older claw hammer model covers it, and the fire extinguisher was already built, so every hand tool now has a model.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| wrench | 280 | 240 x 10 x 99 |
+| screwdriver | 248 | 260 x 35 x 85 |
+| pliers | 408 | 203 x 21 x 96 |
+| hand saw | 314 | 610 x 27 x 299 |
+| crowbar | 274 | 592 x 36 x 241 |
+| axe | 340 | 851 x 46 x 359 |
+| sledgehammer | 293 | 807 x 66 x 310 |
+| tape measure | 366 | 224 x 76 x 91 |
+| level | 260 | 588 x 59 x 26 |
+| C-clamp | 420 | 195 x 42 x 165 |
+| toolbox | 398 | 487 x 243 x 239 |
+| ladder | 422 | 2465 x 102 x 1049 |
+| stepladder | 500 | 480 x 1250 x 800 |
+| putty knife | 214 | 215 x 28 x 102 |
+| car jack | 555 | 400 x 230 x 110 |
+| creeper | 558 | 1031 x 115 x 664 |
+| funnel | 316 | 195 x 180 x 167 |
+| grease gun | 520 | 392 x 62 x 166 |
+| jack stand | 438 | 205 x 333 x 200 |
+| rolling tool chest | 614 | 744 x 973 x 701 |
+| sawhorse | 220 | 901 x 663 x 448 |
+| socket set | 606 | 356 x 237 x 501 |
+| splitting maul | 320 | 866 x 61 x 363 |
+| tire iron | 360 | 472 x 35 x 473 |
+| caulk gun | 500 | 400 x 55 x 210 |
+| drain snake | 678 | 510 x 237 x 230 |
+| step stool | 376 | 408 x 703 x 472 |
+| utility knife | 250 | 161 x 20 x 62 |
+| utility lighter | 318 | 270 x 24 x 69 |
+| anvil | 378 | 460 x 250 x 180 |
+| diagnostic scanner | 334 | 150 x 37 x 299 |
+| fender cover | 355 | 838 x 92 x 626 |
+| multimeter | 437 | 143 x 59 x 210 |
+| socket | 250 | 57 x 40 x 48 |
+| timing light | 519 | 256 x 70 x 188 |
+| torque wrench | 385 | 458 x 37 x 150 |
+| transmission jack | 850 | 503 x 361 x 883 |
+| wheel dolly | 520 | 655 x 182 x 560 |
+
+Seven came right first time: the axe, stepladder, level, ladder, toolbox, hand saw and sledgehammer. The other thirty-one went back, mostly for paint. The anvil, fender cover, drain snake and caulk gun needed the biggest changes of shape.
+
+- **Rust turns orange and grease turns to camouflage.** Asking for "one soft film that starts at the joint and fades out", with the exact browns (#5f4636 to #6b5140), fixed almost every one. Reds needed paint of about #6f3a33 to land on brick.
+- **Say which way the print reads.** The diagnostic scanner lay upside down to the viewer. A flat thing with buttons wants its long side running away from the front.
+- **Check invented names and colours against real makers.** KESTER on the screwdriver was a real maker's name, and a yellow holster made the multimeter look like a famous one.
+- **A long part needs one start corner.** The first anvil horn was a twisted spiral because its rings began at different corners.
+- **A pale patch can read as a hole.** The putty knife's dried filler matched the ground colour, so the blade looked cut away.
+- **Stripes and odd patches are often a texture fault.** The tire iron's bands came from the texture wrapping round, and the socket case's tan patches from sharing texture with the ratchet.
+- **Cables lie on the ground.** The drain snake's cable first hung in the air like a hook.
+- **Show the tool and what it holds.** The caulk gun's solid cradle hid either the tube or the grip, and an open strap frame shows both.
+- **Known flaw:** the fender cover is one sheet, so SERVICE reads mirrored on its underside.
