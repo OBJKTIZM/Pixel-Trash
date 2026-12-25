@@ -4,6 +4,8 @@ For the model builder. Spec writers don't need this page. Agreed unless marked *
 
 These are the mechanics every model shares. Each [recipe page](recipes/spun-profile.md) links here and lists only its own steps; where a recipe page says something different, the recipe page wins. Words are defined in [words.md](../../docs/words.md).
 
+How to build a new model with few triangles, and how many each shape takes, is in [low-from-the-start.md](low-from-the-start.md).
+
 ## Triangle steps
 
 How a model gets fewer or more triangles and still reads as the same object. The spec writer's side is in the shared lists' [Triangle steps](shared-lists.md#triangle-steps); this is how the builder does it.

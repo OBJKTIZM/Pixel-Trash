@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Filled trash bag
-status: draft 0.5, 2026-12-06
+status: draft 0.6, 2026-12-24
 reference: filled-trash-bag-reference.md
 also called: [garbage bag, trash sack, garbage sack, bin bag, bin liner, refuse sack, kitchen bag, contractor bag]
 group: Debris
@@ -91,7 +91,7 @@ To add: a row of full bags on a curb, a slumped half-full bag, and a bag torn op
 
 ## Exceptions
 
-None. Every variant is medium. The tie or knot counts its triangles apart, so the knotted contractor bag, the smallest build, may come in under medium's lowest count without its knot; the bottom of a range is a guide, so that needs no exception.
+None. Every variant is medium. The tie or knot counts its triangles apart.
 
 ## Open
 

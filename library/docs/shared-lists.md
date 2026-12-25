@@ -38,11 +38,11 @@ Defaults by the longest side. A spec takes its class's defaults unless it lists 
 |---|---|---|---|---|---|
 | Tiny | Up to 5 cm | 20 to 100 | 128 | 6 to 8 | Arm's length, 0.6 m |
 | Small | Up to 30 cm | 100 to 300 | 512 | 10 to 16, built at 12 | Arm's length, 0.6 m |
-| Medium | Up to 1.5 m | 300 to 1,500 | 1024 | 12 to 16 | 2 m |
+| Medium | Up to 1.5 m | 200 to 1,500 | 1024 | 12 to 16 | 2 m |
 | Large | Up to 3 m | 500 to 3,000 | 2048 | 16 to 24 | 3 m |
 | Huge | Over 3 m | Open | Open | Open | Open |
 
-The limits are working guesses. The tiny, small and medium budgets are *(proposed)*; the large one is agreed as a working guess. Huge objects, like a car shell or an aircraft wing piece, are *(open)*.
+The limits are working guesses. The tiny, small and medium budgets are *(proposed)*; the large one, and medium's bottom of 200, are agreed as working guesses. Huge objects, like a car shell or an aircraft wing piece, are *(open)*.
 
 Defaults for every class:
 

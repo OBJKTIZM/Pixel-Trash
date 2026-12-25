@@ -153,3 +153,7 @@ The model builder's quick check of 0.3 (the report's "Quick check on draft 0.3")
 ### What the revision taught us
 
 16. **A recipe Default that was a probe's guess.** The boards recipe's snapped Default, the second top board from the hero side, came from the first probe's guess 12, not from how pallets break. The hero-side lead board is the real case and the stronger read: the gone board opens the deck's end. *Goes to: the boards recipe's Defaults (the manager), changing snapped to the hero-side end board of the top row. Until then the spec and the recipe disagree.*
+
+## Revision 0.5, 2026-12-24: medium starts at 200
+
+Medium's triangle range now starts at 200, not 300 (agreed by the owner, [shared lists](../shared-lists.md#size-classes)). So both pallets, 244 at the least, are now inside the range, and the spec's Exceptions no longer says it comes in under. No size, pick or part changed.

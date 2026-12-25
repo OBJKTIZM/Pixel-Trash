@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Sandbag
-status: draft 0.5, 2026-12-06
+status: draft 0.6, 2026-12-24
 reference: sandbag-reference.md
 also called: [sand bag, sand sack, flood bag, burlap sandbag, hessian sandbag, poly sandbag]
 group: Military
@@ -100,7 +100,7 @@ To add: a laid sandbag wall seen from the end, a single loose bag, and a row of 
 
 ## Exceptions
 
-None. Both variants are medium. Folded under has no neck standing out, so it comes in under medium's lowest triangle count; the bottom of a range is a guide, so that needs no exception.
+None. Both variants are medium.
 
 ## Open
 

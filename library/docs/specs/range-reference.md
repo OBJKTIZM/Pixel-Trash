@@ -197,3 +197,7 @@ Corner by corner, the front strip, on the recipe's reading (the 80 mm toe kick a
 29. **Repeats in equal cells land on a centered detail.** Five knobs put the middle one on the clock. A spec says how repeats split round what sits between them. Goes to: shared details, Knob, as a default (split either side of a centered clock or timer).
 30. **A pick's option words become a piece's name, so they carry no article.** "a smooth glass top" named a piece "a smooth glass top". Goes to: the template's Picks rule.
 31. **The crushed numbers in the shared lists read as written for cans.** How far a large box crushes, and which side, isn't the same as a can's pinch. Goes to: the shared lists, damage shapes (the spec manager's).
+
+## Revision 0.7, 2026-12-24: medium starts at 200
+
+Medium's triangle range now starts at 200, not 300 (agreed by the owner, [shared lists](../shared-lists.md#size-classes)). So the smooth glass top, closed, 284 triangles, is now inside the range, and the spec's Exceptions no longer says it comes in under. No size, pick or part changed.

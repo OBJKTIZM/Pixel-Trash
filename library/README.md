@@ -15,6 +15,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [card-sort.md](docs/card-sort.md) | Field Guide cards sorted into the map |
 | [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes, shared details |
 | [builder-notes.md](docs/builder-notes.md) | How the model builder steps triangles, names pieces and lays out textures. Not for spec writers |
+| [low-from-the-start.md](docs/low-from-the-start.md) | How the model builder builds a new model with few triangles, and how many each shape takes. Not for spec writers |
 | [feedback.md](docs/feedback.md) | The owner's notes on models in the browser, and where each one went: build, spec, recipe or shared |
 | [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it. [specs/manager.md](docs/specs/manager.md) is manager mode, for running several spec sessions at once |
 | [recipes/](docs/recipes/spun-profile.md) | The six recipe pages, each holding the rules for its kind of object: [spun profile](docs/recipes/spun-profile.md) (round things), [panel box](docs/recipes/panel-box.md) (boxes with doors), [tube frame](docs/recipes/tube-frame.md) (frames of tubes), [soft lump](docs/recipes/soft-lump.md) (bags and sacks) [folded sheet](docs/recipes/folded-sheet.md) (cardboard) and [boards](docs/recipes/boards.md) (nailed boards, proposed) |

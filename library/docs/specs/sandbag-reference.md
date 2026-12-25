@@ -160,3 +160,7 @@ Draft 0.5. From the quick check on draft 0.4 (`field-guide/probes/sandbag/report
 
 22. **A lying bag's end is blunt, not a shoulder.** A standing bag's gather can taper slowly, since its neck rises; lying, a slow taper ending in a neck reads as a bottle on its side. Only the sandbag lies, so the fix stays in its spec. Suggested for the soft lump page's lying bag, not written, if a second lying bag comes: the gather short and low. Proposed.
 23. **"Two thirds each way" fits a rounded footprint, not a block.** Across, a lying sack's rounded sides lift off the ground; along, its square end and blunt gather don't. Suggested for the soft lump page's pressed-flat line, not written: lying, flat along the whole filled length, two thirds across. Proposed.
+
+## Revision 0.6, 2026-12-24: medium starts at 200
+
+Medium's triangle range now starts at 200, not 300 (agreed by the owner, [shared lists](../shared-lists.md#size-classes)). So folded under, 256 triangles, is now inside the range, and the spec's Exceptions no longer says it comes in under. No size, pick or part changed.

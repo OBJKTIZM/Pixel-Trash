@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Wood pallet
-status: draft 0.4, 2026-12-07
+status: draft 0.5, 2026-12-24
 reference: wood-pallet-reference.md
 also called: [pallet, skid, shipping pallet, stringer pallet, block pallet, gma pallet, euro pallet, eur pallet]
 group: Packaging
@@ -111,7 +111,7 @@ To add: a stringer pallet from a corner, showing the notches; a block pallet's l
 
 ## Exceptions
 
-None. Both variants are medium. A pallet is boxes: about 15 to 20 boards and blocks, with the notches. It comes in under its class's lowest triangle count, which is a guide, so it needs no exception.
+None. Both variants are medium. A pallet is boxes: about 15 to 20 boards and blocks, with the notches. It sits near the bottom of its class's triangle range.
 
 One tint zone: a pallet really is one tone of wood. The recipe's shading sets its boards apart.
 

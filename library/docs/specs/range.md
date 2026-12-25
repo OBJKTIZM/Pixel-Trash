@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Range
-status: draft 0.6, 2026-12-06
+status: draft 0.7, 2026-12-24
 reference: range-reference.md
 also called: [stove, cooker, cookstove, oven, kitchen stove, gas stove, electric stove, gas range, electric range, cooking range, stove and oven]
 group: Appliances
@@ -144,7 +144,7 @@ To add: a range dumped on a curb with its grates gone, a 1950s 40 inch range rus
 
 ## Exceptions
 
-None. Every variant is medium, and takes its size class's defaults. The smooth glass top, closed, comes out a little under the class's triangle floor; the floor is a guide, so it takes no exception.
+None. Every variant is medium, and takes its size class's defaults.
 
 ## Open
 

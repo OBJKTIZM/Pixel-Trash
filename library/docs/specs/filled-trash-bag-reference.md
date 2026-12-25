@@ -140,3 +140,7 @@ Draft 0.5. From the quick check on draft 0.4 (`field-guide/probes/filled-trash-b
 | The kitchen bag's first step down under 300 (new finding 1) | Nothing: the shared lists' rule allows it |
 
 22. **"Hangs outside" reads as hanging free.** Film folded over a gather lies on it; the recipe's words let a builder hold it off like a collar. Only the trash bag has an open state, so the fix stays in its phrase. Suggested for the soft lump page's open state, not written, if a second open bag comes: a folded-down rim lies on the gather. Proposed.
+
+## Revision 0.6, 2026-12-24: medium starts at 200
+
+Medium's triangle range now starts at 200, not 300 (agreed by the owner, [shared lists](../shared-lists.md#size-classes)). So the knotted contractor bag, 322 triangles with a knot of at most 100, stays inside the range without its knot, and the spec's Exceptions no longer says it comes in under. No size, pick or part changed.
