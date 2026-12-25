@@ -340,6 +340,7 @@ body {
 /* On a computer the word fades while the list wakes (js/results.js sets its opacity); not here */
 .phone-filters .filter {
   position: relative;
+  width: auto;
   height: 52px;
   padding: 0 var(--gutter);
   opacity: 1 !important;
@@ -350,9 +351,36 @@ body {
   display: none;
 }
 
+/* The computer's funnel gives way to the word, the sheet's title, set like the search; how many are on stands
+   at the right, before the ✕ */
 .phone-filters .filter-word {
+  display: block;
+  width: auto;
+  height: auto;
   color: var(--ink);
   cursor: default;
+}
+
+.phone-filters .filter-icon {
+  display: none;
+}
+
+.phone-filters .filter-title {
+  display: inline;
+}
+
+.phone-filters .filter-word,
+.phone-filters .filter-count {
+  font: 200 var(--title-size)/1.15 var(--head);
+  letter-spacing: -.02em;
+}
+
+.phone-filters .filter-count {
+  position: static;
+  margin-left: auto;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  pointer-events: auto;
 }
 
 .phone-filters .filter-clear {
@@ -360,7 +388,7 @@ body {
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: 0 -13px 0 0;
+  margin: 0 -13px 0 10px;
 }
 
 .phone-filters .filter-clear[hidden] {
@@ -378,6 +406,19 @@ body {
   transition: none;
   touch-action: pan-y;
   overscroll-behavior: contain;
+}
+
+/* The ✕ in the title clears them here */
+.phone-filters .filter-reset {
+  display: none;
+}
+
+.phone-filters .filter-head {
+  margin-bottom: 14px;
+}
+
+.phone-filters .filter-head .filter-list {
+  margin-bottom: 0;   /* the gap under Blanks is the line's own */
 }
 
 .phone-filters .filter-columns {

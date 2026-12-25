@@ -430,38 +430,50 @@ a {
 
 
 /* ---------- The filters ----------
-   Bottom left, under the column: the word Filter, set like the search, light and faint, lit when pointed at.
-   Pointing at it opens the panel of filters over the column, as the search's matches take it (js/filters.js);
-   the group words and category links step aside while it is open. With filters on, the word stays lit and
-   how many shows at the right, just before a ✕ that clears them. Like the search, the word gives way when
-   the list wakes. The owner's pick of mockups/filter-panel.html, 2026-12-08: way 1, opened by pointing. */
+   Top right, across from the search: a funnel, faint like the search's word and lit when pointed at.
+   Pointing at it drops the panel of filters over the column, as the search's matches take it (js/filters.js);
+   the group words and category links step aside while it is open. With filters on, the funnel stays lit and
+   how many shows small at its foot; *Clear*, at the panel's top, takes them off. Like the search, the funnel
+   gives way when the list wakes. The panel is the owner's pick of mockups/filter-panel.html, 2026-12-08: way 1,
+   opened by pointing; the word Filter in the bottom left corner until 2026-12-25, when the owner asked for the
+   funnel up here. */
+
+.sidebar {
+  --filter-room: 46px;   /* the funnel's box, as wide as the search's box is high */
+}
 
 .filter {
   position: absolute;
-  left: 0;
+  top: 0;
   right: 0;
-  bottom: 0;
   z-index: 7;
   isolation: isolate;
   display: flex;
   align-items: center;
   box-sizing: border-box;
+  width: var(--filter-room);
   height: var(--top-row);
-  padding: 18px 12px 22px var(--edge);
+  padding: 14px 0 10px;
 }
 
-/* The search's faint box, behind the words, sweeping in from the left, rounded the same */
+/* While the funnel is in the column (on a phone it is in the filters' sheet), the search stops short of it,
+   box and words, so the funnel shows whatever the search is doing */
+.sidebar:has(> .filter) > .search {
+  right: calc(var(--filter-room) + 4px);
+}
+
+/* The search's faint box, behind the funnel, rounded the same; it drops in from the top, as the panel does */
 .filter::before {
   content: '';
   position: absolute;
   z-index: -1;
-  top: 10px;
-  bottom: 14px;
-  left: calc(var(--edge) - 12px);
+  top: 14px;
+  bottom: 10px;
+  left: 0;
   right: 0;
   border-radius: 12px;
   background: color-mix(in srgb, var(--soft) 60%, var(--bg));
-  clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 0 100% 0);
   transition: clip-path .14s cubic-bezier(.4, 0, .6, 1);
   pointer-events: none;
 }
@@ -473,14 +485,15 @@ a {
   transition: clip-path .2s var(--ease);
 }
 
-.filter-word,
-.filter-count {
+.filter-word {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   border: 0;
   background: none;
   padding: 0;
   cursor: pointer;
-  font: 200 var(--title-size)/1.15 var(--head);
-  letter-spacing: -.02em;
   color: var(--faint);
   transition: color .15s;
 }
@@ -491,18 +504,40 @@ a {
   color: var(--ink);
 }
 
+.filter-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The word is the title of a phone's sheet (phone.css) */
+.filter-title {
+  display: none;
+}
+
+/* How many are on: small, at the funnel's foot, where its shape leaves room */
 .filter-count {
-  margin-left: auto;
-  color: var(--mute);
+  position: absolute;
+  right: 7px;
+  bottom: 17px;
+  font: 500 11px/1 Inter, sans-serif;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  pointer-events: none;
 }
 
 .filter-count:empty {
   display: none;
 }
 
+/* The ✕ that clears them is a phone's, in its sheet (phone.css); here *Clear* is in the panel */
 .filter-clear {
-  margin-left: 10px;
+  display: none;
   border: 0;
   background: none;
   padding: 0;
@@ -526,11 +561,7 @@ a {
   stroke-linecap: round;
 }
 
-.filter-clear[hidden] {
-  display: none;
-}
-
-/* The panel: the column from under the search to above the word, rising from the word. Its lists stand in
+/* The panel: the column from under the top row to its foot, dropping from the funnel. Its lists stand in
    two columns inside the column's own width, so they fit without scrolling (the owner's asking, 2026-12-09);
    Material, the long one, runs on from the first column into the second, where the script splits it so the
    two come out the same height (js/filters.js, split()); the others stay whole. In a window too short even
@@ -538,7 +569,7 @@ a {
 .filter-panel {
   position: absolute;
   top: var(--top-row);
-  bottom: var(--top-row);
+  bottom: 0;
   left: 0;
   right: 0;
   z-index: 6;
@@ -548,7 +579,7 @@ a {
   scrollbar-width: none;
   background: var(--bg);
   visibility: hidden;
-  clip-path: inset(100% 0 0 0);
+  clip-path: inset(0 0 100% 0);
   transition: clip-path .16s cubic-bezier(.4, 0, .6, 1), visibility .16s;
 }
 
@@ -560,6 +591,44 @@ a {
   visibility: visible;
   clip-path: inset(0);
   transition: clip-path .24s var(--ease);
+}
+
+/* The panel's top line: Blanks at the left; at the right, under the funnel, Clear, there while filters are on */
+.filter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filter-head .filter-list {
+  margin-bottom: 0;
+}
+
+.filter-head .filter-choice {
+  width: auto;
+}
+
+.filter-reset {
+  flex: none;
+  margin-right: 12px;
+  border: 0;
+  background: none;
+  padding: 3px 0;
+  cursor: pointer;
+  font: 400 var(--text-size)/1.3 Inter, sans-serif;
+  color: var(--mute);
+  transition: color .15s;
+}
+
+.filter-reset:hover {
+  color: var(--ink);
+}
+
+.filter-reset[hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 /* The two columns, each as wide as its own longest choice, the spare room between them */
@@ -668,7 +737,8 @@ a {
 /* A short window: the rows a little closer, so the two columns still fit */
 @media (max-height: 860px) {
   .filter-panel { padding-top: 6px; padding-bottom: 8px; }
-  .filter-list { margin-bottom: 9px; }
+  .filter-list, .filter-head { margin-bottom: 9px; }
+  .filter-reset { padding: 2px 0; }
   .filter-panel h3 { margin-bottom: 4px; }
   .filter-choice { padding: 2px 0; }
 }

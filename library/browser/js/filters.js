@@ -1,10 +1,11 @@
-// The filters: the word Filter in the bottom left corner, under the column, and a panel of filters that takes the
-// column over (the owner's pick of mockups/filter-panel.html, 2026-12-08: way 1, opened by pointing).
+// The filters: a funnel in the top right corner, across from the search, and a panel of filters that takes the
+// column over (the owner's pick of mockups/filter-panel.html, 2026-12-08: way 1, opened by pointing; the word
+// Filter in the bottom left corner until 2026-12-25, when the owner asked for the funnel at the top).
 //
-// Pointing at the word opens the panel over the column, as the search's matches take it; it stays while the
-// pointer is on the word or the panel, so filters can be ticked, and goes a quarter second after the pointer
+// Pointing at the funnel drops the panel over the column, as the search's matches take it; it stays while the
+// pointer is on the funnel or the panel, so filters can be ticked, and goes a quarter second after the pointer
 // leaves both. A click or a tap opens and shuts it too (a touch screen can't point). With filters on, how many
-// shows at the right, just before a ✕ that clears them.
+// shows small at the funnel's foot, and Clear, at the panel's top right, takes them off.
 //
 // Four lists, ticked on and off, each choice with how many objects it would show:
 //   Has         Spec, Model
@@ -27,8 +28,9 @@
 // blank squares is easy to get lost in). It isn't a filter: it adds, so the corner doesn't count it and the ✕
 // leaves it. The search still finds every object, blank or not.
 //
-// On a phone the word and the panel are in a sheet, opened by an icon (js/phone.js, which moves them there and
-// hears of each change by the event "filters-changed").
+// On a phone the corner and the panel are in a sheet, opened by an icon (js/phone.js, which moves them there and
+// hears of each change by the event "filters-changed"); the corner shows the word Filter there, the sheet's
+// title, with how many are on and a ✕ that clears them.
 import { groups, objects, escapeHtml } from './catalog.js';
 import { state, el, phone } from './state.js';
 import { modelSourceOf } from './models.js';
@@ -81,7 +83,7 @@ export const shownObjects = category => category.objects.filter(shows);
 export const shownCategories = group => group.categories.filter(category => category.objects.some(shows));
 
 
-// ---- The word and the panel
+// ---- The funnel and the panel
 
 const corner = el.filter, panel = el.filterPanel, word = el.filterWord, count = el.filterCount, clear = el.filterClear;
 const isOpen = () => el.app.classList.contains('filter-open');
@@ -113,8 +115,10 @@ function drawPanel() {
     from: byCount('from') };
   const row = (key, choice, n, on) => `<button class="filter-choice${on ? ' on' : ''}" data-list="${key}" data-choice="${escapeHtml(choice)}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}><span class="filter-name">${escapeHtml(choice)}</span><span class="filter-n">${n.toLocaleString()}</span></button>`;
   const blanks = every.filter(fact => !fact.pictured && fits(fact)).length;
-  const show = `<section class="filter-list" data-list="show"><div class="filter-choices">${row('show', 'Blanks', blanks, showBlanks)}</div></section>`;
-  panel.innerHTML = '<div class="filter-columns"><div class="filter-column">' + show + LISTS.map(([key, title]) => {
+  // The top line: Blanks, and across from it, under the funnel, Clear, there while filters are on (a phone has its ✕)
+  const head = `<div class="filter-head"><section class="filter-list" data-list="show"><div class="filter-choices">${row('show', 'Blanks', blanks, showBlanks)}</div></section>`
+    + `<button class="filter-reset"${filtering() ? '' : ' hidden'}>Clear</button></div>`;
+  panel.innerHTML = head + '<div class="filter-columns"><div class="filter-column">' + LISTS.map(([key, title]) => {
     const pool = all.filter(fact => fits(fact, key));
     const rows = choices[key].map(choice => {
       const n = pool.filter(fact => (key === 'has' ? hasChoice(fact, choice) : fact[key] === choice)).length;
@@ -148,6 +152,7 @@ function changed() {
   count.textContent = n || '';
   clear.hidden = !n;
   corner.classList.toggle('on', !!n);
+  word.setAttribute('aria-label', n ? `Filters, ${n} on` : 'Filters');
   // The group in view left empty: the first group that still has something
   if (state.group && !shownCategories(state.group).length) state.group = groups.find(group => shownCategories(group).length) || state.group;
   if (state.category && !shownCategories(state.group).includes(state.category)) state.category = null;
@@ -155,7 +160,13 @@ function changed() {
   tell();
 }
 
+function clearAll() {
+  for (const [key] of LISTS) chosen[key].clear();
+  changed();
+}
+
 panel.addEventListener('click', e => {
+  if (e.target.closest('.filter-reset')) return clearAll();
   const button = e.target.closest('.filter-choice');
   if (!button || button.disabled) return;
   if (button.dataset.list === 'show') {
@@ -168,15 +179,12 @@ panel.addEventListener('click', e => {
   changed();
 });
 
-clear.addEventListener('click', () => {
-  for (const [key] of LISTS) chosen[key].clear();
-  changed();
-});
+clear.addEventListener('click', clearAll);
 
-// Pointing opens it, and it stays while the pointer is on the word or the panel; leaving both puts it away
+// Pointing opens it, and it stays while the pointer is on the funnel or the panel; leaving both puts it away
 // after a short grace, so crossing from one to the other doesn't. A click with a mouse only opens it (it is
 // already open from pointing); a tap opens and shuts it. None of this on a phone: there the icon opens them, and
-// the word is only the sheet's title.
+// the corner is only the sheet's title.
 let shutTimer = 0;
 const stay = e => { if (e.pointerType !== 'mouse' || phone.matches) return; clearTimeout(shutTimer); setOpen(true); };
 const go = e => { if (e.pointerType !== 'mouse' || phone.matches) return; clearTimeout(shutTimer); shutTimer = setTimeout(() => setOpen(false), 250); };

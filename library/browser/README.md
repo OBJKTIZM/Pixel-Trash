@@ -59,17 +59,17 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 
 `js/filters.js`.
 
-- **The word *Filter*** sits in the bottom left corner, set like *Search*, with the same rounded box, and gives way when the list wakes, unless filters are on.
-- **Pointing at it opens the panel**, which takes the column from under the search to above the word; the group words and category links step aside. It stays while the pointer is on the word or the panel, and goes a quarter second after it leaves both. A click or tap opens and shuts it too; Esc shuts it.
-- ***Blanks*** stands at the panel's top, with how many there are. It adds to the gallery where a filter takes away, so the corner doesn't count it and the ✕ leaves it. The lists' counts leave the blanks out while they are hidden.
+- **A funnel** sits in the top right corner of the column, across from *Search* (the owner's ask, 2026-12-25; the word *Filter* in the bottom left corner before). It is faint like the search's word, and pointing at it lights it and drops the search's rounded box in behind it from the top. The search, box and words, stops short of the funnel, so the funnel shows whatever the search is doing. It gives way when the list wakes, unless filters are on.
+- **Pointing at it drops the panel** from the top, over the column from under the top row to its foot; the group words and category links step aside. It stays while the pointer is on the funnel or the panel, and goes a quarter second after it leaves both. A click or tap opens and shuts it too; Esc shuts it.
+- ***Blanks*** stands at the panel's top, with how many there are. It adds to the gallery where a filter takes away, so the funnel doesn't count it and *Clear* leaves it. The lists' counts leave the blanks out while they are hidden.
 - **Four lists**, each choice with how many objects it would show: *Has* (Spec, Model), *Size* (the size class), *Model from* (Scout, Imported, Probe, Bare prompt, Cup detail) and *Material*. No list of groups: the column already browses them. Choices in one list widen it; the lists narrow each other. A choice that would show nothing is faded.
 - **No scrolling.** The lists stand in two columns inside the left column's own width. Material, the long one, comes last and runs on into the second column, split so the two come out the same height; each column is as wide as its own longest choice. Each number sits just after its name, small and faint. Everything fits whole from a 1440 × 800 window up; a narrower window trims the longest names (Hard plastic, Woven plastic, ...) with an ellipsis, and a very short one scrolls the panel a little.
 - Material and size come from `docs/tags.md`, which `build.py` reads into `js/catalog-data.js`. Only the Packaging group is tagged so far, so ticking one leaves out every object not tagged yet. A second tile of an object, like *Juice box (imported)*, takes its object's tags.
 - *Model* counts a spec's object where a probe is served for it (or a test model stands in), read from the probes' list alone (`probes/index.json`; `modelSourceOf` in `js/models.js`), with no model built.
 - **What they leave out goes** from the gallery, the category links and the search. An empty category goes; an emptied group sends the gallery to the first group with something left. With one group left, the gallery shows it again after itself. Changing a filter closes the peek.
-- **With filters on**, the count shows at the right of the corner, before a ✕ that clears them. Nothing is kept for the next visit or held in the address.
-- The list's strip stops above the word's row, so heading for *Filter* doesn't open the list, and pointing at the word's row puts an open list to rest (`js/group-list.js`).
-- On a phone they are in a sheet, opened by an icon (*On a phone*, below).
+- **With filters on**, the funnel stays lit in its box, with how many are on small at its foot. *Clear*, at the panel's top right under the funnel, takes them off. Nothing is kept for the next visit or held in the address.
+- Pointing at the top row, the search or the funnel, puts an open list to rest (`js/group-list.js`). The list's strip runs to the column's foot again, now nothing sits there.
+- On a phone they are in a sheet, opened by an icon (*On a phone*, below); the sheet's title is the word *Filter*, with the count and a ✕ that clears them.
 
 ### The peek
 

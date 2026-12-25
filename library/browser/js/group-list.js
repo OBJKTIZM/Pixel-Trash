@@ -227,24 +227,21 @@ function overChosenWord(x, y) {
   return y >= top && y < top + list.rowHeight && x >= box.left - 8 && x <= box.right + 8;
 }
 
-// The top of the word Filter's row in the bottom left corner (js/filters.js), or the column's foot where it isn't shown (a phone)
-const filterTop = () => (el.filter.offsetParent ? el.filter.getBoundingClientRect().top : Infinity);
-
 // Whether a point opens the list at rest: the chosen word, or the strip down the left of the column, from
-// the word's top down to the word Filter's row, up to just short of the category links' words (so it takes
-// in their line). It stops above Filter, so heading for it doesn't open the list on the way (2026-12-08).
+// the word's top down to the column's foot, up to just short of the category links' words (so it takes
+// in their line). (It stopped above the word Filter while that sat in the bottom left corner, until 2026-12-25.)
 function inOpenZone(x, y) {
   if (overChosenWord(x, y)) return true;
   const box = reel.getBoundingClientRect();
   const right = box.left + parseFloat(getComputedStyle(el.categoryLinks).paddingLeft) - 16;
-  return y >= box.top + line && y <= box.bottom && y < filterTop() && x >= box.left && x < right;
+  return y >= box.top + line && y <= box.bottom && x >= box.left && x < right;
 }
 
 // The pointer moving over the column with the list at rest, on the list or on the category links over it.
 function pointAt(e) {
   if (e.pointerType === 'touch') return;
-  // The list is up, but the pointer has gone to where the search sits, or the word Filter: the list goes to rest and they come back.
-  if (e.clientY < el.search.getBoundingClientRect().bottom || e.clientY >= filterTop()) {
+  // The list is up, but the pointer has gone to the top row, where the search and the filters' funnel sit: the list goes to rest and they come back.
+  if (e.clientY < el.search.getBoundingClientRect().bottom) {
     clearTimeout(hoverTimer);
     onWord = false;
     if (list.wakeTo) wake(false);
