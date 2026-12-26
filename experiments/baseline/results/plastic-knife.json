@@ -1,0 +1,99 @@
+{
+ "object": "plastic knife",
+ "folder": "plastic-knife",
+ "made": {
+  "source": {
+   "triangles": 272,
+   "vertices": 816,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    175,
+    7,
+    18
+   ],
+   "parts": [
+    [
+     "knife",
+     272
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 45,
+    "by": {
+     "knife": 45
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 49,
+   "vertices": 59,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    175,
+    4,
+    18
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 24.9,
+    "averageOver2": 10.54,
+    "averageFarthest": 16.61,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 44.54,
+      "over2": 21.5,
+      "farthest": 26.6
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 27.18,
+      "over2": 14.56,
+      "farthest": 24.2
+     },
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 18.03,
+      "over2": 8.93,
+      "farthest": 22.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

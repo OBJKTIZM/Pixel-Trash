@@ -1,0 +1,103 @@
+{
+ "object": "putty knife",
+ "folder": "putty-knife",
+ "made": {
+  "source": {
+   "triangles": 214,
+   "vertices": 642,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    215,
+    28,
+    102
+   ],
+   "parts": [
+    [
+     "handle",
+     164
+    ],
+    [
+     "blade",
+     50
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 19,
+    "by": {
+     "handle": 19
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 78,
+   "vertices": 82,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    210,
+    32,
+    75
+   ],
+   "parts": [
+    [
+     "blade",
+     22
+    ],
+    [
+     "handle",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 73.52,
+    "averageOver2": 68.2,
+    "averageFarthest": 77.08,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 81.09,
+      "over2": 76.77,
+      "farthest": 115.9
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 93.92,
+      "over2": 89.75,
+      "farthest": 107.4
+     },
+     {
+      "turn": 230,
+      "up": 60,
+      "differ": 97.66,
+      "over2": 94.25,
+      "farthest": 104.7
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

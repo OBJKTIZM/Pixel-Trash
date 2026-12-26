@@ -454,5 +454,29 @@
   "fiberglass statue": {
     "class": "large",
     "module": "/experiments/scout/fiberglass-statue/model.js"
+  },
+  "plastic knife": {
+    "class": "small",
+    "module": "/experiments/scout/plastic-knife/model.js"
+  },
+  "table knife": {
+    "class": "small",
+    "module": "/experiments/scout/table-knife/model.js"
+  },
+  "kitchen knife": {
+    "class": "small",
+    "module": "/experiments/scout/kitchen-knife/model.js"
+  },
+  "putty knife": {
+    "class": "small",
+    "module": "/experiments/scout/putty-knife/model.js"
+  },
+  "utility knife": {
+    "class": "small",
+    "module": "/experiments/scout/utility-knife/model.js"
+  },
+  "knife block": {
+    "class": "small",
+    "module": "/experiments/scout/knife-block/model.js"
   }
 }

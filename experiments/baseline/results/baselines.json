@@ -2073,5 +2073,120 @@
    "map 1024x1024",
    "normalMap 1024x1024"
   ]
+ },
+ "plastic knife": {
+  "folder": "plastic-knife",
+  "class": "small",
+  "of": {
+   "scout": "plastic-knife"
+  },
+  "detailed": 272,
+  "triangles": 49,
+  "sizeMm": [
+   175,
+   4,
+   18
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 512x128"
+  ]
+ },
+ "table knife": {
+  "folder": "table-knife",
+  "class": "small",
+  "of": {
+   "scout": "table-knife"
+  },
+  "detailed": 130,
+  "triangles": 49,
+  "sizeMm": [
+   235,
+   11,
+   22
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 512x128"
+  ]
+ },
+ "kitchen knife": {
+  "folder": "kitchen-knife",
+  "class": "small",
+  "of": {
+   "scout": "kitchen-knife"
+  },
+  "detailed": 146,
+  "triangles": 63,
+  "sizeMm": [
+   332,
+   22,
+   49
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 512x256"
+  ]
+ },
+ "putty knife": {
+  "folder": "putty-knife",
+  "class": "small",
+  "of": {
+   "scout": "putty-knife"
+  },
+  "detailed": 214,
+  "triangles": 78,
+  "sizeMm": [
+   210,
+   32,
+   75
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 512x256"
+  ]
+ },
+ "utility knife": {
+  "folder": "utility-knife",
+  "class": "small",
+  "of": {
+   "scout": "utility-knife"
+  },
+  "detailed": 250,
+  "triangles": 69,
+  "sizeMm": [
+   170,
+   18,
+   32
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 512x256"
+  ]
+ },
+ "knife block": {
+  "folder": "knife-block",
+  "class": "small",
+  "of": {
+   "scout": "knife-block"
+  },
+  "detailed": 252,
+  "triangles": 118,
+  "sizeMm": [
+   100,
+   331,
+   222
+  ],
+  "meshes": 5,
+  "draws": 5,
+  "textures": [
+   "map 512x512",
+   "map 512x128"
+  ]
  }
 }

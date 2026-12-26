@@ -1,0 +1,101 @@
+{
+ "object": "kitchen knife",
+ "folder": "kitchen-knife",
+ "made": {
+  "source": {
+   "triangles": 146,
+   "vertices": 438,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    320,
+    22,
+    49
+   ],
+   "parts": [
+    [
+     "blade",
+     54
+    ],
+    [
+     "handle",
+     92
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 63,
+   "vertices": 68,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    332,
+    22,
+    49
+   ],
+   "parts": [
+    [
+     "blade",
+     13
+    ],
+    [
+     "handle",
+     50
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 12.88,
+    "averageOver2": 7.71,
+    "averageFarthest": 23.79,
+    "worst": [
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 13.84,
+      "over2": 9.79,
+      "farthest": 39.8
+     },
+     {
+      "turn": 95,
+      "up": 60,
+      "differ": 12.3,
+      "over2": 8.69,
+      "farthest": 35
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 14.01,
+      "over2": 10.43,
+      "farthest": 33.5
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

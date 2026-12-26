@@ -2055,3 +2055,22 @@ A test, on 2026-12-25, of building low from the start instead of building a deta
 - **There is no detailed version** behind these, so the browser has nothing to switch to.
 - **What went back:** a dent so wide that the basketball looked like a bowl; a worn tail that looked bitten off; scuffs that looked like scribbles; a black pad inside the helmet that looked like a missing picture.
 - **Known limits:** corners show a little on the basketball and the dartboard's rim. The skateboard's split tail is small. The pin's hairline crack shows only from above.
+
+### Thirty-sixth batch: eight knives from the tiers experiment (eight)
+
+Not built here. On 2026-12-25 the tiers experiment's knives pass ([experiments/tiers/](../tiers/README.md)) built eight knives the library doesn't list, by hand and low from the start, to one set of knife rules. The owner asked for them on the site the same day, so each one's `model.js` is copied here unchanged, with short notes, and measured with this experiment's tool. 429 triangles for the eight, 54 each.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| cleaver | 44 | 300 x 24 x 86 |
+| machete | 55 | 592 x 24 x 75 |
+| bread knife | 50 | 327 x 21 x 34 |
+| steak knife | 43 | 230 x 17 x 30 |
+| paring knife | 46 | 184 x 14 x 23 |
+| pocket knife | 55 | 113 x 11 x 83 |
+| hunting knife | 75 | 235 x 25 x 49 |
+| snap-off cutter | 61 | 188 x 17 x 24 |
+
+- **There is no detailed version** behind these, so the browser has nothing to switch to. Each has a step above, 71 to 143 triangles, in its tiers folder.
+- **The library doesn't list these eight objects,** so the browser shows them under Review, Not picked yet, until its list does.
+- **The six knives that were already here** (plastic, table, kitchen, putty and utility knife, and the knife block) got their tiers versions as baselines instead: see [experiments/baseline/](../baseline/README.md).

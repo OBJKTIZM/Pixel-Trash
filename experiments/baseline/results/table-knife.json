@@ -1,0 +1,97 @@
+{
+ "object": "table knife",
+ "folder": "table-knife",
+ "made": {
+  "source": {
+   "triangles": 130,
+   "vertices": 390,
+   "meshes": 1,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    235,
+    11,
+    22
+   ],
+   "parts": [
+    [
+     "knife",
+     130
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 49,
+   "vertices": 61,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    235,
+    11,
+    22
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 13.73,
+    "averageOver2": 4.45,
+    "averageFarthest": 8.75,
+    "worst": [
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 14.72,
+      "over2": 5.33,
+      "farthest": 13
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 11.59,
+      "over2": 4.33,
+      "farthest": 12
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 23.81,
+      "over2": 9,
+      "farthest": 11.3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

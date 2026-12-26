@@ -19087,5 +19087,229 @@
       550
     ],
     "errors": []
+  },
+  "cleaver": {
+    "level": "bare",
+    "object": "cleaver",
+    "from": "cleaver/model.js",
+    "class": "small",
+    "triangles": 44,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      24,
+      86
+    ],
+    "errors": []
+  },
+  "machete": {
+    "level": "bare",
+    "object": "machete",
+    "from": "machete/model.js",
+    "class": "medium",
+    "triangles": 55,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      592,
+      24,
+      75
+    ],
+    "errors": []
+  },
+  "bread knife": {
+    "level": "bare",
+    "object": "bread knife",
+    "from": "bread-knife/model.js",
+    "class": "small",
+    "triangles": 50,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      327,
+      21,
+      34
+    ],
+    "errors": []
+  },
+  "steak knife": {
+    "level": "bare",
+    "object": "steak knife",
+    "from": "steak-knife/model.js",
+    "class": "small",
+    "triangles": 43,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      230,
+      17,
+      30
+    ],
+    "errors": []
+  },
+  "paring knife": {
+    "level": "bare",
+    "object": "paring knife",
+    "from": "paring-knife/model.js",
+    "class": "small",
+    "triangles": 46,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      184,
+      14,
+      23
+    ],
+    "errors": []
+  },
+  "pocket knife": {
+    "level": "bare",
+    "object": "pocket knife",
+    "from": "pocket-knife/model.js",
+    "class": "small",
+    "triangles": 55,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      113,
+      11,
+      83
+    ],
+    "errors": []
+  },
+  "hunting knife": {
+    "level": "bare",
+    "object": "hunting knife",
+    "from": "hunting-knife/model.js",
+    "class": "small",
+    "triangles": 75,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      235,
+      25,
+      49
+    ],
+    "errors": []
+  },
+  "snap-off cutter": {
+    "level": "bare",
+    "object": "snap-off cutter",
+    "from": "snap-off-cutter/model.js",
+    "class": "small",
+    "triangles": 61,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      188,
+      17,
+      24
+    ],
+    "errors": []
   }
 }

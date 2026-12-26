@@ -489,3 +489,22 @@ node experiments/baseline/tools/list.mjs
 ```
 
 Where the accepted folder isn't the object's own name, `baseline` in `sources.json` names it.
+
+## The knives, from the tiers experiment
+
+Six baselines that weren't made by this experiment's process. On 2026-12-25 the tiers experiment's knives pass ([experiments/tiers/](../tiers/README.md)) rebuilt five knives and the knife block from a knife generator, silhouette first. The owner asked for them on the site the same day. Each folder here holds that description, built by `experiments/tiers/knives/family.js`.
+
+| Object | Detailed | Baseline | Cut | Folder |
+|---|---|---|---|---|
+| Plastic knife | 272 | 49 | 82% | `plastic-knife/` |
+| Table knife | 130 | 49 | 62% | `table-knife/` |
+| Kitchen knife | 146 | 63 | 57% | `kitchen-knife/` |
+| Putty knife | 214 | 78 | 64% | `putty-knife/` |
+| Utility knife | 250 | 69 | 72% | `utility-knife/` |
+| Knife block | 252 | 118 | 53% | `knife-block/` |
+
+That is 1,264 triangles down to 426, a cut of 66%.
+
+- **They are new takes, not cut-down copies.** The tiers experiment asks for the fewest triangles that still capture the object, so handles, colours and wear differ from the detailed models. The other baselines keep the detailed model's look.
+- **No "one step too far"** was built, and no review round was run here. The measurements are in `results/`.
+- **The utility knife is turned end for end,** so its blade points the way the detailed model's does.

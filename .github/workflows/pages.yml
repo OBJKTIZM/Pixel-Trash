@@ -3,6 +3,7 @@
 #   /           the Field Guide (redirects to site/): its site/, assets/ and data/
 #   /library/   the library browser, with the probes' models beside it under library/probes/, and the
 #               spec-weight, scout, cup detail and baseline experiments' models under library/experiments/
+#               (and the tiers experiment's knife generator, which six baselines are built by)
 # Only the files the pages load go online.
 name: Pixel Trash on GitHub Pages
 
@@ -27,6 +28,7 @@ on:
       - "experiments/cup-detail/results/cup.json"
       - "experiments/baseline/results/baselines.json"
       - "experiments/baseline/*/model.js"
+      - "experiments/tiers/knives/family.js"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -141,6 +143,10 @@ jobs:
             mkdir -p "$dest/$folder"
             cp "$folder/model.js" "$dest/$folder/"
           done
+          # The six knife baselines (2026-12-25) are built by the tiers experiment's knife generator, which they
+          # load from ../../tiers/knives/family.js: that one file goes up beside them.
+          mkdir -p ../../_site/library/experiments/tiers/knives
+          cp ../tiers/knives/family.js ../../_site/library/experiments/tiers/knives/
           du -sh "$dest"
       - name: Tidy
         run: |

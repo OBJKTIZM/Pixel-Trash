@@ -663,5 +663,13 @@
   "skateboard":             { "class": "medium" },
   "bike helmet":            { "class": "small" },
   "bowling pin":            { "class": "medium" },
-  "dartboard":              { "class": "medium" }
+  "dartboard":              { "class": "medium" },
+  "cleaver":               { "class": "small" },
+  "machete":               { "class": "medium" },
+  "bread knife":           { "class": "small" },
+  "steak knife":           { "class": "small" },
+  "paring knife":          { "class": "small" },
+  "pocket knife":          { "class": "small" },
+  "hunting knife":         { "class": "small" },
+  "snap-off cutter":       { "class": "small" }
 }
