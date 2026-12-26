@@ -4,7 +4,7 @@
 
 Two tags for every object, kept here in one light list so neither [objects.md](objects.md) nor the specs grow heavier: **material** and **size class**, as [database.md](database.md) plans them. The rest, broad material, burnable, rusts and floats, are worked out from these and aren't written here.
 
-All 20 groups, 1,704 objects. Packaging was tagged first and looked over by the owner; the other 19 groups followed its rules, tagged in six batches and then made to agree with each other.
+All 20 groups, 1,712 objects. Eight knives were added on 2026-12-25 (the owner's ask), tagged by the same rules. Packaging was tagged first and looked over by the owner; the other 19 groups followed its rules, tagged in six batches and then made to agree with each other.
 
 ## How to read it
 
@@ -114,13 +114,13 @@ Where each is used, by count (main in how many), with the first few objects:
 | 4. Furniture | 87 | 59 | 0 | 2 | 50 | 35 | 0 |
 | 5. Appliances | 83 | 64 | 0 | 14 | 63 | 6 | 0 |
 | 6. Electronics | 105 | 78 | 2 | 49 | 44 | 9 | 1 |
-| 7. Household | 182 | 115 | 2 | 70 | 96 | 14 | 0 |
+| 7. Household | 186 | 119 | 2 | 73 | 97 | 14 | 0 |
 | 8. Clothing | 85 | 57 | 3 | 41 | 40 | 1 | 0 |
-| 9. Personal | 86 | 61 | 10 | 62 | 12 | 2 | 0 |
+| 9. Personal | 87 | 62 | 10 | 63 | 12 | 2 | 0 |
 | 10. Military | 46 | 42 | 2 | 19 | 16 | 7 | 2 |
 | 11. Play | 81 | 62 | 3 | 29 | 34 | 13 | 2 |
-| 12. Hobby | 75 | 69 | 1 | 35 | 31 | 7 | 1 |
-| 13. Tools | 151 | 94 | 1 | 42 | 90 | 16 | 2 |
+| 12. Hobby | 76 | 70 | 1 | 36 | 31 | 7 | 1 |
+| 13. Tools | 153 | 95 | 1 | 43 | 91 | 16 | 2 |
 | 14. Building | 115 | 100 | 4 | 15 | 47 | 43 | 6 |
 | 15. Utilities | 81 | 66 | 1 | 23 | 39 | 16 | 2 |
 | 16. Vehicles | 98 | 73 | 0 | 21 | 55 | 19 | 3 |
@@ -128,9 +128,9 @@ Where each is used, by count (main in how many), with the first few objects:
 | 18. Public | 59 | 57 | 1 | 7 | 34 | 12 | 5 |
 | 19. Scrap | 53 | 44 | 9 | 23 | 11 | 4 | 6 |
 | 20. Debris | 44 | 41 | 2 | 8 | 22 | 11 | 1 |
-| **All** | **1704** | **1262** | **44** | **630** | **776** | **222** | **32** |
+| **All** | **1712** | **1269** | **44** | **636** | **778** | **222** | **32** |
 
-Main materials: steel 418, hard plastic 371, wood 182, fabric 134, aluminum 92, paper 73, glass 56, rubber 47, cardboard 36, plastic film 32, ceramic 27, cast iron 25, concrete 22, brass 19, plant matter 17, leather 17, vinyl 16, bone 13, flesh 13, food 12, rigid foam 11, woven plastic 10, fiberglass 8, coated board 6, foam 6, stone 6, copper 5, plaster 5, wax 4, brick 4, soil 3, asphalt 3, cork 2, hair 2, feathers 2, glass wool 2, ash 2, sand 1.
+Main materials: steel 425, hard plastic 372, wood 182, fabric 134, aluminum 92, paper 73, glass 56, rubber 47, cardboard 36, plastic film 32, ceramic 27, cast iron 25, concrete 22, brass 19, plant matter 17, leather 17, vinyl 16, bone 13, flesh 13, food 12, rigid foam 11, woven plastic 10, fiberglass 8, coated board 6, foam 6, stone 6, copper 5, plaster 5, wax 4, brick 4, soil 3, asphalt 3, cork 2, hair 2, feathers 2, glass wool 2, ash 2, sand 1.
 
 Most objects are small or medium. Large and huge gather in Furniture, Building, Public and Scrap, many of them by rules 14 and 16.
 
@@ -871,6 +871,10 @@ Derived tags can come from the Materials table in the shared lists: burnable and
 | Table knife | **steel** | small | |
 | Tongs | **steel**, hard plastic | small | |
 | Vegetable peeler | **steel**, hard plastic | small | |
+| Cleaver | **steel**, wood, hard plastic | small | Edge: about 29 to 32 cm, on the line. Near the kitchen knife: kept apart for its own outline (2026-12-25) |
+| Bread knife | **steel**, wood, hard plastic | medium | Edge: about 33 to 35 cm, just past small; the small budget would do. Near the kitchen knife: kept apart for its own outline |
+| Steak knife | **steel**, wood, hard plastic | small | Near the table knife and the kitchen knife: kept apart for its own outline |
+| Paring knife | **steel**, hard plastic, wood | small | Near the kitchen knife: kept apart for its own outline |
 
 ### Linens
 
@@ -1221,6 +1225,7 @@ Derived tags can come from the Materials table in the shared lists: burnable and
 | Earring | **brass** | tiny | Brass: proposed. Brass a rough fit for gold and silver |
 | Eyeglass case | **hard plastic**, vinyl, fabric | small | A hard shell under vinyl or fabric |
 | Trinket dish | **ceramic**, glass | small | Ceramic: proposed |
+| Pocket knife | **steel**, hard plastic, wood, bone, brass | small | Handle scales are plastic, wood or bone, with steel or brass caps |
 
 ### Vices
 
@@ -1543,6 +1548,7 @@ Derived tags can come from the Materials table in the shared lists: burnable and
 | Crab pot | **steel**, woven plastic | medium | Plastic-coated wire mesh; collapsible ring nets are woven plastic |
 | Bait bucket | **hard plastic**, rigid foam | small | Rigid foam: proposed, foam minnow buckets. Edge: about 25 to 35 cm |
 | Shotgun shell | **hard plastic**, brass, paper | small | Edge: about 7 cm, tiny's budget would do. Brass: proposed, its base; old hulls are paper |
+| Hunting knife | **steel**, leather, brass, wood, hard plastic | small | Which: a stacked leather handle with a brass guard taken; others are wood or plastic |
 
 ## 13. Tools
 
@@ -1590,6 +1596,8 @@ Derived tags can come from the Materials table in the shared lists: burnable and
 | Torque wrench | **steel** | medium | |
 | Transmission jack | **steel** | medium | Telescoping ones raise to about 1.9 m |
 | Wheel dolly | **steel** | medium | Which: taken as a dolly for moving a tire and wheel |
+| Machete | **steel**, wood, hard plastic | medium | |
+| Snap-off cutter | **hard plastic**, steel | small | Near the utility knife: kept apart for its own outline |
 
 ### Power tools
 
