@@ -4,7 +4,7 @@
 
 Two tags for every object, kept here in one light list so neither [objects.md](objects.md) nor the specs grow heavier: **material** and **size class**, as [database.md](database.md) plans them. The rest, broad material, burnable, rusts and floats, are worked out from these and aren't written here.
 
-All 20 groups, 1,712 objects. Eight knives were added on 2026-12-25 (the owner's ask), tagged by the same rules. Packaging was tagged first and looked over by the owner; the other 19 groups followed its rules, tagged in six batches and then made to agree with each other.
+All 20 groups, 1,717 objects. Eight knives were added on 2026-12-25 and five more objects on 2026-12-26 (the owner's asks), tagged by the same rules. Packaging was tagged first and looked over by the owner; the other 19 groups followed its rules, tagged in six batches and then made to agree with each other.
 
 ## How to read it
 
@@ -108,7 +108,7 @@ Where each is used, by count (main in how many), with the first few objects:
 
 | Group | Objects | Flagged | Tiny | Small | Medium | Large | Huge |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Packaging | 97 | 67 | 1 | 75 | 21 | 0 | 0 |
+| 1. Packaging | 100 | 69 | 1 | 78 | 21 | 0 | 0 |
 | 2. Paper | 63 | 36 | 0 | 50 | 13 | 0 | 0 |
 | 3. Organic | 59 | 43 | 2 | 29 | 25 | 3 | 0 |
 | 4. Furniture | 87 | 59 | 0 | 2 | 50 | 35 | 0 |
@@ -120,7 +120,7 @@ Where each is used, by count (main in how many), with the first few objects:
 | 10. Military | 46 | 42 | 2 | 19 | 16 | 7 | 2 |
 | 11. Play | 81 | 62 | 3 | 29 | 34 | 13 | 2 |
 | 12. Hobby | 76 | 70 | 1 | 36 | 31 | 7 | 1 |
-| 13. Tools | 153 | 95 | 1 | 43 | 91 | 16 | 2 |
+| 13. Tools | 155 | 97 | 1 | 44 | 92 | 16 | 2 |
 | 14. Building | 115 | 100 | 4 | 15 | 47 | 43 | 6 |
 | 15. Utilities | 81 | 66 | 1 | 23 | 39 | 16 | 2 |
 | 16. Vehicles | 98 | 73 | 0 | 21 | 55 | 19 | 3 |
@@ -128,9 +128,9 @@ Where each is used, by count (main in how many), with the first few objects:
 | 18. Public | 59 | 57 | 1 | 7 | 34 | 12 | 5 |
 | 19. Scrap | 53 | 44 | 9 | 23 | 11 | 4 | 6 |
 | 20. Debris | 44 | 41 | 2 | 8 | 22 | 11 | 1 |
-| **All** | **1712** | **1269** | **44** | **636** | **778** | **222** | **32** |
+| **All** | **1717** | **1273** | **44** | **640** | **779** | **222** | **32** |
 
-Main materials: steel 425, hard plastic 372, wood 182, fabric 134, aluminum 92, paper 73, glass 56, rubber 47, cardboard 36, plastic film 32, ceramic 27, cast iron 25, concrete 22, brass 19, plant matter 17, leather 17, vinyl 16, bone 13, flesh 13, food 12, rigid foam 11, woven plastic 10, fiberglass 8, coated board 6, foam 6, stone 6, copper 5, plaster 5, wax 4, brick 4, soil 3, asphalt 3, cork 2, hair 2, feathers 2, glass wool 2, ash 2, sand 1.
+Main materials: steel 426, hard plastic 373, wood 182, fabric 134, aluminum 92, paper 73, glass 57, rubber 47, cardboard 37, plastic film 33, ceramic 27, cast iron 25, concrete 22, brass 19, plant matter 17, leather 17, vinyl 16, bone 13, flesh 13, food 12, rigid foam 11, woven plastic 10, fiberglass 8, coated board 6, foam 6, stone 6, copper 5, plaster 5, wax 4, brick 4, soil 3, asphalt 3, cork 2, hair 2, feathers 2, glass wool 2, ash 2, sand 1.
 
 Most objects are small or medium. Large and huge gather in Furniture, Building, Public and Scrap, many of them by rules 14 and 16.
 
@@ -284,6 +284,9 @@ Derived tags can come from the Materials table in the shared lists: burnable and
 | Bulk sack | **woven plastic** | medium | Edge: a usual bag is about 90 cm by 90 by 110; tall ones reach large |
 | Plastic strapping | **hard plastic**, steel | medium | Taken as a cut tangle about a metre across. Steel strapping is older. Strap plastic bends more than hard plastic, but cracks and snaps as it ages |
 | Cardboard sheet | **cardboard** | medium | Spans: a flattened box is medium, a big sheet large |
+| Poly mailer | **plastic film** | small | Spans: common sizes are 25 to 33 cm, larger ones medium |
+| Moulded pulp insert | **cardboard** | small | Molded pulp counts as cardboard. Spans: a large appliance's insert is medium |
+| Tape gun | **hard plastic**, steel | small | |
 
 ## 2. Paper
 
@@ -1739,6 +1742,8 @@ Derived tags can come from the Materials table in the shared lists: burnable and
 | Oscilloscope | **hard plastic**, steel, aluminum, glass | medium | CRT ones, to about 2000, have a metal case and glass screen, about 45 cm deep |
 | Lab stool | **steel**, vinyl, hard plastic, wood | medium | |
 | Glass tubing | **glass** | medium | Which form: a straight length, about 1 to 1.5 m; a cut and bent piece is small |
+| Ring stand | **steel**, cast iron | medium | A rod of about 50 to 60 cm on a heavy base |
+| Graduated cylinder | **glass**, hard plastic | small | Which: a 100 ml one taken, about 25 cm; plastic ones are hard plastic |
 
 ## 14. Building
 

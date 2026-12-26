@@ -8,7 +8,7 @@ On 2026-12-02 the groups were regrouped into 20 (see Decisions in catalog.md). T
 
 Each object appears once, in one group. Tags and search cover everywhere else it might belong.
 
-From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed). On 2026-12-25 eight knives came from the tiers experiment's knives pass (the owner's ask), which had built models with no object to show on: cleaver, bread knife, steak knife, paring knife, pocket knife, hunting knife, machete and snap-off cutter. On 2026-12-08 five came from the owner's Trailer Park Simulator models, which had none to show on: milk jug, dog food bag, fish bones, rotten fruit and paper ball. The first 306 came from the trailer park's zones and rooms, 55 more from Grok's gas station service bay and junkyard research, and 14 trash-type ones from the rest of Grok's places (types 1 to 5 in [catalog.md](catalog.md)); [candidates.md](../research/places/candidates.md) has their scores and the objects still on hold.
+From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed). On 2026-12-26 five more came the same way, each with a scout model and no object to show on (the owner's ask, to clear the browser's Review group): poly mailer, moulded pulp insert, tape gun, ring stand and graduated cylinder. On 2026-12-25 eight knives came from the tiers experiment's knives pass (the owner's ask), which had built models with no object to show on: cleaver, bread knife, steak knife, paring knife, pocket knife, hunting knife, machete and snap-off cutter. On 2026-12-08 five came from the owner's Trailer Park Simulator models, which had none to show on: milk jug, dog food bag, fish bones, rotten fruit and paper ball. The first 306 came from the trailer park's zones and rooms, 55 more from Grok's gas station service bay and junkyard research, and 14 trash-type ones from the rest of Grok's places (types 1 to 5 in [catalog.md](catalog.md)); [candidates.md](../research/places/candidates.md) has their scores and the objects still on hold.
 
 ## 1. Packaging
 
@@ -17,7 +17,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 - **Tableware:** paper plate, foam plate, plastic fork, plastic knife, plastic spoon, drinking straw, cup lid, stir stick, food tray, paper napkin, chopsticks, skewer, sauce packet
 - **Products:** aerosol can, spray bottle, detergent jug, dish soap bottle, shampoo bottle, lotion pump bottle, toothpaste tube, deodorant stick, pill bottle, blister pack, tissue box, makeup compact, soap box, cosmetic jar, detergent box, mascara tube, medicine bottle, nail polish bottle, perfume bottle, scouring powder can, toilet bowl cleaner bottle, wipes tub, diaper package
 - **Bags & wraps:** plastic shopping bag, paper shopping bag, produce bag, resealable bag, plastic wrap roll, foil ball, foil tray, paper lunch bag, mesh fruit bag, six-pack ring, shrink wrap, ice bag, vacuum storage bag
-- **Shipping:** cardboard box, mailing tube, padded mailer, wood pallet, plastic pallet, foam packing block, packing peanuts, bubble sheet, packing tape roll, bulk sack, plastic strapping, cardboard sheet
+- **Shipping:** cardboard box, mailing tube, padded mailer, wood pallet, plastic pallet, foam packing block, packing peanuts, bubble sheet, packing tape roll, bulk sack, plastic strapping, cardboard sheet, poly mailer, moulded pulp insert, tape gun
 
 ## 2. Paper
 
@@ -117,7 +117,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 - **Machine parts:** electric motor, gearbox, gear, pulley, valve, pump, bearing, hydraulic cylinder, conveyor roller, control panel, pressure gauge, fan blade, drive belt, sprocket, small engine, blower wheel, heating element
 - **Energy:** portable generator, solar panel, fuel can, propane tank, fuel nozzle, small wind turbine, battery bank, transformer, inverter, fuel hand pump, electric meter box, propane exchange cage
 - **Farm:** hay bale, feed trough, feed sack, water trough, plow blade, harrow disc, tractor seat, milk can, chicken coop, egg basket, saddle, horseshoe, fence charger, seed spreader
-- **Lab:** beaker, flask, test tube, test tube rack, microscope, lab burner, specimen jar, petri dish, centrifuge, lab scale, fume hood, oscilloscope, lab stool, glass tubing
+- **Lab:** beaker, flask, test tube, test tube rack, microscope, lab burner, specimen jar, petri dish, centrifuge, lab scale, fume hood, oscilloscope, lab stool, glass tubing, ring stand, graduated cylinder
 
 ## 14. Building
 
