@@ -1,0 +1,98 @@
+{
+ "object": "kitchen knife",
+ "folder": "kitchen-knife",
+ "made": {
+  "old: Scout": {
+   "triangles": 146,
+   "vertices": 438,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    320,
+    22,
+    49
+   ],
+   "parts": [
+    [
+     "blade",
+     54
+    ],
+    [
+     "handle",
+     92
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 63,
+   "vertices": 68,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    332,
+    22,
+    49
+   ],
+   "parts": [
+    [
+     "blade",
+     13
+    ],
+    [
+     "handle",
+     50
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 73,
+   "vertices": 78,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    332,
+    22,
+    49
+   ],
+   "parts": [
+    [
+     "blade",
+     23
+    ],
+    [
+     "handle",
+     50
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

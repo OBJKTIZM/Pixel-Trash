@@ -1,0 +1,73 @@
+{
+ "object": "machete",
+ "folder": "machete-family",
+ "made": {
+  "lowest": {
+   "triangles": 57,
+   "vertices": 67,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    592,
+    25,
+    75
+   ],
+   "parts": [
+    [
+     "blade",
+     19
+    ],
+    [
+     "handle",
+     38
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 105,
+   "vertices": 98,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    592,
+    25,
+    75
+   ],
+   "parts": [
+    [
+     "blade",
+     31
+    ],
+    [
+     "handle",
+     74
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

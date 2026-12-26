@@ -1,0 +1,73 @@
+{
+ "object": "steak knife",
+ "folder": "steak-knife-family",
+ "made": {
+  "lowest": {
+   "triangles": 45,
+   "vertices": 57,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    230,
+    16,
+    30
+   ],
+   "parts": [
+    [
+     "blade",
+     13
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 67,
+   "vertices": 68,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    232,
+    16,
+    30
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     50
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

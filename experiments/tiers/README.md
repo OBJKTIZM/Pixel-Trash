@@ -69,6 +69,14 @@ Started 2026-12-25, after the owner looked at round one and called it a great su
 
 Started 2026-12-25, on the owner's go-ahead. Round two found that damage is cheap in triangles and dear in texture: each damaged copy drew its own copy of the object's texture. Round three rebuilds the same damage on the same three objects with no new texture, from [brief-3.md](brief-3.md). What it may use instead: moved corners, parts left out, darkening on the corners, and one shared damage sheet, [damage/sheet.js](damage/sheet.js), that every object can use.
 
+**The owner's verdict: no.** It saved the texture but looked like stickers, and was a downgrade from wear designed for each object. The sheet is not to be used on models. It and the shared versions stay as a record.
+
+## The knives pass
+
+Started 2026-12-25, on the owner's ask: try the system on one family. Thirteen knives, the five the library has and eight it lacks, from [brief-knives.md](brief-knives.md). One session builds a family generator and the five library knives from it (`knives/`). Two sessions build the eight missing knives by hand. Then the eight are put through the generator, to see whether one set of rules holds for knives it wasn't written around. Two steps only, lowest and one up. Wear is painted for each knife.
+
+It ran the same day. One set of rules held for the shape: the generator built eight knives it had never seen, within ten triangles of the hand-built ones, from descriptions of about 25 lines. It did not hold for wear and marks, where the hand-built knives are better on all eight. The five library knives went from 1,012 triangles to 308. The eight built from descriptions are in `<knife>-family/`, and the knife block takes its knives from the generator. See [learnings.md](learnings.md).
+
 ## Rules
 
 - **Nothing here changes the library, the Field Guide or another experiment.** Findings go to the owner; ideas move only with the owner's go-ahead.

@@ -1,0 +1,98 @@
+{
+ "object": "putty knife",
+ "folder": "putty-knife",
+ "made": {
+  "old: Scout": {
+   "triangles": 214,
+   "vertices": 642,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    215,
+    28,
+    102
+   ],
+   "parts": [
+    [
+     "handle",
+     164
+    ],
+    [
+     "blade",
+     50
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 78,
+   "vertices": 82,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    210,
+    32,
+    75
+   ],
+   "parts": [
+    [
+     "blade",
+     22
+    ],
+    [
+     "handle",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 94,
+   "vertices": 98,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    210,
+    32,
+    75
+   ],
+   "parts": [
+    [
+     "blade",
+     38
+    ],
+    [
+     "handle",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

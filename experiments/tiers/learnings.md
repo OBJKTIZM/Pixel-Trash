@@ -187,14 +187,86 @@ One fresh viewer for each shared version.
 - Fixed by the manager: the stage made see-through marks cast a square shadow. The kettle's builder found it.
 - Still wanted: low-angle and far views of damage. Nobody checked a piece set 1 mm off a surface in motion, only in still pictures.
 
-## Proposed after round three
+### The owner's verdict (2026-12-25): no
 
-Proposals. The owner hasn't agreed them.
+The owner looked at the shared versions and doesn't approve them: "cartoony", "like stickers placed on the objects", not specific to the object, and "a downgrade" from the wear the models already have, which is designed for each object, in a specific place, with a specific effect. The numbers above stand, but the look fails, so the shared sheet is not to be used on models. The shared versions stay in the three models as a record only.
+
+What this settles: wear and damage are painted for the object, in the object's own texture. How to do that without a texture copy for every damaged model is open again, and the owner wants a wider talk about textures and how to make them adjustable before anything more is tried.
+
+## Proposed after round three, and withdrawn
+
+Withdrawn after the owner's verdict above. Kept as a record of what was put forward.
 
 1. **Damage without a new texture is the normal way.** Its own repainted texture is kept for the few objects that are seen close and alone.
 2. **Each object keeps a small patch of its own inside** in its own texture, drawn once: the carton's bare board, the toaster's heater sheet. All three builders asked for this. The shared sheet then carries edges and marks, not insides.
 3. **A second sheet,** with every mark in a dark and a pale tone, solid patches filled to their borders, and the missing patches above.
 4. **A two-sided copy of the object's own material is allowed.** It saves the pocket behind a hole.
+
+## The knives pass (2026-12-25)
+
+The owner's question: knives "all sort of follow some kind of similar rules with differences based on the character and soul of that object", so can one set of rules build them? Thirteen knives and a knife block, from [brief-knives.md](brief-knives.md). One session wrote a generator ([knives/family.js](knives/family.js)) and its card ([knives/family.md](knives/family.md)) round the five knives the library has. Two sessions built eight more by hand, without seeing it. Then the generator built those eight from their plain descriptions alone, in `<knife>-family/`, and only afterwards looked at the hand-built ones.
+
+| Knife | Old model | Lowest | One up | Generator, from the description |
+|---|---|---|---|---|
+| Plastic knife | 272 | 49 | 75 | |
+| Table knife | 130 | 49 | 89 | |
+| Kitchen knife | 146 | 63 | 73 | |
+| Putty knife | 214 | 78 | 94 | |
+| Utility knife | 250 | 69 | 101 | |
+| Cleaver | | 44 | 84 | 48 / 72 |
+| Bread knife | | 50 | 76 | 51 / 71 |
+| Steak knife | | 43 | 71 | 45 / 67 |
+| Paring knife | | 46 | 74 | 49 / 71 |
+| Pocket knife | | 55 | 113 | 57 / 81 |
+| Hunting knife | | 75 | 143 | 85 / 129 |
+| Machete | | 55 | 113 | 57 / 105 |
+| Snap-off cutter | | 61 | 109 | 61 / 109 |
+| Knife block | 252 | 118 | 182 | its knives come from one description |
+
+The first five are the generator's; the eight below them are by hand. Every run finished without errors. The five library knives went from 1,012 triangles to 308.
+
+### One set of rules holds for the shape
+
+- **Every part is one thing:** a flat slab with a drawn outline. A blade is a slab that thins to its edge, a handle is a slab with its long edges cut off, and a ferrule, slider or guard is a small handle.
+- **Eight knives the generator had never seen needed no new kind of part.** Its counts land within ten triangles of the hand-built ones at the lowest step. A description took 21 to 25 lines against about 200 lines of code by hand.
+- **Proportion does the most work and is free.** The machete is the longest knife and ties for the fewest triangles.
+- **Teeth, nicks and holes are cut out of the texture** along the thin edge. They show in the black shadow and cost no triangles. Two sessions found this apart. The brief only offered shape or paint.
+- **The joint has to show in the outline.** The paring knife's shadow read as a crayon, then as a pocket knife, until its heel dropped 4 mm below the handle.
+- **A round or blunt tip needs its corners at the lowest step,** or the knife reads as a spear.
+- **Knives don't lie flat.** They rest the way their weight puts them: a heavy blade tips to the ground, a heavy handle holds the blade up.
+
+### It doesn't hold for wear and marks
+
+- **The hand-built version is better on all eight, almost always because of its paint.** The generator spreads soft blots. A hand-built knife has crisp, uneven marks drawn for that one object: the rust ring round the cleaver's hang hole, the hollow in each scallop, the hunting knife's uneven leather rings.
+- **Options pile up.** The eight knives added new options to the generator, and nine of them serve a single knife. The pocket knife alone took four.
+- **Some things it can't say at all:** a part out of the flat plane (a wire loop, a curled corner), a hollow, different paint on each side, a corner that moves between steps. The full list is in the family card.
+- **The builder's suggestion:** generate the shape and the clean paint, then draw two or three marks by hand for each knife. Not tried.
+
+This matches round three from the other side: wear that isn't designed for the object is where the look drops.
+
+### Where the family ends
+
+- **The putty knife** is the one that breaks a rule: its edge is at the front, not along the side.
+- **The pocket knife** needs a pivot, a fold angle and a slot. It lies half open, since only the bend shows that it folds.
+- **The snap-off cutter** half fits: its slider stands on the top face and its back differs from its front.
+- **The utility knife fitted** with no shape code of its own.
+
+### What the rules got wrong
+
+- **"About 2 mm is a pixel" was wrong.** At the judging distance a pixel is 0.4 mm on the small knives and 1.3 mm on the machete.
+- **One up adds little** to several knives, and in the generator it can only add corners, never move one.
+- **A real fold for the cleaver's bevel** cost 12 triangles and couldn't be told from paint. The machete's edge nicks as shape cost 12 and no viewer mentioned them.
+- **Wear can hide what a knife is.** A worn edge hid most of the bread knife's scallops until it was cut back.
+
+### The naming check wasn't blind
+
+An ordinary viewer started in the repo is shown the list of new folders, which named the knives. A builder caught it when viewers said so. The checks were run again with the picture copied out of the repo under a neutral name and a read-only viewer asked to say what else it could see.
+
+- **From the picture, all thirteen knives are named, blind.**
+- **From the black shadow from above,** the bread knife is not (1 of 3: a shadow shows no size, and it shares its outline with the plastic knife), and the generator's snap-off cutter is not. The pocket knife, machete and table knife are "probably".
+- **Still not clean:** the viewers could see the project's name, and some said it pushed them toward "disposable". Starting viewers from a folder outside the repo would rule that out.
+- **One up** on the four tool and outdoor knives was only checked by the first, not blind, viewers.
+- **Rounds one to three** were run while the whole experiment folder was one new entry, so no object's name showed. Not checked beyond that.
 
 ## Open
 
@@ -202,3 +274,5 @@ Proposals. The owner hasn't agreed them.
 - How much wear is right? The toaster's and the boombox's look light beside the owner's bar, the bare rusty oil drum.
 - The word for the lowest model: "lowest", "baseline" or "floor".
 - The wider "sits" answers (hole, relief, cut-out) and from how many views a feature must show.
+- Wear on a generated model: marks drawn by hand on top of the generator's paint, or another way. Waits for the texture talk the owner asked for.
+- Which family to try next, if any. Round containers cover the most objects.

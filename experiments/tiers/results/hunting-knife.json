@@ -1,0 +1,81 @@
+{
+ "object": "hunting knife",
+ "folder": "hunting-knife",
+ "made": {
+  "lowest": {
+   "triangles": 75,
+   "vertices": 117,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    235,
+    25,
+    49
+   ],
+   "parts": [
+    [
+     "Handle",
+     40
+    ],
+    [
+     "Blade",
+     15
+    ],
+    [
+     "Guard",
+     20
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 143,
+   "vertices": 195,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    237,
+    25,
+    48
+   ],
+   "parts": [
+    [
+     "Handle",
+     88
+    ],
+    [
+     "Blade",
+     27
+    ],
+    [
+     "Guard",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

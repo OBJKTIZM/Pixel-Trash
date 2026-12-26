@@ -1,0 +1,73 @@
+{
+ "object": "cleaver",
+ "folder": "cleaver",
+ "made": {
+  "lowest": {
+   "triangles": 44,
+   "vertices": 98,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    300,
+    24,
+    86
+   ],
+   "parts": [
+    [
+     "blade",
+     12
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 84,
+   "vertices": 194,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    301,
+    24,
+    86
+   ],
+   "parts": [
+    [
+     "blade",
+     28
+    ],
+    [
+     "handle",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

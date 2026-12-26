@@ -1,0 +1,112 @@
+{
+ "object": "utility knife",
+ "folder": "utility-knife",
+ "made": {
+  "old: Scout": {
+   "triangles": 250,
+   "vertices": 750,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    161,
+    20,
+    62
+   ],
+   "parts": [
+    [
+     "handle",
+     180
+    ],
+    [
+     "slider",
+     18
+    ],
+    [
+     "blade",
+     18
+    ],
+    [
+     "screw",
+     34
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 69,
+   "vertices": 105,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    170,
+    18,
+    32
+   ],
+   "parts": [
+    [
+     "blade",
+     7
+    ],
+    [
+     "handle",
+     62
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 101,
+   "vertices": 145,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 512x256"
+   ],
+   "sizeMm": [
+    170,
+    18,
+    36
+   ],
+   "parts": [
+    [
+     "blade",
+     7
+    ],
+    [
+     "handle",
+     74
+    ],
+    [
+     "slider",
+     20
+    ]
+   ],
+   "unseen": {
+    "total": 4,
+    "by": {
+     "slider": 4
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

@@ -89,5 +89,91 @@
     "module": "/experiments/scout/boombox/model.js"
    }
   ]
+ },
+ "plastic knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/plastic-knife/model.js"
+   }
+  ]
+ },
+ "table knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/table-knife/model.js"
+   }
+  ]
+ },
+ "kitchen knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/kitchen-knife/model.js"
+   }
+  ]
+ },
+ "putty knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/putty-knife/model.js"
+   }
+  ]
+ },
+ "utility knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/utility-knife/model.js"
+   }
+  ]
+ },
+ "cleaver": {
+  "class": "small",
+  "old": []
+ },
+ "bread knife": {
+  "class": "small",
+  "old": []
+ },
+ "steak knife": {
+  "class": "small",
+  "old": []
+ },
+ "paring knife": {
+  "class": "small",
+  "old": []
+ },
+ "pocket knife": {
+  "class": "small",
+  "old": []
+ },
+ "hunting knife": {
+  "class": "small",
+  "old": []
+ },
+ "snap-off cutter": {
+  "class": "small",
+  "old": []
+ },
+ "machete": {
+  "class": "medium",
+  "old": []
+ },
+ "knife block": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/knife-block/model.js"
+   }
+  ]
  }
 }

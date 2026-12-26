@@ -1,0 +1,81 @@
+{
+ "object": "snap-off cutter",
+ "folder": "snap-off-cutter-family",
+ "made": {
+  "lowest": {
+   "triangles": 61,
+   "vertices": 87,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    188,
+    17,
+    24
+   ],
+   "parts": [
+    [
+     "blade",
+     7
+    ],
+    [
+     "handle",
+     44
+    ],
+    [
+     "slider",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 109,
+   "vertices": 121,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    188,
+    17,
+    24
+   ],
+   "parts": [
+    [
+     "blade",
+     7
+    ],
+    [
+     "handle",
+     92
+    ],
+    [
+     "slider",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

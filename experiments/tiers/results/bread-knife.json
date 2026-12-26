@@ -1,0 +1,73 @@
+{
+ "object": "bread knife",
+ "folder": "bread-knife",
+ "made": {
+  "lowest": {
+   "triangles": 50,
+   "vertices": 108,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    327,
+    21,
+    34
+   ],
+   "parts": [
+    [
+     "blade",
+     18
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 76,
+   "vertices": 174,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    328,
+    21,
+    34
+   ],
+   "parts": [
+    [
+     "blade",
+     20
+    ],
+    [
+     "handle",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

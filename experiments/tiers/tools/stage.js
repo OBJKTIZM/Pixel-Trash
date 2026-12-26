@@ -8,7 +8,9 @@ import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import * as damageSheet from "/experiments/tiers/damage/sheet.js";
 
-const sources = await (await fetch("../sources.json")).json();
+// Another experiment can use this stage: stage.html?root=textures reads experiments/textures/sources.json and its folders.
+const ROOT = new URLSearchParams(location.search).get("root") || "tiers";
+const sources = await (await fetch(`/experiments/${ROOT}/sources.json`)).json();
 const JUDGED_AT = { tiny: 0.6, small: 0.6, medium: 2, large: 3 };   // metres, the library's size classes
 const STEPS = ["far", "lowest", "one up", "two up"];
 const FAR = 10;   // the far step is judged at ten times the judging distance
@@ -45,6 +47,7 @@ const main = () => Object.keys(models).filter((k) => k.startsWith("old: ") || ST
 const kinds = () => Object.keys(models).filter((k) => k.startsWith("damage: "));
 // The same damage built without a texture of its own, from the shared damage sheet: export const shared = [...].
 const shares = () => Object.keys(models).filter((k) => k.startsWith("shared: "));
+const ages = () => Object.keys(models).filter((k) => k.startsWith("age: "));
 const steps = () => STEPS.filter((k) => models[k]);
 let cls = "medium", sphere = null;
 
@@ -78,12 +81,14 @@ async function open(object, folder) {
   const made = {};
   for (const entry of src.old || []) made[`old: ${entry.name}`] = await old(entry);
   if (folder) {
-    const mod = await import(`/experiments/tiers/${folder}/model.js?${Date.now()}`);
+    const mod = await import(`/experiments/${ROOT}/${folder}/model.js?${Date.now()}`);
     // A model says which steps and which kinds of damage it has: export const steps = [...], export const damages = [...].
     const has = mod.steps || ["lowest", "one up", "two up"];
     for (const step of STEPS) if (has.includes(step)) { reseed(); const g = mod.default(step); if (g) made[step] = join(g); }
     for (const step of STEPS) if (made[step]) { reseed(); const g = mod.default(step, { clean: true }); if (g) made[`clean: ${step}`] = join(g); }
     for (const kind of mod.damages || []) { reseed(); const g = mod.default("lowest", { damage: kind }); if (g) made[`damage: ${kind}`] = join(g); }
+    // A model with an age dial says which ages to draw: export const ages = [0, 0.5, 1], built as make("lowest", { age }).
+    for (const age of mod.ages || []) { reseed(); const g = mod.default("lowest", { age }); if (g) made[`age: ${age}`] = join(g); }
     for (const kind of mod.shared || []) { reseed(); const g = mod.default("lowest", { damage: kind, shared: true }); if (g) made[`shared: ${kind}`] = join(g); }
   }
   if (!Object.keys(made).length) throw new Error("nothing to draw: no old models and no folder");
@@ -190,6 +195,11 @@ function damage(size = 360, set = "damage") {
   if (!which.length || !models.lowest) return null;
   const base = count("lowest").triangles, plus = (k) => { const d = count(k).triangles - base; return k === "lowest" ? "" : ` (${d < 0 ? "" : "+"}${d})`; };
   return sheet(size, ["lowest", ...which], [["hero", 0], ["hero", 1], ["hero", 2], [[0, 10], 2], ["back", 0], ["top", 0]], (k) => `${label(k)}: ${count(k).triangles}${plus(k)}`);
+}
+// One model at each age it offers, clean to oldest: textured, from the front, the back, above and below.
+function aged(size = 400) {
+  const which = ages();
+  return which.length ? sheet(size, which, [["hero", 0], ["back", 0], ["top", 0], ["below", 0]], (k) => label(k)) : null;
 }
 // Both ways of doing each kind of damage, one above the other: its own texture, then the shared sheet.
 function versus(size = 400) {
@@ -366,4 +376,4 @@ async function glb(which) {
 }
 function one(which, view, size = 900, how = 0) { draw(which, view, size, how); return renderer.domElement.toDataURL("image/png"); }
 
-window.stage = { which: main, steps, kinds, shares, open, count, sheet, damage, versus, newTextures, sheetPicture, clean, shadows, near, far, around, unseen, spareFlat, glb, one, ready: true };
+window.stage = { which: main, steps, kinds, shares, ages, aged, open, count, sheet, damage, versus, newTextures, sheetPicture, clean, shadows, near, far, around, unseen, spareFlat, glb, one, ready: true };
