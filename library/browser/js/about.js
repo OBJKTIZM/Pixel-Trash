@@ -46,7 +46,7 @@ export function aboutHtml(object) {
 
   const others = [...siblings(object)];
   return `<div class="about">
-    <p class="note about-what">${made.picked && made.level !== 'baseline' ? (made.rungs ? 'The owner\'s pick for the library. ' : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.trailerPark ? (made.looks?.length > 1 ? 'Built in the page from its code, which picks by chance: each copy is one pick, the same every time. ' : 'Built in the page from its code, the same every time. ') : ''}${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
+    <p class="note about-what">${made.picked && made.level !== 'baseline' ? (made.rungs ? 'The owner\'s pick for the library. ' : made.byDefault ? `The library's model, from ${escapeHtml(made.name)}. ` : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.trailerPark ? (made.looks?.length > 1 ? 'Built in the page from its code, which picks by chance: each copy is one pick, the same every time. ' : 'Built in the page from its code, the same every time. ') : ''}${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
     <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
     ${made.level === 'pack' || made.level === 'baseline' || made.rungs ? '' : `<div class="section-head">Your rating</div>
     <dl class="facts">${rating}</dl>`}
@@ -62,7 +62,7 @@ function* siblings(object) {
   const base = made.base ?? made.name;   // a repeat take is still its object
   const own = objectById(slug(base));
   if (own && !own.experiment) yield { id: own.id, label: `${own.name} · the library's, ${own.started ? 'full spec' : 'no spec yet'}` };
-  else if (own?.experiment?.picked && own !== object) yield { id: own.id, label: `${own.name} · the library's, the owner's pick` };
+  else if (own?.experiment?.picked && own !== object) yield { id: own.id, label: `${own.name} · the library's, ${own.experiment.byDefault ? 'its model' : 'the owner\'s pick'}` };
   for (const other of objects) {
     if (other.experiment && other !== object && (other.experiment.base ?? other.experiment.name) === base) yield { id: other.id, label: `${other.name} · ${other.experiment.levelName.toLowerCase()}` };
   }

@@ -87,13 +87,17 @@ export const groups = data.groups.map(source => {
 // - An object shows the owner's pick: a scout model, the cup's ladder, a pack file or, where it showed nothing
 //   else, the pack's code (pack/trailer-park/). A model that is the one its object shows has no tile of its own,
 //   and nor has a probe's built-to-spec model, since the object shows its probe.
-// - Every other model of an object, from the other tests (bare prompt, imported, scout models no pick
-//   ruled on), is a tile just after its object, named for itself and its level: "Couch (scout)". A second tile
+// - An object no pick ruled on shows its model all the same (2026-12-26, the owner's ask: the site works by its
+//   categories, and every model is taken as approved): its scout model, the latest take where it has several.
+//   picks.json only chooses between takes now. Until then such models waited in Review, half of all there were.
+// - Every other model of an object, from the other tests (bare prompt, imported) and the scout takes its object
+//   doesn't show, is a tile just after its object, named for itself and its level: "Couch (scout)". A second tile
 //   of the same name is numbered: "Traffic cone (imported 2)", as two imported models can share an object.
-// - Review, a group of its own at the end: Duplicates holds the scout takes that lost to a pick (the gum wad's
-//   takes but the fourth), and Not picked yet the scout models that are their object's only model, never picked.
+// - Review, a group of its own at the end, shows only while it holds something: No object yet, the models whose
+//   object the library's list (docs/objects.md) doesn't have.
 // The scout's names that the library words differently
-const LIBRARY_NAME = { 'claw hammer': 'hammer', 'work glove': 'glove', 'tv remote': 'remote control', 'table fan': 'desk fan' };
+// (and one that is a state of a library object, not an object: it sits beside that object)
+const LIBRARY_NAME = { 'claw hammer': 'hammer', 'work glove': 'glove', 'tv remote': 'remote control', 'table fan': 'desk fan', 'snagged plastic shopping bag': 'plastic shopping bag' };
 const experiment = await loadExperiment();
 if (experiment) {
   const library = groups.flatMap(each => each.categories).flatMap(each => each.objects);
@@ -138,11 +142,18 @@ if (experiment) {
     if (!own.experiment && !own.started) own.experiment = { ...made, picked: true };
     else besides(own, `${own.plainName} (${made.short})`, made);
   }
+  // No pick ruled on it: an object that still shows nothing shows its scout model, the latest take
+  const scout = experiment.levels.find(each => each.key === 'scout');
+  const takeOf = name => Number(/ take (\d+)$/.exec(name)?.[1] ?? 1);
+  for (const made of scout?.objects || []) {
+    const own = ownOf(made.base ?? made.name);
+    if (!own || own.started || (own.experiment && !own.experiment.byDefault)) continue;
+    if (!own.experiment || takeOf(made.name) > takeOf(own.experiment.name)) own.experiment = { ...made, level: scout.key, levelName: scout.name, short: scout.short, picked: true, byDefault: true };
+  }
   // Every other model, by its object
   const review = { id: 'review', name: 'Review', categories: [] };
-  const duplicates = { id: 'duplicates', name: 'Duplicates', group: review, objects: [] };
-  const unpicked = { id: 'not_picked_yet', name: 'Not picked yet', group: review, objects: [] };
-  review.categories = [duplicates, unpicked];
+  const unlisted = { id: 'no_object_yet', name: 'No object yet', group: review, objects: [] };
+  review.categories = [unlisted];
   for (const level of experiment.levels) {
     for (const each of level.objects) {
       const made = { ...each, level: level.key, levelName: level.name, short: level.short };
@@ -150,10 +161,11 @@ if (experiment) {
       const own = ownOf(made.base ?? made.name);
       const shown = own?.experiment;
       if (level.key === 'full' || (shown && shown.level === made.level && shown.name === made.name)) continue;   // the object shows it
-      const into = !own || (!shown && !own.started) ? unpicked : level.key === 'scout' && shown?.level === 'scout' ? duplicates : null;
-      if (into) plainName = unique(plainName);
-      if (into) into.objects.push({ id: slug(plainName), name: capitalize(plainName), plainName, category: into, group: review, also: [], started: false, experiment: made });
-      else besides(own, plainName, made);
+      // Another test's model of an object that shows nothing is its model too, as a scout's is above
+      if (own && !shown && !own.started) { own.experiment = { ...made, picked: true, byDefault: true }; continue; }
+      if (own) { besides(own, plainName, made); continue; }
+      plainName = unique(plainName);
+      unlisted.objects.push({ id: slug(plainName), name: capitalize(plainName), plainName, category: unlisted, group: review, also: [], started: false, experiment: made });
     }
   }
   if (review.categories.some(each => each.objects.length)) {
