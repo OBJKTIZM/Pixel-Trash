@@ -2072,5 +2072,5 @@ Not built here. On 2026-12-25 the tiers experiment's knives pass ([experiments/t
 | snap-off cutter | 61 | 188 x 17 x 24 |
 
 - **There is no detailed version** behind these, so the browser has nothing to switch to. Each has a step above, 71 to 143 triangles, in its tiers folder.
-- **The library doesn't list these eight objects,** so the browser shows them under Review, Not picked yet, until its list does.
+- **The library's list got these eight objects the same day,** on the owner's word, and `picks.json` picks each one's model: four in Kitchenware, the pocket knife in Belongings, the hunting knife in Hunting & fishing, the machete and the snap-off cutter in Hand tools.
 - **The six knives that were already here** (plastic, table, kitchen, putty and utility knife, and the knife block) got their tiers versions as baselines instead: see [experiments/baseline/](../baseline/README.md).
