@@ -1,0 +1,86 @@
+{
+ "object": "plastic knife",
+ "folder": "plastic-knife",
+ "made": {
+  "old: Scout": {
+   "triangles": 272,
+   "vertices": 816,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    175,
+    7,
+    18
+   ],
+   "parts": [
+    [
+     "knife",
+     272
+    ]
+   ]
+  },
+  "old: Generator": {
+   "triangles": 49,
+   "vertices": 147,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    175,
+    4,
+    18
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 49,
+   "vertices": 59,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    175,
+    4,
+    18
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

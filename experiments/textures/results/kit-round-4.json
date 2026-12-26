@@ -1,0 +1,394 @@
+{
+ "cleaver": {
+  "By hand": {
+   "plain": 0.698,
+   "slight": 0.095,
+   "covered": 0.207,
+   "moved": 0.69
+  },
+  "Generator": {
+   "plain": 0.717,
+   "slight": 0.132,
+   "covered": 0.152,
+   "moved": 0.72,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.616,
+   "slight": 0.082,
+   "covered": 0.302,
+   "moved": 0.23,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "machete": {
+  "By hand": {
+   "plain": 0.618,
+   "slight": 0.046,
+   "covered": 0.336,
+   "moved": 0.22
+  },
+  "Generator": {
+   "plain": 0.506,
+   "slight": 0.19,
+   "covered": 0.303,
+   "moved": 0.46,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.495,
+   "slight": 0.14,
+   "covered": 0.365,
+   "moved": 0.5,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "paring knife": {
+  "By hand": {
+   "plain": 0.566,
+   "slight": 0.072,
+   "covered": 0.362,
+   "moved": 0.41
+  },
+  "Generator": {
+   "plain": 0.536,
+   "slight": 0.144,
+   "covered": 0.32,
+   "moved": 0.79,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.577,
+   "slight": 0.1,
+   "covered": 0.323,
+   "moved": 0.08,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "hunting knife": {
+  "By hand": {
+   "plain": 0.649,
+   "slight": 0.06,
+   "covered": 0.291,
+   "moved": 0.26
+  },
+  "Generator": {
+   "plain": 0.667,
+   "slight": 0.119,
+   "covered": 0.214,
+   "moved": 1.28,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.574,
+   "slight": 0.128,
+   "covered": 0.298,
+   "moved": 0.49,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "oil drum": {
+  "Original": {
+   "plain": 0.252,
+   "slight": 0.31,
+   "covered": 0.438,
+   "moved": 2.89,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.372,
+   "slight": 0.287,
+   "covered": 0.341,
+   "moved": 1.09
+  }
+ },
+ "toaster": {
+  "Original": {
+   "plain": 0.928,
+   "slight": 0.02,
+   "covered": 0.052,
+   "moved": 0.07
+  },
+  "Kit": {
+   "plain": 0.867,
+   "slight": 0.103,
+   "covered": 0.03,
+   "moved": 0.15
+  }
+ },
+ "milk carton": {
+  "Original": {
+   "plain": 0.771,
+   "slight": 0.011,
+   "covered": 0.219,
+   "moved": 0.01
+  },
+  "Kit": {
+   "plain": 0.648,
+   "slight": 0.124,
+   "covered": 0.227,
+   "moved": 0.56
+  }
+ },
+ "plastic knife": {
+  "Scout": {
+   "plain": 0.12,
+   "slight": 0.149,
+   "covered": 0.731,
+   "moved": 1.25,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.553,
+   "slight": 0.149,
+   "covered": 0.298,
+   "moved": 0.6,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.632,
+   "slight": 0.075,
+   "covered": 0.293,
+   "moved": 0.65,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "table knife": {
+  "Scout": {
+   "plain": 0.001,
+   "slight": 0.138,
+   "covered": 0.861,
+   "moved": 2.4,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.584,
+   "slight": 0.083,
+   "covered": 0.333,
+   "moved": 0.19,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.634,
+   "slight": 0.028,
+   "covered": 0.338,
+   "moved": 0.13,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "kitchen knife": {
+  "Scout": {
+   "plain": 0.009,
+   "slight": 0.066,
+   "covered": 0.925,
+   "moved": 0.52,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.778,
+   "slight": 0.109,
+   "covered": 0.113,
+   "moved": 0.06,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.581,
+   "slight": 0.119,
+   "covered": 0.3,
+   "moved": 0.26,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "putty knife": {
+  "Scout": {
+   "plain": 0.032,
+   "slight": 0.047,
+   "covered": 0.921,
+   "moved": 2.9,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.61,
+   "slight": 0.162,
+   "covered": 0.227,
+   "moved": 0.14,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.577,
+   "slight": 0.117,
+   "covered": 0.306,
+   "moved": 0.39
+  }
+ },
+ "utility knife": {
+  "Scout": {
+   "plain": 0.019,
+   "slight": 0.023,
+   "covered": 0.958,
+   "moved": 1.44,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.778,
+   "slight": 0.055,
+   "covered": 0.166,
+   "moved": 0.14,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.704,
+   "slight": 0.06,
+   "covered": 0.236,
+   "moved": 0.47,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "bread knife": {
+  "By hand": {
+   "plain": 0.709,
+   "slight": 0.068,
+   "covered": 0.223,
+   "moved": 0.07
+  },
+  "Generator": {
+   "plain": 0.678,
+   "slight": 0.109,
+   "covered": 0.212,
+   "moved": 0.15,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.752,
+   "slight": 0.077,
+   "covered": 0.17,
+   "moved": 0.3,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "steak knife": {
+  "By hand": {
+   "plain": 0.554,
+   "slight": 0.053,
+   "covered": 0.393,
+   "moved": 0.06
+  },
+  "Generator": {
+   "plain": 0.529,
+   "slight": 0.143,
+   "covered": 0.328,
+   "moved": 0.49,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.598,
+   "slight": 0.035,
+   "covered": 0.367,
+   "moved": 0.08,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "pocket knife": {
+  "By hand": {
+   "plain": 0.65,
+   "slight": 0.076,
+   "covered": 0.274,
+   "moved": 0.17
+  },
+  "Generator": {
+   "plain": 0.59,
+   "slight": 0.116,
+   "covered": 0.294,
+   "moved": 0.1,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.569,
+   "slight": 0.061,
+   "covered": 0.37,
+   "moved": 0.2,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "snap-off cutter": {
+  "By hand": {
+   "plain": 0.72,
+   "slight": 0.051,
+   "covered": 0.228,
+   "moved": 0.25
+  },
+  "Generator": {
+   "plain": 0.656,
+   "slight": 0.109,
+   "covered": 0.236,
+   "moved": 0.2,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.604,
+   "slight": 0.102,
+   "covered": 0.294,
+   "moved": 0.11,
+   "against": "the kit's clean one: this model can't be built clean"
+  }
+ },
+ "car tire": {
+  "Original": {
+   "plain": 0.465,
+   "slight": 0.41,
+   "covered": 0.125,
+   "moved": 2.33,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.567,
+   "slight": 0.265,
+   "covered": 0.168,
+   "moved": 0.2
+  }
+ },
+ "teddy bear": {
+  "Original": {
+   "plain": 0.747,
+   "slight": 0.057,
+   "covered": 0.197,
+   "moved": 0.21
+  },
+  "Kit": {
+   "plain": 0.777,
+   "slight": 0.076,
+   "covered": 0.148,
+   "moved": 0.17
+  }
+ },
+ "wine bottle": {
+  "Original": {
+   "plain": 0.721,
+   "slight": 0.225,
+   "covered": 0.054,
+   "moved": 0.68,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.562,
+   "slight": 0.301,
+   "covered": 0.137,
+   "moved": 0.8
+  }
+ },
+ "wood crate": {
+  "Original": {
+   "plain": 0.365,
+   "slight": 0.425,
+   "covered": 0.21,
+   "moved": 2.63,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.239,
+   "slight": 0.753,
+   "covered": 0.008,
+   "moved": 0.49
+  }
+ }
+}

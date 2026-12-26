@@ -1,0 +1,75 @@
+{
+ "oil-drum": {
+  "original": {
+   "plain": 0.25,
+   "slight": 0.31,
+   "covered": 0.44,
+   "strength": 4.3
+  },
+  "kit": {
+   "plain": 0.635,
+   "slight": 0.031,
+   "covered": 0.335,
+   "strength": 5.9
+  },
+  "kit, half age": {
+   "plain": 0.763,
+   "slight": 0.017,
+   "covered": 0.22,
+   "strength": 5.6
+  },
+  "clean kit against clean original": null
+ },
+ "toaster": {
+  "original": {
+   "plain": 0.932,
+   "slight": 0.019,
+   "covered": 0.049,
+   "strength": 5.1
+  },
+  "kit": {
+   "plain": 0.952,
+   "slight": 0.016,
+   "covered": 0.032,
+   "strength": 5.2
+  },
+  "kit, half age": {
+   "plain": 0.976,
+   "slight": 0.009,
+   "covered": 0.015,
+   "strength": 5.2
+  },
+  "clean kit against clean original": {
+   "plain": 0.93,
+   "slight": 0.054,
+   "covered": 0.015,
+   "strength": 5.2
+  }
+ },
+ "milk-carton": {
+  "original": {
+   "plain": 0.777,
+   "slight": 0.007,
+   "covered": 0.215,
+   "strength": 7.4
+  },
+  "kit": {
+   "plain": 0.74,
+   "slight": 0.026,
+   "covered": 0.234,
+   "strength": 7.4
+  },
+  "kit, half age": {
+   "plain": 0.897,
+   "slight": 0.013,
+   "covered": 0.089,
+   "strength": 7.1
+  },
+  "clean kit against clean original": {
+   "plain": 1,
+   "slight": 0,
+   "covered": 0,
+   "strength": 7.1
+  }
+ }
+}

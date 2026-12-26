@@ -1,0 +1,75 @@
+{
+ "object": "toaster",
+ "folder": "toaster",
+ "made": {
+  "old: Original": {
+   "triangles": 62,
+   "vertices": 186,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "sizeMm": [
+    318,
+    190,
+    160
+   ],
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 62,
+   "vertices": 74,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "sizeMm": [
+    318,
+    190,
+    160
+   ],
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

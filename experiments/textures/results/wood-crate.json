@@ -1,0 +1,69 @@
+{
+ "object": "wood crate",
+ "folder": "wood-crate",
+ "made": {
+  "old: Original": {
+   "triangles": 472,
+   "vertices": 988,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    665,
+    526,
+    484
+   ],
+   "parts": [
+    [
+     "unnamed",
+     384
+    ],
+    [
+     "unnamed",
+     88
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 472,
+   "vertices": 934,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    665,
+    526,
+    484
+   ],
+   "parts": [
+    [
+     "unnamed",
+     384
+    ],
+    [
+     "unnamed",
+     88
+    ]
+   ],
+   "unseen": {
+    "total": 113,
+    "by": {
+     "unnamed": 113
+    }
+   },
+   "spareFlat": {
+    "total": 24,
+    "by": {
+     "unnamed": 24
+    }
+   }
+  }
+ },
+ "errors": []
+}

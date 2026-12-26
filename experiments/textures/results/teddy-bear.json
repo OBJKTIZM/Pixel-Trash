@@ -1,0 +1,127 @@
+{
+ "object": "teddy bear",
+ "folder": "teddy-bear",
+ "made": {
+  "old: Original": {
+   "triangles": 146,
+   "vertices": 438,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    442,
+    535,
+    360
+   ],
+   "parts": [
+    [
+     "body",
+     24
+    ],
+    [
+     "head",
+     26
+    ],
+    [
+     "muzzle",
+     18
+    ],
+    [
+     "left ear",
+     10
+    ],
+    [
+     "right ear",
+     12
+    ],
+    [
+     "left arm",
+     12
+    ],
+    [
+     "right arm",
+     12
+    ],
+    [
+     "left leg",
+     16
+    ],
+    [
+     "right leg",
+     16
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 146,
+   "vertices": 139,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    442,
+    535,
+    360
+   ],
+   "parts": [
+    [
+     "body",
+     24
+    ],
+    [
+     "head",
+     26
+    ],
+    [
+     "muzzle",
+     18
+    ],
+    [
+     "left ear",
+     10
+    ],
+    [
+     "right ear",
+     12
+    ],
+    [
+     "left arm",
+     12
+    ],
+    [
+     "right arm",
+     12
+    ],
+    [
+     "left leg",
+     16
+    ],
+    [
+     "right leg",
+     16
+    ]
+   ],
+   "unseen": {
+    "total": 3,
+    "by": {
+     "muzzle": 1,
+     "left ear": 1,
+     "right ear": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

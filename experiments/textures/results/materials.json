@@ -1,0 +1,1780 @@
+{
+ "models": 703,
+ "withNames": 283,
+ "table": {
+ "steel": {
+  "models": 60,
+  "middle": "#6d6b67",
+  "light": [
+   42,
+   53,
+   72
+  ],
+  "strength": [
+   0.6,
+   0.9,
+   1.6
+  ],
+  "typicalGap": 11.3,
+  "widestGap": 58.8,
+  "early": null,
+  "between": {
+   "n": 6,
+   "light": 61,
+   "strength": 2
+  },
+  "late": {
+   "n": 44,
+   "light": 53,
+   "strength": 0.8
+  },
+  "sports": {
+   "n": 10,
+   "light": 73,
+   "strength": 0.9
+  },
+  "weakest": [
+   "#292928 scout/cable-box:48",
+   "#222325 scout/car-speaker:179",
+   "#27282a scout/vcr:81"
+  ],
+  "strongest": [
+   "#867e71 scout/cake-pan:66",
+   "#60564b scout/steel-cable:127",
+   "#797165 scout/dustpan:44"
+  ],
+  "darkest": [
+   "#222325 scout/car-speaker:179",
+   "#2c2522 scout/stovetop-kettle:281"
+  ],
+  "lightest": [
+   "#c9cdca tiers/toaster:417",
+   "#a8adb2 tiers/paring-knife:151"
+  ]
+ },
+ "aluminium": {
+  "models": 11,
+  "middle": "#858682",
+  "light": [
+   54,
+   62,
+   75
+  ],
+  "strength": [
+   0.3,
+   0.6,
+   0.9
+  ],
+  "typicalGap": 8,
+  "widestGap": 25.3,
+  "early": null,
+  "between": {
+   "n": 1,
+   "light": 68,
+   "strength": 0.3
+  },
+  "late": {
+   "n": 8,
+   "light": 59,
+   "strength": 0.9
+  },
+  "sports": {
+   "n": 2,
+   "light": 79,
+   "strength": 0.4
+  },
+  "weakest": [
+   "#b8baba tiers/machete:136",
+   "#969899 scout/alloy-rim:343",
+   "#acafb0 tiers/hunting-knife:141"
+  ],
+  "strongest": [
+   "#706e68 scout/shop-light:63",
+   "#807e78 scout/air-ratchet:326",
+   "#75736d scout/buffer:296"
+  ],
+  "darkest": [
+   "#6f6d68 scout/sprinkler:60",
+   "#706e68 scout/shop-light:63"
+  ],
+  "lightest": [
+   "#b8baba tiers/machete:136",
+   "#acafb0 tiers/hunting-knife:141"
+  ]
+ },
+ "brass": {
+  "models": 6,
+  "middle": "#c3953f",
+  "light": [
+   35,
+   70,
+   76
+  ],
+  "strength": [
+   3.2,
+   11.6,
+   12.5
+  ],
+  "typicalGap": 11.3,
+  "widestGap": 41.1,
+  "early": null,
+  "between": null,
+  "late": {
+   "n": 3,
+   "light": 59,
+   "strength": 7.6
+  },
+  "sports": {
+   "n": 3,
+   "light": 70,
+   "strength": 11.8
+  },
+  "weakest": [
+   "#49372c scout/refrigerant-machine:18",
+   "#98824d scout/squeegee:57",
+   "#9c763e scout/spoon:74"
+  ],
+  "strongest": [
+   "#c69434 tiers/hunting-knife:141",
+   "#c4963e tiers/pocket-knife:136",
+   "#d4a852 tiers/cleaver:148"
+  ],
+  "darkest": [
+   "#49372c scout/refrigerant-machine:18",
+   "#9c763e scout/spoon:74"
+  ],
+  "lightest": [
+   "#d4a852 tiers/cleaver:148",
+   "#c4963e tiers/pocket-knife:136"
+  ]
+ },
+ "rust": {
+  "models": 46,
+  "middle": "#654834",
+  "light": [
+   38,
+   43,
+   46
+  ],
+  "strength": [
+   4,
+   5.2,
+   7.4
+  ],
+  "typicalGap": 3.6,
+  "widestGap": 22.5,
+  "early": {
+   "n": 1,
+   "light": 48,
+   "strength": 10.9
+  },
+  "between": {
+   "n": 14,
+   "light": 42,
+   "strength": 5.5
+  },
+  "late": {
+   "n": 31,
+   "light": 43,
+   "strength": 4.9
+  },
+  "sports": null,
+  "weakest": [
+   "#564437 scout/metal-fragment:96",
+   "#443025 scout/metal-shavings:151",
+   "#5f4a3c scout/chainsaw:279"
+  ],
+  "strongest": [
+   "#8c461e scout/rotary-phone:71",
+   "#80461e scout/street-litter-bin:60",
+   "#623416 scout/dumpster:81"
+  ],
+  "darkest": [
+   "#443025 scout/metal-shavings:151",
+   "#523220 scout/oscilloscope-take-3:64"
+  ],
+  "lightest": [
+   "#8d6a3a scout/electric-kettle:122",
+   "#8c461e scout/rotary-phone:71"
+  ]
+ },
+ "wood": {
+  "models": 32,
+  "middle": "#766654",
+  "light": [
+   42,
+   52,
+   63
+  ],
+  "strength": [
+   2.5,
+   3.4,
+   8.9
+  ],
+  "typicalGap": 8.2,
+  "widestGap": 37.5,
+  "early": null,
+  "between": {
+   "n": 5,
+   "light": 52,
+   "strength": 2.6
+  },
+  "late": {
+   "n": 22,
+   "light": 52,
+   "strength": 3.1
+  },
+  "sports": {
+   "n": 5,
+   "light": 51,
+   "strength": 8.9
+  },
+  "weakest": [
+   "#716b60 scout/plunger:55",
+   "#6f665b scout/pitchfork:43",
+   "#90887a scout/drying-rack:56"
+  ],
+  "strongest": [
+   "#b27c44 tiers/bread-knife:151",
+   "#90542b tiers/machete:136",
+   "#783e25 tiers/cleaver:148"
+  ],
+  "darkest": [
+   "#3c2a23 tiers/steak-knife:151",
+   "#462b1d scout/paper-towel-holder:44"
+  ],
+  "lightest": [
+   "#aa9473 scout/rolling-pin:54",
+   "#9a8d7a scout/shape-sorter:78"
+  ]
+ },
+ "card": {
+  "models": 7,
+  "middle": "#917659",
+  "light": [
+   50,
+   59,
+   90
+  ],
+  "strength": [
+   1.7,
+   5.4,
+   8.3
+  ],
+  "typicalGap": 12.8,
+  "widestGap": 40.7,
+  "early": null,
+  "between": {
+   "n": 4,
+   "light": 59,
+   "strength": 5.6
+  },
+  "late": {
+   "n": 1,
+   "light": 58,
+   "strength": 3.3
+  },
+  "sports": {
+   "n": 2,
+   "light": 90,
+   "strength": 8.3
+  },
+  "weakest": [
+   "#e4dfd3 tiers/milk-carton:250",
+   "#867965 scout/board-game-box:165",
+   "#b0a080 scout/plastic-wrap-roll:129"
+  ],
+  "strongest": [
+   "#a87e4e tiers/paper-cup:163",
+   "#927656 scout/torn-cardboard-piece:221",
+   "#7d6044 scout/insulation-clump:245"
+  ],
+  "darkest": [
+   "#785d41 scout/leaf-bag:101",
+   "#7d6044 scout/insulation-clump:245"
+  ],
+  "lightest": [
+   "#e4dfd3 tiers/milk-carton:250",
+   "#b0a080 scout/plastic-wrap-roll:129"
+  ]
+ },
+ "paper": {
+  "models": 17,
+  "middle": "#b9b09a",
+  "light": [
+   66,
+   76,
+   86
+  ],
+  "strength": [
+   1.3,
+   3.2,
+   6.9
+  ],
+  "typicalGap": 10.2,
+  "widestGap": 59.7,
+  "early": {
+   "n": 1,
+   "light": 86,
+   "strength": 3.5
+  },
+  "between": {
+   "n": 5,
+   "light": 78,
+   "strength": 5.4
+  },
+  "late": {
+   "n": 9,
+   "light": 73,
+   "strength": 2.8
+  },
+  "sports": {
+   "n": 2,
+   "light": 93,
+   "strength": 3.5
+  },
+  "weakest": [
+   "#383634 scout/car-speaker:179",
+   "#ece8df tiers/paper-cup:163",
+   "#aba89c scout/game-console:29"
+  ],
+  "strongest": [
+   "#ccbb82 scout/flyer:134",
+   "#ac9466 scout/poster:209",
+   "#c4b690 scout/toilet-paper-roll:26"
+  ],
+  "darkest": [
+   "#383634 scout/car-speaker:179",
+   "#99907c scout/hose-reel:49"
+  ],
+  "lightest": [
+   "#ece8df tiers/paper-cup:163",
+   "#d9d1b8 scout/pill-bottle:80"
+  ]
+ },
+ "rubber": {
+  "models": 13,
+  "middle": "#373634",
+  "light": [
+   27,
+   33,
+   42
+  ],
+  "strength": [
+   0.4,
+   0.5,
+   7.3
+  ],
+  "typicalGap": 7.8,
+  "widestGap": 48.6,
+  "early": null,
+  "between": {
+   "n": 3,
+   "light": 42,
+   "strength": 2.5
+  },
+  "late": {
+   "n": 8,
+   "light": 33,
+   "strength": 0.4
+  },
+  "sports": {
+   "n": 2,
+   "light": 27,
+   "strength": 0.8
+  },
+  "weakest": [
+   "#2e2d2c scout/engine-hoist:41",
+   "#373634 scout/hydraulic-press:312",
+   "#302f2d scout/refrigerant-machine:17"
+  ],
+  "strongest": [
+   "#6f3a33 scout/diagnostic-scanner:154",
+   "#703f30 scout/plunger:51",
+   "#b2ab9a scout/bath-mat:77"
+  ],
+  "darkest": [
+   "#232326 tiers/boombox:126",
+   "#262523 scout/squeegee:57"
+  ],
+  "lightest": [
+   "#b2ab9a scout/bath-mat:77",
+   "#703f30 scout/plunger:51"
+  ]
+ },
+ "glass": {
+  "models": 10,
+  "middle": "#c0c8c2",
+  "light": [
+   55,
+   83,
+   87
+  ],
+  "strength": [
+   1.1,
+   1.9,
+   4.5
+  ],
+  "typicalGap": 15.3,
+  "widestGap": 41,
+  "early": null,
+  "between": {
+   "n": 4,
+   "light": 87,
+   "strength": 1.9
+  },
+  "late": {
+   "n": 6,
+   "light": 70,
+   "strength": 2
+  },
+  "sports": null,
+  "weakest": [
+   "#535b5b scout/refrigerant-machine:18",
+   "#ced8d6 scout/beaker-take-2:105",
+   "#ced8d6 scout/beaker-take-3:135"
+  ],
+  "strongest": [
+   "#93a68a scout/butter-dish:61",
+   "#bad6c9 scout/glass-shard:84",
+   "#8c8e7e scout/spice-rack:261"
+  ],
+  "darkest": [
+   "#535b5b scout/refrigerant-machine:18",
+   "#70746c scout/hydraulic-press:312"
+  ],
+  "lightest": [
+   "#ced8d6 scout/beaker-take-2:105",
+   "#ced8d6 scout/beaker-take-3:135"
+  ]
+ },
+ "cream": {
+  "models": 39,
+  "middle": "#c1b69b",
+  "light": [
+   69,
+   78,
+   91
+  ],
+  "strength": [
+   2.8,
+   3.9,
+   5.7
+  ],
+  "typicalGap": 7.7,
+  "widestGap": 25.4,
+  "early": {
+   "n": 6,
+   "light": 91,
+   "strength": 3.3
+  },
+  "between": {
+   "n": 15,
+   "light": 78,
+   "strength": 4.6
+  },
+  "late": {
+   "n": 17,
+   "light": 75,
+   "strength": 3.5
+  },
+  "sports": {
+   "n": 1,
+   "light": 87,
+   "strength": 7.5
+  },
+  "weakest": [
+   "#a8a394 scout/sawhorse:156",
+   "#9e9684 scout/kite:46",
+   "#f0e4d2 scout/soap-box:23"
+  ],
+  "strongest": [
+   "#eed09c tiers/teddy-bear:144",
+   "#bba980 scout/table-knife:83",
+   "#bdae86 scout/grease-cartridge:32"
+  ],
+  "darkest": [
+   "#a69274 scout/area-rug:79",
+   "#9e9684 scout/kite:46"
+  ],
+  "lightest": [
+   "#f0e4d2 scout/soap-box:23",
+   "#ece2cf scout/ice-cream-tub:24"
+  ]
+ },
+ "white": {
+  "models": 16,
+  "middle": "#d8d6c9",
+  "light": [
+   79,
+   87,
+   94
+  ],
+  "strength": [
+   1,
+   1.7,
+   3.2
+  ],
+  "typicalGap": 6.2,
+  "widestGap": 23.8,
+  "early": null,
+  "between": {
+   "n": 12,
+   "light": 89,
+   "strength": 1.7
+  },
+  "late": {
+   "n": 3,
+   "light": 86,
+   "strength": 1.6
+  },
+  "sports": {
+   "n": 1,
+   "light": 90,
+   "strength": 2.2
+  },
+  "weakest": [
+   "#e8ebe4 scout/beaker-take-2:106",
+   "#e8ebe4 scout/beaker-take-3:136",
+   "#bcbcb4 scout/laser-printer:101"
+  ],
+  "strongest": [
+   "#aaa089 scout/clothing-heap:30",
+   "#e0dcc4 scout/corn-cob:174",
+   "#cbc7b6 scout/antifreeze-jug:224"
+  ],
+  "darkest": [
+   "#aaa089 scout/clothing-heap:30",
+   "#bcbcb4 scout/laser-printer:101"
+  ],
+  "lightest": [
+   "#eceee4 scout/flask:339",
+   "#e8ebe4 scout/beaker-take-2:106"
+  ]
+ },
+ "black": {
+  "models": 19,
+  "middle": "#242422",
+  "light": [
+   21,
+   26,
+   35
+  ],
+  "strength": [
+   0.2,
+   0.4,
+   0.8
+  ],
+  "typicalGap": 5.6,
+  "widestGap": 17.8,
+  "early": null,
+  "between": {
+   "n": 2,
+   "light": 33,
+   "strength": 0.8
+  },
+  "late": {
+   "n": 11,
+   "light": 29,
+   "strength": 0.4
+  },
+  "sports": {
+   "n": 6,
+   "light": 24,
+   "strength": 0.6
+  },
+  "weakest": [
+   "#343332 scout/engine-hoist:41",
+   "#2b2b2a scout/vhs-tape:78",
+   "#222425 scout/server-rack:288"
+  ],
+  "strongest": [
+   "#25201c scout/spoon:74",
+   "#181a16 scout/corn-cob:174",
+   "#2b2a27 scout/dartboard:34"
+  ],
+  "darkest": [
+   "#111114 scout/inkjet-printer:107",
+   "#181a16 scout/corn-cob:174"
+  ],
+  "lightest": [
+   "#3d3c3a scout/hydraulic-press:311",
+   "#3b3a38 scout/transmission-jack:48"
+  ]
+ },
+ "red": {
+  "models": 57,
+  "middle": "#7b3f35",
+  "light": [
+   39,
+   44,
+   51
+  ],
+  "strength": [
+   7,
+   8.5,
+   18.9
+  ],
+  "typicalGap": 6.9,
+  "widestGap": 26.2,
+  "early": {
+   "n": 3,
+   "light": 49,
+   "strength": 14.9
+  },
+  "between": {
+   "n": 12,
+   "light": 47,
+   "strength": 9.5
+  },
+  "late": {
+   "n": 32,
+   "light": 41,
+   "strength": 7.9
+  },
+  "sports": {
+   "n": 10,
+   "light": 51,
+   "strength": 19
+  },
+  "weakest": [
+   "#58322d scout/tennis-racket:48",
+   "#643a3a scout/clothing-heap:29",
+   "#623631 scout/leaf-blower:36"
+  ],
+  "strongest": [
+   "#d3161c tiers/bicycle:58",
+   "#d3261c tiers/remote-control:18",
+   "#c82224 tiers/teddy-bear:144"
+  ],
+  "darkest": [
+   "#582221 scout/spatula:245",
+   "#58322d scout/tennis-racket:48"
+  ],
+  "lightest": [
+   "#d3261c tiers/remote-control:18",
+   "#d3161c tiers/bicycle:58"
+  ]
+ },
+ "orange": {
+  "models": 3,
+  "middle": "#b06228",
+  "light": [
+   45,
+   58,
+   66
+  ],
+  "strength": [
+   5.1,
+   12.3,
+   15.1
+  ],
+  "typicalGap": 14.9,
+  "widestGap": 23.5,
+  "early": {
+   "n": 1,
+   "light": 66,
+   "strength": 15.1
+  },
+  "between": {
+   "n": 2,
+   "light": 58,
+   "strength": 12.3
+  },
+  "late": null,
+  "sports": null,
+  "weakest": [
+   "#6a4d38 scout/metal-fragment:96",
+   "#b06228 scout/street-litter-bin:60",
+   "#d9712f scout/detergent-jug:37"
+  ],
+  "strongest": [
+   "#d9712f scout/detergent-jug:37",
+   "#b06228 scout/street-litter-bin:60",
+   "#6a4d38 scout/metal-fragment:96"
+  ],
+  "darkest": [
+   "#6a4d38 scout/metal-fragment:96",
+   "#b06228 scout/street-litter-bin:60"
+  ],
+  "lightest": [
+   "#d9712f scout/detergent-jug:37",
+   "#b06228 scout/street-litter-bin:60"
+  ]
+ },
+ "yellow": {
+  "models": 33,
+  "middle": "#958357",
+  "light": [
+   49,
+   62,
+   74
+  ],
+  "strength": [
+   3.5,
+   6.5,
+   10.2
+  ],
+  "typicalGap": 9.7,
+  "widestGap": 32.7,
+  "early": null,
+  "between": {
+   "n": 13,
+   "light": 61,
+   "strength": 8.3
+  },
+  "late": {
+   "n": 19,
+   "light": 62,
+   "strength": 5.8
+  },
+  "sports": {
+   "n": 1,
+   "light": 78,
+   "strength": 15.6
+  },
+  "weakest": [
+   "#5c5e48 scout/oscilloscope-take-3:60",
+   "#5c5e48 scout/oscilloscope-take-4:60",
+   "#6b5f4b scout/welding-blanket:92"
+  ],
+  "strongest": [
+   "#e4ac14 tiers/snap-off-cutter:139",
+   "#c9a53c scout/brake-fluid-bottle:39",
+   "#bd9d42 scout/mop-bucket:158"
+  ],
+  "darkest": [
+   "#765337 scout/scrap-pipe:174",
+   "#5c5e48 scout/oscilloscope-take-3:60"
+  ],
+  "lightest": [
+   "#ceb668 scout/resealable-bag:95",
+   "#e4ac14 tiers/snap-off-cutter:139"
+  ]
+ },
+ "green": {
+  "models": 33,
+  "middle": "#586953",
+  "light": [
+   38,
+   50,
+   61
+  ],
+  "strength": [
+   2.8,
+   4.1,
+   5.3
+  ],
+  "typicalGap": 9.7,
+  "widestGap": 31.1,
+  "early": null,
+  "between": {
+   "n": 14,
+   "light": 53,
+   "strength": 4.7
+  },
+  "late": {
+   "n": 17,
+   "light": 49,
+   "strength": 3.8
+  },
+  "sports": {
+   "n": 2,
+   "light": 59,
+   "strength": 8.4
+  },
+  "weakest": [
+   "#697871 scout/glass-shard:85",
+   "#4f5749 scout/jigsaw:349",
+   "#4f5749 scout/strut-compressor:59"
+  ],
+  "strongest": [
+   "#5c842c scout/potato:253",
+   "#358d84 tiers/toaster:417",
+   "#688a6a scout/bread-tray:47"
+  ],
+  "darkest": [
+   "#2c3e29 scout/leaf-bag:102",
+   "#244231 scout/antifreeze-jug:224"
+  ],
+  "lightest": [
+   "#869679 scout/vegetable-peeler:219",
+   "#84927a scout/play-kitchen:30"
+  ]
+ },
+ "blue": {
+  "models": 44,
+  "middle": "#4b6173",
+  "light": [
+   32,
+   48,
+   59
+  ],
+  "strength": [
+   2.7,
+   4.5,
+   8.9
+  ],
+  "typicalGap": 11.4,
+  "widestGap": 46.4,
+  "early": {
+   "n": 7,
+   "light": 48,
+   "strength": 5.3
+  },
+  "between": {
+   "n": 16,
+   "light": 53,
+   "strength": 5.7
+  },
+  "late": {
+   "n": 20,
+   "light": 46,
+   "strength": 3.7
+  },
+  "sports": {
+   "n": 1,
+   "light": 59,
+   "strength": 10.2
+  },
+  "weakest": [
+   "#27303a scout/refrigerant-machine:17",
+   "#262936 scout/area-rug:79",
+   "#46515d scout/wheel-balancer:489"
+  ],
+  "strongest": [
+   "#2d68b4 scout/ice-bag:179",
+   "#2e62a8 scout/toilet-bowl-cleaner-bottle:148",
+   "#23467f scout/detergent-jug:39"
+  ],
+  "darkest": [
+   "#121a30 scout/poster:28",
+   "#262936 scout/area-rug:79"
+  ],
+  "lightest": [
+   "#70a0c4 scout/resealable-bag:95",
+   "#7a95a6 scout/ice-cube-tray:63"
+  ]
+ },
+ "plastic": {
+  "models": 14,
+  "middle": "#5f5f5d",
+  "light": [
+   28,
+   48,
+   82
+  ],
+  "strength": [
+   0.3,
+   1.4,
+   3.8
+  ],
+  "typicalGap": 23.3,
+  "widestGap": 62.3,
+  "early": null,
+  "between": {
+   "n": 5,
+   "light": 77,
+   "strength": 2.7
+  },
+  "late": {
+   "n": 8,
+   "light": 40,
+   "strength": 0.7
+  },
+  "sports": {
+   "n": 1,
+   "light": 21,
+   "strength": 0.2
+  },
+  "weakest": [
+   "#1a1918 tiers/paper-cup:163",
+   "#484846 scout/diagnostic-scanner:154",
+   "#6a6b69 scout/game-cartridge:17"
+  ],
+  "strongest": [
+   "#7fb4b0 scout/dental-floss-container:91",
+   "#d0caae scout/bleach-bottle:286",
+   "#c9c4b1 scout/glue-bottle:216"
+  ],
+  "darkest": [
+   "#1a1918 tiers/paper-cup:163",
+   "#32261f scout/pressure-cooker:44"
+  ],
+  "lightest": [
+   "#d0caae scout/bleach-bottle:286",
+   "#c9c4b1 scout/glue-bottle:216"
+  ]
+ },
+ "dust": {
+  "models": 63,
+  "middle": "#948d7f",
+  "light": [
+   56,
+   65,
+   73
+  ],
+  "strength": [
+   1,
+   2.3,
+   4
+  ],
+  "typicalGap": 7.8,
+  "widestGap": 62.3,
+  "early": null,
+  "between": {
+   "n": 27,
+   "light": 64,
+   "strength": 3.3
+  },
+  "late": {
+   "n": 36,
+   "light": 70,
+   "strength": 1.4
+  },
+  "sports": null,
+  "weakest": [
+   "#a0a19e scout/game-controller:62",
+   "#9e9d99 scout/dollhouse:31",
+   "#a6a5a0 scout/action-figure:50"
+  ],
+  "strongest": [
+   "#c49e62 scout/potato:252",
+   "#9e8a68 scout/grease-cartridge:33",
+   "#a89676 scout/plastic-bale:435"
+  ],
+  "darkest": [
+   "#28201b scout/alloy-rim:344",
+   "#5e5041 scout/tire-planter:67"
+  ],
+  "lightest": [
+   "#d6d6d0 scout/inkjet-printer:106",
+   "#b0b0a8 scout/handheld-game-console:238"
+  ]
+ },
+ "grime": {
+  "models": 83,
+  "middle": "#4c4235",
+  "light": [
+   26,
+   39,
+   49
+  ],
+  "strength": [
+   1.6,
+   2.6,
+   4.4
+  ],
+  "typicalGap": 8.9,
+  "widestGap": 42.6,
+  "early": null,
+  "between": {
+   "n": 36,
+   "light": 40,
+   "strength": 3.1
+  },
+  "late": {
+   "n": 42,
+   "light": 39,
+   "strength": 2.4
+  },
+  "sports": {
+   "n": 5,
+   "light": 33,
+   "strength": 3.2
+  },
+  "weakest": [
+   "#1b1814 scout/chainsaw:279",
+   "#42443f scout/handheld-game-console:237",
+   "#1b1713 scout/steel-cable:127"
+  ],
+  "strongest": [
+   "#927034 scout/bleach-bottle:286",
+   "#66482a scout/tongs:28",
+   "#705636 scout/ceramic-shard:133"
+  ],
+  "darkest": [
+   "#1b1713 scout/steel-cable:127",
+   "#22150a scout/oil-drain-pan:84"
+  ],
+  "lightest": [
+   "#968870 scout/apple-core:166",
+   "#8e7c5e scout/clothesline:77"
+  ]
+ }
+},
+ "found": [
+  {"model":"scout/action-figure","line":27,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#8f805c","light":60.4,"strength":5.4,"hue":88},
+  {"model":"scout/action-figure","line":50,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#3e3a32","light":35,"strength":1.5,"hue":85},
+  {"model":"scout/action-figure","line":50,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a6a5a0","light":72.1,"strength":0.7,"hue":97},
+  {"model":"scout/air-fryer","line":262,"date":"2026-12-09","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#d2c8a0","light":83.1,"strength":5.5,"hue":96},
+  {"model":"scout/air-ratchet","line":326,"date":"2026-12-24","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#807e78","light":59.3,"strength":0.9,"hue":92},
+  {"model":"scout/air-ratchet","line":326,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#5d5b57","light":47.2,"strength":0.7,"hue":85},
+  {"model":"scout/alloy-rim","line":343,"date":"2026-12-11","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#969899","light":67.8,"strength":0.3,"hue":229},
+  {"model":"scout/alloy-rim","line":343,"date":"2026-12-11","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#ece9e0","light":93.4,"strength":1.2,"hue":92},
+  {"model":"scout/alloy-rim","line":344,"date":"2026-12-11","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#28201b","light":25.1,"strength":1.5,"hue":54},
+  {"model":"scout/alloy-rim","line":344,"date":"2026-12-11","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#484036","light":37.6,"strength":2,"hue":73},
+  {"model":"scout/alloy-rim","line":395,"date":"2026-12-11","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#827668","light":57.3,"strength":2.6,"hue":72},
+  {"model":"scout/answering-machine","line":182,"date":"2026-12-24","material":"dust","plain":true,"name":"dust","how":"name","hex":"#b0a38a","light":72,"strength":3.8,"hue":84},
+  {"model":"scout/antifreeze-jug","line":224,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#a68e44","light":65.3,"strength":9.8,"hue":92},
+  {"model":"scout/antifreeze-jug","line":224,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#58432b","light":39.9,"strength":4.7,"hue":70},
+  {"model":"scout/antifreeze-jug","line":224,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#244231","light":35,"strength":4.7,"hue":158},
+  {"model":"scout/antifreeze-jug","line":224,"date":"2026-12-23","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#cbc7b6","light":82.8,"strength":2.4,"hue":96},
+  {"model":"scout/apple-core","line":166,"date":"2026-12-10","material":"grime","plain":true,"name":"mud","how":"name","hex":"#968870","light":63.3,"strength":3.8,"hue":81},
+  {"model":"scout/apple-core","line":166,"date":"2026-12-10","material":"grime","plain":true,"name":"mud","how":"name","hex":"#221a12","light":22.5,"strength":1.9,"hue":67},
+  {"model":"scout/area-rug","line":79,"date":"2026-12-23","material":"red","plain":true,"name":"RED","how":"name","hex":"#8e4a3c","light":48.9,"strength":9.5,"hue":33},
+  {"model":"scout/area-rug","line":79,"date":"2026-12-23","material":"blue","plain":true,"name":"NAVY","how":"name","hex":"#262936","light":28.4,"strength":2.4,"hue":275},
+  {"model":"scout/area-rug","line":79,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#a69274","light":67,"strength":4.8,"hue":78},
+  {"model":"scout/area-rug","line":81,"date":"2026-12-23","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#584632","light":40.8,"strength":4,"hue":69},
+  {"model":"scout/ash-can","line":113,"date":"2026-12-10","material":"cream","plain":true,"name":"cream","how":"name","hex":"#cec7aa","light":82.8,"strength":4,"hue":96},
+  {"model":"scout/asphalt-chunk","line":64,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#9f874a","light":63.2,"strength":8.5,"hue":88},
+  {"model":"scout/asphalt-chunk","line":64,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#8e7f67","light":60.4,"strength":3.9,"hue":79},
+  {"model":"scout/bait-station","line":213,"date":"2026-12-24","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#6e5f49","light":49.4,"strength":3.8,"hue":77},
+  {"model":"scout/bait-station","line":213,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#706856","light":51.9,"strength":2.9,"hue":87},
+  {"model":"scout/bait-station","line":554,"date":"2026-12-24","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#32281c","light":28.4,"strength":2.5,"hue":72},
+  {"model":"scout/bakery-box","line":56,"date":"2026-12-08","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#35618f","light":48.3,"strength":8.9,"hue":251},
+  {"model":"scout/banana-peel","line":245,"date":"2026-12-10","material":"yellow","plain":false,"name":"// ochre patches","how":"comment","hex":"#c49224","light":69,"strength":13.2,"hue":82},
+  {"model":"scout/baseball-glove","line":91,"date":"2026-12-25","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#3e332a","light":33,"strength":2.2,"hue":61},
+  {"model":"scout/bath-mat","line":77,"date":"2026-12-23","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#b2ab9a","light":74.2,"strength":2.5,"hue":88},
+  {"model":"scout/bathroom-scale","line":112,"date":"2026-12-10","material":"paper","plain":false,"name":"// dial paper","how":"comment","hex":"#d8d2b6","light":86.1,"strength":3.8,"hue":97},
+  {"model":"scout/bathroom-scale","line":179,"date":"2026-12-10","material":"steel","plain":false,"name":"// steel trim ring","how":"comment","hex":"#6f7370","light":55.1,"strength":0.7,"hue":154},
+  {"model":"scout/beaker-take-2","line":105,"date":"2026-12-23","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#ced8d6","light":87.4,"strength":1.1,"hue":183},
+  {"model":"scout/beaker-take-2","line":106,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#928b7c","light":63.9,"strength":2.3,"hue":86},
+  {"model":"scout/beaker-take-2","line":106,"date":"2026-12-23","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#e8ebe4","light":93.6,"strength":1,"hue":126},
+  {"model":"scout/beaker-take-3","line":135,"date":"2026-12-23","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#ced8d6","light":87.4,"strength":1.1,"hue":183},
+  {"model":"scout/beaker-take-3","line":136,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a09784","light":67.9,"strength":2.9,"hue":86},
+  {"model":"scout/beaker-take-3","line":136,"date":"2026-12-23","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#e8ebe4","light":93.6,"strength":1,"hue":126},
+  {"model":"scout/bedsheet","line":323,"date":"2026-12-23","material":"grime","plain":false,"name":"dirtA","how":"name","hex":"#675542","light":46.2,"strength":3.8,"hue":68},
+  {"model":"scout/bedsheet","line":323,"date":"2026-12-23","material":"grime","plain":false,"name":"dirtB","how":"name","hex":"#44382d","light":35,"strength":2.5,"hue":64},
+  {"model":"scout/bedsheet","line":324,"date":"2026-12-23","material":"yellow","plain":true,"name":"yellow","how":"name","hex":"#8d7c57","light":59.3,"strength":5.6,"hue":86},
+  {"model":"scout/bench-grinder","line":413,"date":"2026-12-24","material":"paper","plain":false,"name":"// paper blotter","how":"comment","hex":"#7a735f","light":55.6,"strength":3.1,"hue":91},
+  {"model":"scout/birdbath","line":230,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#5a6550","light":49.1,"strength":3.5,"hue":130},
+  {"model":"scout/birdhouse","line":58,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#74695a","light":52.7,"strength":2.7,"hue":76},
+  {"model":"scout/birdhouse","line":59,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#455362","light":43.6,"strength":3.1,"hue":250},
+  {"model":"scout/birdhouse","line":60,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#66302b","light":38,"strength":7.9,"hue":27},
+  {"model":"scout/birdhouse","line":61,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#525e48","light":46.5,"strength":3.8,"hue":131},
+  {"model":"scout/bleach-bottle","line":235,"date":"2026-12-23","material":"cream","plain":true,"name":"cream","how":"name","hex":"#dcd8c2","light":87.9,"strength":3,"hue":99},
+  {"model":"scout/bleach-bottle","line":235,"date":"2026-12-23","material":"blue","plain":true,"name":"blue","how":"name","hex":"#4c6f93","light":53,"strength":7,"hue":250},
+  {"model":"scout/bleach-bottle","line":286,"date":"2026-12-23","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#d0caae","light":83.6,"strength":3.8,"hue":97},
+  {"model":"scout/bleach-bottle","line":286,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#c4b586","light":77.4,"strength":6.5,"hue":92},
+  {"model":"scout/bleach-bottle","line":286,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#927034","light":56.6,"strength":8.9,"hue":80},
+  {"model":"scout/bleach-bottle","line":286,"date":"2026-12-23","material":"grime","plain":false,"name":"GRIME_D","how":"name","hex":"#5c4626","light":41,"strength":5.6,"hue":75},
+  {"model":"scout/bleach-bottle","line":287,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#807a6c","light":58.1,"strength":2.2,"hue":88},
+  {"model":"scout/blow-gun","line":33,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#495764","light":45,"strength":2.8,"hue":246},
+  {"model":"scout/blow-gun","line":33,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6f6d68","light":53.5,"strength":0.8,"hue":89},
+  {"model":"scout/blow-gun","line":87,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#221e19","light":23.8,"strength":1.1,"hue":73},
+  {"model":"scout/blow-gun","line":87,"date":"2026-12-24","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#28221a","light":25.6,"strength":1.7,"hue":75},
+  {"model":"scout/blow-gun","line":87,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#634834","light":42.6,"strength":4.8,"hue":58},
+  {"model":"scout/board-game-box","line":40,"date":"2026-12-24","material":"blue","plain":true,"name":"TEAL","how":"name","hex":"#4a7674","light":53.3,"strength":4.9,"hue":192},
+  {"model":"scout/board-game-box","line":40,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#c6bda3","light":79.9,"strength":3.7,"hue":91},
+  {"model":"scout/board-game-box","line":40,"date":"2026-12-24","material":"green","plain":true,"name":"SAGE","how":"name","hex":"#7f876c","light":60.9,"strength":4.1,"hue":121},
+  {"model":"scout/board-game-box","line":41,"date":"2026-12-24","material":"red","plain":true,"name":"BRICK","how":"name","hex":"#95574a","light":52.5,"strength":8.5,"hue":33},
+  {"model":"scout/board-game-box","line":41,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#ad9a68","light":69.1,"strength":7.1,"hue":90},
+  {"model":"scout/board-game-box","line":41,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#b9b09a","light":75.9,"strength":3.2,"hue":88},
+  {"model":"scout/board-game-box","line":165,"date":"2026-12-24","material":"card","plain":true,"name":"CARD","how":"name","hex":"#867965","light":58.2,"strength":3.3,"hue":79},
+  {"model":"scout/board-game-box","line":165,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#585042","light":43.5,"strength":2.5,"hue":82},
+  {"model":"scout/body-filler-can","line":125,"date":"2026-12-23","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#8b8c86","light":63.7,"strength":0.9,"hue":114},
+  {"model":"scout/body-filler-can","line":327,"date":"2026-12-23","material":"dust","plain":false,"name":"// dust in it","how":"comment","hex":"#746558","light":51.7,"strength":2.8,"hue":63},
+  {"model":"scout/bookshelf-speaker","line":317,"date":"2026-12-24","material":"rubber","plain":false,"name":"// rubber roll","how":"comment","hex":"#2c2c2c","light":29.3,"strength":0,"hue":90},
+  {"model":"scout/bottle-opener","line":55,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#7a7973","light":57.5,"strength":0.9,"hue":99},
+  {"model":"scout/bottle-opener","line":56,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#684630","light":42.7,"strength":5.8,"hue":53},
+  {"model":"scout/bottle-opener","line":56,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#4a3124","light":33.9,"strength":4.3,"hue":48},
+  {"model":"scout/bottle-opener","line":56,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#80654c","light":52.7,"strength":5.1,"hue":64},
+  {"model":"scout/bottle-tree","line":66,"date":"2026-12-24","material":"blue","plain":true,"name":"blue","how":"name","hex":"#354456","light":38.1,"strength":3.7,"hue":253},
+  {"model":"scout/bottle-tree","line":66,"date":"2026-12-24","material":"green","plain":true,"name":"green","how":"name","hex":"#3d4a36","light":39.1,"strength":3.7,"hue":135},
+  {"model":"scout/bottle-tree","line":67,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#807a6c","light":58.1,"strength":2.2,"hue":88},
+  {"model":"scout/bottle-tree","line":68,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#4e4d49","light":42,"strength":0.7,"hue":95},
+  {"model":"scout/bottle-tree","line":69,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_A","how":"name","hex":"#5f4331","light":40.9,"strength":4.8,"hue":54},
+  {"model":"scout/bottle-tree","line":69,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_B","how":"name","hex":"#6e523e","light":46.3,"strength":4.9,"hue":57},
+  {"model":"scout/brake-fluid-bottle","line":39,"date":"2026-12-23","material":"white","plain":true,"name":"white","how":"name","hex":"#d9d5c6","light":87.2,"strength":2.1,"hue":95},
+  {"model":"scout/brake-fluid-bottle","line":39,"date":"2026-12-23","material":"yellow","plain":true,"name":"yellow","how":"name","hex":"#c9a53c","light":73.6,"strength":12.7,"hue":90},
+  {"model":"scout/brake-fluid-bottle","line":39,"date":"2026-12-23","material":"red","plain":true,"name":"red","how":"name","hex":"#8c4436","light":47.5,"strength":10.1,"hue":32},
+  {"model":"scout/brake-fluid-bottle","line":121,"date":"2026-12-23","material":"blue","plain":true,"name":"blue","how":"name","hex":"#4e6577","light":49.5,"strength":4,"hue":242},
+  {"model":"scout/brake-lathe","line":91,"date":"2026-12-24","material":"steel","plain":false,"name":"// steel","how":"comment","hex":"#76736c","light":55.6,"strength":1.1,"hue":88},
+  {"model":"scout/brake-lathe","line":92,"date":"2026-12-24","material":"black","plain":false,"name":"// black oxide","how":"comment","hex":"#403e3a","light":36.4,"strength":0.7,"hue":85},
+  {"model":"scout/brake-lathe","line":93,"date":"2026-12-24","material":"glass","plain":false,"name":"// bulb glass","how":"comment","hex":"#a29b87","light":69,"strength":3,"hue":91},
+  {"model":"scout/bread-box","line":72,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#bcae8a","light":75.3,"strength":5.2,"hue":89},
+  {"model":"scout/bread-loaf","line":281,"date":"2026-12-10","material":"cream","plain":false,"name":"// dry warm cream-tan crumb","how":"comment","hex":"#b99d6e","light":71,"strength":7.1,"hue":80},
+  {"model":"scout/bread-tray","line":47,"date":"2026-12-09","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#688a6a","light":59.8,"strength":6.1,"hue":146},
+  {"model":"scout/bread-tray","line":48,"date":"2026-12-09","material":"green","plain":false,"name":"GREEN_D","how":"name","hex":"#4e6c52","light":50,"strength":5.4,"hue":148},
+  {"model":"scout/bread-tray","line":49,"date":"2026-12-09","material":"green","plain":false,"name":"GREEN_L","how":"name","hex":"#98b296","light":73.6,"strength":4.9,"hue":143},
+  {"model":"scout/bread-tray","line":51,"date":"2026-12-09","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#322c20","light":29.6,"strength":2.2,"hue":84},
+  {"model":"scout/bread-tray","line":52,"date":"2026-12-09","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#e2e7de","light":92.2,"strength":1.3,"hue":131},
+  {"model":"scout/brick-rubble","line":284,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#999081","light":65.7,"strength":2.4,"hue":81},
+  {"model":"scout/broom","line":258,"date":"2026-12-23","material":"wood","plain":true,"name":"wood","how":"name","hex":"#6a543d","light":46.2,"strength":4.6,"hue":68},
+  {"model":"scout/buffer","line":296,"date":"2026-12-24","material":"red","plain":true,"name":"red","how":"name","hex":"#6a3731","light":40,"strength":7.4,"hue":28},
+  {"model":"scout/buffer","line":296,"date":"2026-12-24","material":"aluminium","plain":true,"name":"alu","how":"name","hex":"#75736d","light":55.5,"strength":0.9,"hue":92},
+  {"model":"scout/building-block","line":239,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#83433a","light":46.1,"strength":9,"hue":29},
+  {"model":"scout/building-block","line":241,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#503e37","light":38.1,"strength":2.8,"hue":42},
+  {"model":"scout/business-card","line":96,"date":"2026-12-23","material":"green","plain":true,"name":"green","how":"name","hex":"#2f4a36","light":38.1,"strength":4.7,"hue":152},
+  {"model":"scout/butter-dish","line":61,"date":"2026-12-24","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#93a68a","light":70.2,"strength":4.5,"hue":136},
+  {"model":"scout/butter-dish","line":62,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#584f39","light":43,"strength":3.6,"hue":88},
+  {"model":"scout/butter-dish","line":63,"date":"2026-12-24","material":"grime","plain":true,"name":"GREASE","how":"name","hex":"#746548","light":51.3,"strength":4.7,"hue":84},
+  {"model":"scout/cable-box","line":48,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#292928","light":28.1,"strength":0.2,"hue":107},
+  {"model":"scout/cable-box","line":48,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#5d5248","light":44.6,"strength":2.2,"hue":65},
+  {"model":"scout/cake-pan","line":63,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#674b38","light":43.8,"strength":4.8,"hue":55},
+  {"model":"scout/cake-pan","line":64,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#4a362b","light":35.2,"strength":3.4,"hue":50},
+  {"model":"scout/cake-pan","line":65,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#7d624a","light":51.7,"strength":5,"hue":63},
+  {"model":"scout/cake-pan","line":66,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#867e71","light":59.6,"strength":2.2,"hue":80},
+  {"model":"scout/can-bale","line":39,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#827e74","light":59.4,"strength":1.6,"hue":89},
+  {"model":"scout/can-bale","line":40,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#5e5142","light":44.3,"strength":2.9,"hue":71},
+  {"model":"scout/can-bale","line":41,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#48443d","light":38.8,"strength":1.3,"hue":82},
+  {"model":"scout/can-bale","line":42,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#6c4d35","light":44.8,"strength":5.6,"hue":58},
+  {"model":"scout/can-bale","line":171,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#babcb8","light":79.2,"strength":0.6,"hue":129},
+  {"model":"scout/can-bale","line":246,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#42342a","light":33.7,"strength":2.6,"hue":57},
+  {"model":"scout/can-bale","line":346,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#c4c6c2","light":82.4,"strength":0.6,"hue":129},
+  {"model":"scout/car-speaker","line":179,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#222325","light":25.6,"strength":0.4,"hue":264},
+  {"model":"scout/car-speaker","line":179,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#383634","light":33.4,"strength":0.4,"hue":68},
+  {"model":"scout/car-speaker","line":180,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#61412c","light":40.6,"strength":5.5,"hue":54},
+  {"model":"scout/car-speaker","line":180,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_DK","how":"name","hex":"#422e23","light":32.1,"strength":3.5,"hue":50},
+  {"model":"scout/car-speaker","line":180,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_LT","how":"name","hex":"#715239","light":46.5,"strength":5.6,"hue":60},
+  {"model":"scout/car-speaker","line":180,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#807b71","light":58.4,"strength":1.6,"hue":85},
+  {"model":"scout/caulk-gun","line":40,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/caulk-gun","line":40,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#aaa28d","light":71.3,"strength":3.1,"hue":90},
+  {"model":"scout/caulk-gun","line":40,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6d6b67","light":52.8,"strength":0.7,"hue":85},
+  {"model":"scout/caulk-tube","line":139,"date":"2026-12-23","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#ccc9bd","light":83.5,"strength":1.7,"hue":95},
+  {"model":"scout/caulk-tube","line":139,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#4a6a86","light":51.1,"strength":5.8,"hue":246},
+  {"model":"scout/caulk-tube","line":140,"date":"2026-12-23","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#b6b5ab","light":77.1,"strength":1.4,"hue":102},
+  {"model":"scout/caulk-tube","line":263,"date":"2026-12-23","material":"paper","plain":false,"name":"// paper's shadow line","how":"comment","hex":"#463e32","light":36.8,"strength":2.3,"hue":78},
+  {"model":"scout/cb-radio","line":146,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#92846c","light":61.9,"strength":3.9,"hue":81},
+  {"model":"scout/ceramic-shard","line":133,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#705636","light":47.2,"strength":5.8,"hue":71},
+  {"model":"scout/ceramic-shard","line":134,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#5c6e80","light":53,"strength":3.6,"hue":249},
+  {"model":"scout/chainsaw","line":279,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#75664a","light":51.7,"strength":4.5,"hue":83},
+  {"model":"scout/chainsaw","line":279,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#7b7870","light":57.3,"strength":1.3,"hue":90},
+  {"model":"scout/chainsaw","line":279,"date":"2026-12-24","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#1b1814","light":21.1,"strength":0.9,"hue":75},
+  {"model":"scout/chainsaw","line":279,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#5f4a3c","light":42.7,"strength":3.6,"hue":55},
+  {"model":"scout/charred-timber","line":50,"date":"2026-12-23","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#736759","light":52.1,"strength":2.6,"hue":71},
+  {"model":"scout/cinders","line":228,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#704e3c","light":45.6,"strength":5.4,"hue":49},
+  {"model":"scout/circular-saw","line":57,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#63372f","light":38.9,"strength":6.5,"hue":31},
+  {"model":"scout/circular-saw","line":57,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6d6b67","light":52.8,"strength":0.7,"hue":85},
+  {"model":"scout/circular-saw","line":192,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#928a78","light":63.5,"strength":2.8,"hue":87},
+  {"model":"scout/clock-radio","line":117,"date":"2026-12-24","material":"dust","plain":true,"name":"dust","how":"name","hex":"#a4a098","light":70.7,"strength":1.2,"hue":85},
+  {"model":"scout/clock-radio","line":117,"date":"2026-12-24","material":"grime","plain":true,"name":"grime","how":"name","hex":"#241d16","light":23.7,"strength":1.7,"hue":67},
+  {"model":"scout/clothesline","line":76,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#b4a482","light":72.4,"strength":5,"hue":86},
+  {"model":"scout/clothesline","line":77,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#8e7c5e","light":59.5,"strength":4.8,"hue":80},
+  {"model":"scout/clothesline","line":80,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#7a5034","light":47.1,"strength":7,"hue":54},
+  {"model":"scout/clothesline","line":81,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#5a3624","light":37.2,"strength":5.9,"hue":47},
+  {"model":"scout/clothesline","line":82,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#92785a","light":59,"strength":5.4,"hue":70},
+  {"model":"scout/clothing-heap","line":29,"date":"2026-12-23","material":"blue","plain":true,"name":"NAVY","how":"name","hex":"#343c4e","light":35.7,"strength":3.3,"hue":266},
+  {"model":"scout/clothing-heap","line":29,"date":"2026-12-23","material":"red","plain":true,"name":"MAROON","how":"name","hex":"#643a3a","light":39.9,"strength":6,"hue":20},
+  {"model":"scout/clothing-heap","line":30,"date":"2026-12-23","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#aaa089","light":70.8,"strength":3.4,"hue":87},
+  {"model":"scout/coffee-filter","line":197,"date":"2026-12-24","material":"paper","plain":true,"name":"paper","how":"name","hex":"#c5bca9","light":79.7,"strength":2.8,"hue":86},
+  {"model":"scout/colander","line":166,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#d5c9a4","light":83.6,"strength":5.1,"hue":92},
+  {"model":"scout/colander","line":166,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#586d56","light":51.1,"strength":4.4,"hue":143},
+  {"model":"scout/colander","line":167,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#3a322d","light":32.4,"strength":1.4,"hue":54},
+  {"model":"scout/colander","line":167,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#68422a","light":41.7,"strength":6.4,"hue":52},
+  {"model":"scout/compressed-air-tank","line":131,"date":"2026-12-09","material":"grime","plain":false,"name":"// oil near the fittings","how":"comment","hex":"#140e0a","light":17,"strength":1.3,"hue":55},
+  {"model":"scout/computer-mouse","line":190,"date":"2026-12-24","material":"paper","plain":false,"name":"// dull greyish old-paper beige","how":"comment","hex":"#aaa594","light":72.1,"strength":2.5,"hue":93},
+  {"model":"scout/computer-mouse","line":191,"date":"2026-12-24","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#aba083","light":70.7,"strength":4.2,"hue":90},
+  {"model":"scout/computer-mouse","line":195,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#464034","light":37.4,"strength":2.1,"hue":85},
+  {"model":"scout/contact-lens-case","line":104,"date":"2026-12-10","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#5f8ea8","light":62.3,"strength":6.4,"hue":233},
+  {"model":"scout/cooking-pot","line":406,"date":"2026-12-24","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#848683","light":61.7,"strength":0.5,"hue":135},
+  {"model":"scout/corn-cob","line":174,"date":"2026-12-10","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#e0dcc4","light":89.1,"strength":3.2,"hue":99},
+  {"model":"scout/corn-cob","line":174,"date":"2026-12-10","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#608a7c","light":59.8,"strength":5.1,"hue":172},
+  {"model":"scout/corn-cob","line":174,"date":"2026-12-10","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#181a16","light":21.4,"strength":0.8,"hue":129},
+  {"model":"scout/coupon-sheet","line":10,"date":"2026-12-23","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#aca78e","light":72.6,"strength":3.5,"hue":98},
+  {"model":"scout/coupon-sheet","line":11,"date":"2026-12-23","material":"red","plain":true,"name":"RED","how":"name","hex":"#9c3f34","light":49.2,"strength":12.7,"hue":29},
+  {"model":"scout/coupon-sheet","line":11,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#3a5878","light":45.1,"strength":6.4,"hue":251},
+  {"model":"scout/cracked-tile-piece","line":69,"date":"2026-12-23","material":"green","plain":true,"name":"SAGE","how":"name","hex":"#6f7d64","light":57.1,"strength":4.1,"hue":132},
+  {"model":"scout/cracked-tile-piece","line":70,"date":"2026-12-23","material":"red","plain":true,"name":"BRICK","how":"name","hex":"#844736","light":46.8,"strength":8.8,"hue":36},
+  {"model":"scout/cracked-tile-piece","line":72,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#423728","light":34.4,"strength":2.9,"hue":75},
+  {"model":"scout/cracked-tile-piece","line":121,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#62543a","light":45.3,"strength":4.3,"hue":83},
+  {"model":"scout/crt-console-tv","line":93,"date":"2026-12-07","material":"grime","plain":false,"name":"// grime","how":"comment","hex":"#120803","light":14.7,"strength":2.3,"hue":56},
+  {"model":"scout/crt-console-tv","line":192,"date":"2026-12-07","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#969687","light":66.9,"strength":2.2,"hue":107},
+  {"model":"scout/crushed-metal-cube","line":405,"date":"2026-12-23","material":"blue","plain":true,"name":"blue","how":"name","hex":"#587082","light":53.3,"strength":4,"hue":241},
+  {"model":"scout/crushed-metal-cube","line":405,"date":"2026-12-23","material":"cream","plain":true,"name":"cream","how":"name","hex":"#a89e82","light":70,"strength":4.1,"hue":91},
+  {"model":"scout/crushed-metal-cube","line":405,"date":"2026-12-23","material":"red","plain":true,"name":"red","how":"name","hex":"#763e34","light":43.1,"strength":8,"hue":31},
+  {"model":"scout/curtain","line":156,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#868072","light":60.1,"strength":2.2,"hue":88},
+  {"model":"scout/dartboard","line":34,"date":"2026-12-25","material":"black","plain":true,"name":"black","how":"name","hex":"#2b2a27","light":28.5,"strength":0.6,"hue":92},
+  {"model":"scout/dartboard","line":34,"date":"2026-12-25","material":"paper","plain":true,"name":"paper","how":"name","hex":"#9d957d","light":67,"strength":3.5,"hue":92},
+  {"model":"scout/dartboard","line":34,"date":"2026-12-25","material":"red","plain":true,"name":"red","how":"name","hex":"#733830","light":41.5,"strength":8.5,"hue":29},
+  {"model":"scout/dartboard","line":34,"date":"2026-12-25","material":"green","plain":true,"name":"green","how":"name","hex":"#4d5a47","light":45.1,"strength":3.4,"hue":136},
+  {"model":"scout/dental-floss-container","line":91,"date":"2026-12-10","material":"plastic","plain":true,"name":"plastic","how":"name","hex":"#7fb4b0","light":73.2,"strength":5.6,"hue":190},
+  {"model":"scout/dental-floss-container","line":91,"date":"2026-12-10","material":"blue","plain":false,"name":"// faded teal","how":"comment","hex":"#7fb4b0","light":73.2,"strength":5.6,"hue":190},
+  {"model":"scout/detergent-jug","line":37,"date":"2026-12-08","material":"orange","plain":true,"name":"ORANGE","how":"name","hex":"#d9712f","light":65.8,"strength":15.1,"hue":49},
+  {"model":"scout/detergent-jug","line":38,"date":"2026-12-08","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#e9e1c9","light":91,"strength":3.3,"hue":92},
+  {"model":"scout/detergent-jug","line":39,"date":"2026-12-08","material":"blue","plain":true,"name":"NAVY","how":"name","hex":"#23467f","light":40,"strength":10.5,"hue":260},
+  {"model":"scout/diagnostic-scanner","line":154,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#484846","light":40.1,"strength":0.3,"hue":107},
+  {"model":"scout/diagnostic-scanner","line":154,"date":"2026-12-24","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/dish-rack","line":203,"date":"2026-12-24","material":"rust","plain":true,"name":"rust","how":"name","hex":"#6c4d36","light":44.8,"strength":5.5,"hue":57},
+  {"model":"scout/dish-soap-bottle","line":165,"date":"2026-12-08","material":"cream","plain":false,"name":"// cap: dirty cream","how":"comment","hex":"#ece6c8","light":92.2,"strength":4,"hue":98},
+  {"model":"scout/dollhouse","line":31,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#b8af97","light":75.5,"strength":3.5,"hue":90},
+  {"model":"scout/dollhouse","line":31,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#77695a","light":53,"strength":2.9,"hue":69},
+  {"model":"scout/dollhouse","line":31,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#9e9d99","light":69.6,"strength":0.6,"hue":95},
+  {"model":"scout/dollhouse","line":31,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#675d4f","light":48.4,"strength":2.5,"hue":76},
+  {"model":"scout/dollhouse","line":32,"date":"2026-12-24","material":"green","plain":true,"name":"green","how":"name","hex":"#7f8b70","light":61.9,"strength":4.2,"hue":127},
+  {"model":"scout/dollhouse","line":32,"date":"2026-12-24","material":"yellow","plain":true,"name":"ochre","how":"name","hex":"#a38a5c","light":64.5,"strength":7,"hue":82},
+  {"model":"scout/doormat","line":172,"date":"2026-12-23","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#52463a","light":40.3,"strength":2.5,"hue":67},
+  {"model":"scout/doormat","line":255,"date":"2026-12-23","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#584c3e","light":42.4,"strength":2.7,"hue":71},
+  {"model":"scout/drinking-glass","line":75,"date":"2026-12-24","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#bccac2","light":82.6,"strength":1.9,"hue":161},
+  {"model":"scout/drinking-glass","line":78,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a69c86","light":69.5,"strength":3.3,"hue":86},
+  {"model":"scout/drying-rack","line":56,"date":"2026-12-23","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#90887a","light":63,"strength":2.3,"hue":82},
+  {"model":"scout/dumpster","line":81,"date":"2026-12-10","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#361c0c","light":25.8,"strength":4.9,"hue":51},
+  {"model":"scout/dumpster","line":81,"date":"2026-12-10","material":"rust","plain":true,"name":"RUST_M","how":"name","hex":"#623416","light":37.8,"strength":7.9,"hue":51},
+  {"model":"scout/dumpster","line":81,"date":"2026-12-10","material":"rust","plain":true,"name":"RUST_O","how":"name","hex":"#aa561e","light":54.6,"strength":12.8,"hue":50},
+  {"model":"scout/dumpster","line":81,"date":"2026-12-10","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#8a8276","light":61,"strength":2,"hue":78},
+  {"model":"scout/dustpan","line":43,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#5b6d56","light":51.3,"strength":4.2,"hue":139},
+  {"model":"scout/dustpan","line":44,"date":"2026-12-23","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#797165","light":55.2,"strength":2.1,"hue":78},
+  {"model":"scout/dustpan","line":45,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#6a4b37","light":44.1,"strength":5.2,"hue":54},
+  {"model":"scout/dustpan","line":46,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#563d2f","light":38.4,"strength":4.2,"hue":50},
+  {"model":"scout/dustpan","line":47,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#7f6249","light":51.9,"strength":5.3,"hue":62},
+  {"model":"scout/dustpan","line":48,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#7d715d","light":55.4,"strength":3.3,"hue":80},
+  {"model":"scout/electric-kettle","line":122,"date":"2026-12-09","material":"rust","plain":false,"name":"// rusty contact pin","how":"comment","hex":"#8d6a3a","light":54.9,"strength":7.9,"hue":74},
+  {"model":"scout/emergency-radio","line":82,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#843a32","light":44.6,"strength":10.4,"hue":28},
+  {"model":"scout/engine-hoist","line":41,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6b342d","light":39.5,"strength":8,"hue":29},
+  {"model":"scout/engine-hoist","line":41,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#625f5a","light":48.7,"strength":0.9,"hue":81},
+  {"model":"scout/engine-hoist","line":41,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#343332","light":32.2,"strength":0.2,"hue":68},
+  {"model":"scout/engine-hoist","line":41,"date":"2026-12-24","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#2e2d2c","light":29.8,"strength":0.2,"hue":68},
+  {"model":"scout/engine-hoist","line":42,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#614634","light":41.9,"strength":4.7,"hue":55},
+  {"model":"scout/engine-hoist","line":42,"date":"2026-12-24","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#241d17","light":23.7,"strength":1.6,"hue":63},
+  {"model":"scout/fidget-spinner","line":223,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#24304a","light":31.1,"strength":5,"hue":265},
+  {"model":"scout/fidget-spinner","line":224,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#8e8e88","light":64.5,"strength":0.9,"hue":107},
+  {"model":"scout/fidget-spinner","line":224,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#584d3e","light":42.7,"strength":2.8,"hue":75},
+  {"model":"scout/fidget-spinner","line":224,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#747571","light":56,"strength":0.6,"hue":118},
+  {"model":"scout/fidget-spinner","line":225,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#674a36","light":43.5,"strength":5,"hue":56},
+  {"model":"scout/fish-bones","line":34,"date":"2026-12-10","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#4e3822","light":36,"strength":4.7,"hue":65},
+  {"model":"scout/flask","line":339,"date":"2026-12-23","material":"white","plain":true,"name":"white","how":"name","hex":"#eceee4","light":94.5,"strength":1.3,"hue":116},
+  {"model":"scout/flip-phone","line":201,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#4e4536","light":39.5,"strength":2.7,"hue":80},
+  {"model":"scout/flour-sack","line":35,"date":"2026-12-08","material":"blue","plain":true,"name":"navy","how":"name","hex":"#26334f","light":32.3,"strength":5.3,"hue":265},
+  {"model":"scout/flour-sack","line":35,"date":"2026-12-08","material":"red","plain":true,"name":"red","how":"name","hex":"#a5352b","light":49.2,"strength":14.9,"hue":29},
+  {"model":"scout/flour-sack","line":134,"date":"2026-12-08","material":"paper","plain":false,"name":"// plain paper","how":"comment","hex":"#d4c8aa","light":83.5,"strength":4.3,"hue":89},
+  {"model":"scout/flour-sack","line":140,"date":"2026-12-08","material":"paper","plain":false,"name":"// shaded paper (edges)","how":"comment","hex":"#b9ac8c","light":74.7,"strength":4.6,"hue":89},
+  {"model":"scout/flour-sack-take-2","line":36,"date":"2026-12-08","material":"blue","plain":true,"name":"navy","how":"name","hex":"#26334f","light":32.3,"strength":5.3,"hue":265},
+  {"model":"scout/flour-sack-take-2","line":36,"date":"2026-12-08","material":"red","plain":true,"name":"red","how":"name","hex":"#a5352b","light":49.2,"strength":14.9,"hue":29},
+  {"model":"scout/flour-sack-take-2","line":148,"date":"2026-12-08","material":"paper","plain":false,"name":"// plain paper","how":"comment","hex":"#d4c8aa","light":83.5,"strength":4.3,"hue":89},
+  {"model":"scout/flour-sack-take-2","line":154,"date":"2026-12-08","material":"paper","plain":false,"name":"// shaded paper (edges)","how":"comment","hex":"#b9ac8c","light":74.7,"strength":4.6,"hue":89},
+  {"model":"scout/fly-swatter","line":53,"date":"2026-12-24","material":"red","plain":true,"name":"red","how":"name","hex":"#722d27","light":39.4,"strength":9.9,"hue":27},
+  {"model":"scout/fly-swatter","line":174,"date":"2026-12-24","material":"steel","plain":true,"name":"steel","how":"name","hex":"#67625a","light":49.8,"strength":1.4,"hue":80},
+  {"model":"scout/flyer","line":134,"date":"2026-12-23","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#ccbb82","light":79.3,"strength":7.7,"hue":93},
+  {"model":"scout/foam-floor-tile","line":134,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#5a6852","light":49.9,"strength":3.8,"hue":134},
+  {"model":"scout/foam-floor-tile","line":134,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#8a7854","light":58,"strength":5.6,"hue":84},
+  {"model":"scout/foam-floor-tile","line":134,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#4c483f","light":40.3,"strength":1.6,"hue":87},
+  {"model":"scout/foil-ball","line":234,"date":"2026-12-10","material":"grime","plain":false,"name":"// grease","how":"comment","hex":"#1e160e","light":20.8,"strength":2,"hue":66},
+  {"model":"scout/foil-ball","line":240,"date":"2026-12-10","material":"white","plain":false,"name":"// white bloom / oxide","how":"comment","hex":"#ebebe4","light":93.8,"strength":0.9,"hue":107},
+  {"model":"scout/foil-tray","line":191,"date":"2026-12-10","material":"white","plain":false,"name":"// white bloom","how":"comment","hex":"#d0d0c9","light":85.6,"strength":1,"hue":107},
+  {"model":"scout/foil-tray","line":194,"date":"2026-12-10","material":"grime","plain":false,"name":"// dirt along the foot","how":"comment","hex":"#4e4236","light":38.8,"strength":2.6,"hue":67},
+  {"model":"scout/food-storage-container","line":100,"date":"2026-12-24","material":"white","plain":false,"name":"// milky white","how":"comment","hex":"#c2c6c1","light":82.2,"strength":0.8,"hue":139},
+  {"model":"scout/food-storage-container","line":101,"date":"2026-12-24","material":"blue","plain":true,"name":"TEAL","how":"name","hex":"#5f8481","light":58.5,"strength":4.2,"hue":190},
+  {"model":"scout/funnel","line":209,"date":"2026-12-24","material":"yellow","plain":false,"name":"// dull greyish ochre, #7d704d","how":"comment","hex":"#7d704d","light":54.8,"strength":5.3,"hue":90},
+  {"model":"scout/funnel","line":211,"date":"2026-12-24","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#2a231c","light":26.2,"strength":1.6,"hue":67},
+  {"model":"scout/funnel","line":212,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#7e796c","light":57.7,"strength":2,"hue":89},
+  {"model":"scout/game-cartridge","line":17,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#6a6b69","light":52.6,"strength":0.3,"hue":129},
+  {"model":"scout/game-cartridge","line":39,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#443b2e","light":35.8,"strength":2.5,"hue":77},
+  {"model":"scout/game-cartridge","line":39,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a6a49c","light":71.8,"strength":1.2,"hue":95},
+  {"model":"scout/game-cartridge","line":98,"date":"2026-12-24","material":"paper","plain":false,"name":"// old paper border","how":"comment","hex":"#b7b2a1","light":76.3,"strength":2.4,"hue":93},
+  {"model":"scout/game-console","line":29,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#aba89c","light":73.1,"strength":1.7,"hue":95},
+  {"model":"scout/game-console","line":29,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#988962","light":63.4,"strength":5.7,"hue":89},
+  {"model":"scout/game-console","line":30,"date":"2026-12-24","material":"red","plain":true,"name":"BRICK","how":"name","hex":"#824c40","light":47.7,"strength":7.6,"hue":33},
+  {"model":"scout/game-console","line":30,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a4a29a","light":71.2,"strength":1.2,"hue":95},
+  {"model":"scout/game-console","line":30,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#584f42","light":43.2,"strength":2.4,"hue":77},
+  {"model":"scout/game-controller","line":62,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#76654c","light":51.6,"strength":4.3,"hue":77},
+  {"model":"scout/game-controller","line":62,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a0a19e","light":70.7,"strength":0.4,"hue":122},
+  {"model":"scout/glass-shard","line":84,"date":"2026-12-23","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#bad6c9","light":85.2,"strength":3.5,"hue":166},
+  {"model":"scout/glass-shard","line":84,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#aea38a","light":71.8,"strength":3.7,"hue":87},
+  {"model":"scout/glass-shard","line":84,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#62543e","light":45.4,"strength":3.8,"hue":79},
+  {"model":"scout/glass-shard","line":85,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#697871","light":55.8,"strength":2.1,"hue":166},
+  {"model":"scout/glass-tubing","line":260,"date":"2026-12-23","material":"grime","plain":false,"name":"// damp grime underneath","how":"comment","hex":"#2a1810","light":23.1,"strength":3.3,"hue":45},
+  {"model":"scout/glue-bottle","line":216,"date":"2026-12-23","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#c9c4b1","light":81.9,"strength":2.7,"hue":95},
+  {"model":"scout/grease-cartridge","line":32,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#5d7355","light":52.9,"strength":5.3,"hue":137},
+  {"model":"scout/grease-cartridge","line":32,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#bdae86","light":75.3,"strength":5.7,"hue":90},
+  {"model":"scout/grease-cartridge","line":33,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#684226","light":41.7,"strength":6.7,"hue":56},
+  {"model":"scout/grease-cartridge","line":33,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#9e8a68","light":64.3,"strength":5.3,"hue":81},
+  {"model":"scout/grease-cartridge","line":130,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#422818","light":30.5,"strength":4.7,"hue":52},
+  {"model":"scout/grease-cartridge","line":158,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#3e2616","light":29.5,"strength":4.5,"hue":54},
+  {"model":"scout/grease-tub","line":100,"date":"2026-12-23","material":"cream","plain":true,"name":"cream","how":"name","hex":"#b9a885","light":73.7,"strength":5.2,"hue":85},
+  {"model":"scout/grease-tub","line":100,"date":"2026-12-23","material":"red","plain":true,"name":"red","how":"name","hex":"#69302a","light":38.5,"strength":8.3,"hue":28},
+  {"model":"scout/hair-roller","line":168,"date":"2026-12-10","material":"grime","plain":false,"name":"// grime","how":"comment","hex":"#463e36","light":36.9,"strength":1.7,"hue":67},
+  {"model":"scout/hamburger","line":242,"date":"2026-12-10","material":"grime","plain":false,"name":"// grease sheen","how":"comment","hex":"#a89c78","light":69.4,"strength":5.2,"hue":92},
+  {"model":"scout/hamburger","line":289,"date":"2026-12-10","material":"grime","plain":false,"name":"// grease stains","how":"comment","hex":"#2a1c0e","light":24,"strength":3.3,"hue":65},
+  {"model":"scout/hamburger","line":294,"date":"2026-12-10","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#c4baa0","light":79,"strength":3.7,"hue":89},
+  {"model":"scout/hamburger","line":345,"date":"2026-12-10","material":"grime","plain":false,"name":"// grease pools","how":"comment","hex":"#9a8a64","light":63.8,"strength":5.6,"hue":88},
+  {"model":"scout/hamburger","line":364,"date":"2026-12-10","material":"grime","plain":false,"name":"// grease","how":"comment","hex":"#2c2412","light":26.4,"strength":3.2,"hue":86},
+  {"model":"scout/hand-mixer","line":61,"date":"2026-12-09","material":"rubber","plain":false,"name":"// rubber heel","how":"comment","hex":"#2a2623","light":27.2,"strength":0.8,"hue":59},
+  {"model":"scout/hand-mixer-take-2","line":61,"date":"2026-12-09","material":"rubber","plain":false,"name":"// rubber heel","how":"comment","hex":"#2a2623","light":27.2,"strength":0.8,"hue":59},
+  {"model":"scout/handheld-game-console","line":237,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#42443f","light":38.3,"strength":0.9,"hue":125},
+  {"model":"scout/handheld-game-console","line":238,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#988050","light":61.1,"strength":7.2,"hue":84},
+  {"model":"scout/handheld-game-console","line":238,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#b0b0a8","light":75.5,"strength":1.1,"hue":107},
+  {"model":"scout/hose-reel","line":49,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#99907c","light":65.6,"strength":3.1,"hue":87},
+  {"model":"scout/hose-reel","line":49,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#515a4a","light":45.5,"strength":2.8,"hue":131},
+  {"model":"scout/hot-plate","line":361,"date":"2026-12-09","material":"black","plain":false,"name":"// black stub","how":"comment","hex":"#191714","light":20.6,"strength":0.7,"hue":78},
+  {"model":"scout/house-flag","line":76,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#44505c","light":42.5,"strength":2.5,"hue":248},
+  {"model":"scout/house-flag","line":76,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#9a917f","light":65.9,"strength":2.8,"hue":85},
+  {"model":"scout/hydraulic-press","line":311,"date":"2026-12-24","material":"black","plain":true,"name":"black","how":"name","hex":"#3d3c3a","light":35.6,"strength":0.4,"hue":85},
+  {"model":"scout/hydraulic-press","line":312,"date":"2026-12-24","material":"rubber","plain":true,"name":"rubber","how":"name","hex":"#373634","light":33.3,"strength":0.4,"hue":85},
+  {"model":"scout/hydraulic-press","line":312,"date":"2026-12-24","material":"glass","plain":true,"name":"glass","how":"name","hex":"#70746c","light":55.3,"strength":1.3,"hue":129},
+  {"model":"scout/hydraulic-press","line":315,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#5d4231","light":40.4,"strength":4.6,"hue":53},
+  {"model":"scout/hydraulic-press","line":315,"date":"2026-12-24","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#2a2621","light":27.1,"strength":1.1,"hue":73},
+  {"model":"scout/ice-bag","line":179,"date":"2026-12-10","material":"blue","plain":true,"name":"blue","how":"name","hex":"#2d68b4","light":51.8,"strength":13.5,"hue":256},
+  {"model":"scout/ice-cream-tub","line":24,"date":"2026-12-08","material":"cream","plain":true,"name":"cream","how":"name","hex":"#ece2cf","light":91.6,"strength":2.8,"hue":84},
+  {"model":"scout/ice-cube-tray","line":63,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#7a95a6","light":65.5,"strength":4,"hue":236},
+  {"model":"scout/ice-cube-tray","line":63,"date":"2026-12-24","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#988b5d","light":63.7,"strength":6.5,"hue":94},
+  {"model":"scout/inkjet-printer","line":106,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#d6d6d0","light":87.4,"strength":0.8,"hue":107},
+  {"model":"scout/inkjet-printer","line":106,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#625a4c","light":47.1,"strength":2.4,"hue":82},
+  {"model":"scout/inkjet-printer","line":107,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#2e4e7a","light":42.1,"strength":8.3,"hue":257},
+  {"model":"scout/inkjet-printer","line":107,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#111114","light":17.9,"strength":0.6,"hue":286},
+  {"model":"scout/insulation-clump","line":242,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#908984","light":63.5,"strength":1.1,"hue":58},
+  {"model":"scout/insulation-clump","line":245,"date":"2026-12-23","material":"card","plain":true,"name":"KRAFT","how":"name","hex":"#7d6044","light":51.1,"strength":5.6,"hue":65},
+  {"model":"scout/ironing-board","line":44,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#698093","light":58.9,"strength":4,"hue":243},
+  {"model":"scout/ironing-board","line":44,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#c6bda1","light":79.8,"strength":3.9,"hue":92},
+  {"model":"scout/ironing-board","line":151,"date":"2026-12-23","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#c8c5b9","light":82.2,"strength":1.7,"hue":95},
+  {"model":"scout/jack-stand","line":70,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/jack-stand","line":71,"date":"2026-12-24","material":"red","plain":true,"name":"RED_FADE","how":"name","hex":"#75453d","light":44.5,"strength":6.8,"hue":30},
+  {"model":"scout/jack-stand","line":72,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6c6a66","light":52.5,"strength":0.7,"hue":85},
+  {"model":"scout/jack-stand","line":73,"date":"2026-12-24","material":"steel","plain":false,"name":"STEEL_WORN","how":"name","hex":"#70685f","light":52.2,"strength":1.7,"hue":71},
+  {"model":"scout/jack-stand","line":74,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_A","how":"name","hex":"#56422e","light":39.5,"strength":4.2,"hue":66},
+  {"model":"scout/jack-stand","line":75,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_B","how":"name","hex":"#6c523d","light":46,"strength":4.7,"hue":60},
+  {"model":"scout/jack-stand","line":76,"date":"2026-12-24","material":"steel","plain":false,"name":"DARK_STEEL","how":"name","hex":"#56534e","light":44.3,"strength":0.9,"hue":81},
+  {"model":"scout/jam-jar","line":114,"date":"2026-12-08","material":"red","plain":false,"name":"// red enamel","how":"comment","hex":"#a8281f","light":48.3,"strength":16.6,"hue":29},
+  {"model":"scout/jigsaw","line":349,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#4f5749","light":44.5,"strength":2.5,"hue":132},
+  {"model":"scout/jigsaw","line":349,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#605e5a","light":48.2,"strength":0.7,"hue":85},
+  {"model":"scout/kitchen-canister","line":32,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#764234","light":43.9,"strength":7.6,"hue":36},
+  {"model":"scout/kitchen-canister","line":35,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#c8b890","light":78.6,"strength":5.7,"hue":89},
+  {"model":"scout/kitchen-canister","line":36,"date":"2026-12-24","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#ac8a4c","light":65.2,"strength":9,"hue":81},
+  {"model":"scout/kitchen-canister","line":39,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#68442c","light":42.2,"strength":6.2,"hue":54},
+  {"model":"scout/kitchen-canister","line":40,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#442d21","light":32.1,"strength":4,"hue":48},
+  {"model":"scout/kitchen-canister","line":41,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#86603e","light":52.1,"strength":6.9,"hue":62},
+  {"model":"scout/kitchen-knife","line":65,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#525457","light":44.5,"strength":0.6,"hue":258},
+  {"model":"scout/kitchen-knife","line":66,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#706457","light":51.1,"strength":2.5,"hue":69},
+  {"model":"scout/kitchen-knife","line":159,"date":"2026-12-24","material":"wood","plain":false,"name":"// seat in the wood","how":"comment","hex":"#2e241c","light":26.9,"strength":2.1,"hue":60},
+  {"model":"scout/kite","line":46,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#7e4035","light":44.7,"strength":8.8,"hue":31},
+  {"model":"scout/kite","line":46,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#9e9684","light":67.5,"strength":2.7,"hue":87},
+  {"model":"scout/kite","line":46,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#6c5b4a","light":48.3,"strength":3.4,"hue":67},
+  {"model":"scout/kite","line":46,"date":"2026-12-24","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#5a4e3e","light":43.1,"strength":3,"hue":75},
+  {"model":"scout/knife-block","line":257,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#714e34","light":45.6,"strength":6.1,"hue":57},
+  {"model":"scout/lab-burner","line":277,"date":"2026-12-23","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#9e947e","light":66.9,"strength":3.3,"hue":86},
+  {"model":"scout/lab-burner","line":386,"date":"2026-12-23","material":"grime","plain":false,"name":"// grime under","how":"comment","hex":"#4e3828","light":36.1,"strength":4.1,"hue":57},
+  {"model":"scout/lab-stool","line":256,"date":"2026-12-23","material":"grime","plain":false,"name":"// floor grime","how":"comment","hex":"#463422","light":34,"strength":3.9,"hue":66},
+  {"model":"scout/ladder","line":52,"date":"2026-12-24","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#868885","light":62.4,"strength":0.5,"hue":135},
+  {"model":"scout/ladle","line":199,"date":"2026-12-24","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#d4cfc1","light":85.5,"strength":2,"hue":91},
+  {"model":"scout/ladle","line":199,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#282725","light":27.3,"strength":0.4,"hue":85},
+  {"model":"scout/ladle","line":200,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#664a36","light":43.4,"strength":4.9,"hue":57},
+  {"model":"scout/laser-printer","line":101,"date":"2026-12-24","material":"white","plain":true,"name":"OFFWHITE","how":"name","hex":"#bcbcb4","light":79.3,"strength":1.1,"hue":107},
+  {"model":"scout/laser-printer","line":101,"date":"2026-12-24","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#b2a37d","light":71.9,"strength":5.5,"hue":89},
+  {"model":"scout/laundry-bag","line":87,"date":"2026-12-24","material":"blue","plain":false,"name":"// faded grey-blue canvas","how":"comment","hex":"#65727a","light":54.4,"strength":2,"hue":235},
+  {"model":"scout/leaf-bag","line":101,"date":"2026-12-23","material":"card","plain":true,"name":"KRAFT","how":"name","hex":"#785d41","light":49.9,"strength":5.4,"hue":67},
+  {"model":"scout/leaf-bag","line":102,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#2c3e29","light":34.2,"strength":4.3,"hue":141},
+  {"model":"scout/leaf-blower","line":36,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#623631","light":38.7,"strength":6.4,"hue":27},
+  {"model":"scout/lint-roller","line":259,"date":"2026-12-24","material":"card","plain":false,"name":"// cardboard core","how":"comment","hex":"#8d775a","light":58.2,"strength":5,"hue":74},
+  {"model":"scout/lipstick","line":124,"date":"2026-12-10","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#8a7a5c","light":58.6,"strength":4.7,"hue":83},
+  {"model":"scout/lipstick","line":146,"date":"2026-12-10","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#b8a888","light":73.7,"strength":4.8,"hue":84},
+  {"model":"scout/lipstick","line":171,"date":"2026-12-10","material":"dust","plain":false,"name":"// dust film","how":"comment","hex":"#b9a68e","light":73.5,"strength":4,"hue":74},
+  {"model":"scout/lottery-ticket","line":11,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#4c6350","light":47.5,"strength":4.1,"hue":150},
+  {"model":"scout/lottery-ticket","line":11,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#cfc4a0","light":82,"strength":5,"hue":93},
+  {"model":"scout/measuring-cup","line":56,"date":"2026-12-24","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#bac9c1","light":82.2,"strength":2,"hue":163},
+  {"model":"scout/measuring-cup","line":56,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#924232","light":48,"strength":11.2,"hue":33},
+  {"model":"scout/medicine-bottle","line":30,"date":"2026-12-08","material":"plastic","plain":false,"name":"// shoulder, thin plastic, lighter","how":"comment","hex":"#b5701d","light":60.7,"strength":12.6,"hue":65},
+  {"model":"scout/melted-plastic-lump","line":108,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#3e5e78","light":46.8,"strength":5.7,"hue":244},
+  {"model":"scout/melted-plastic-lump","line":108,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#54483a","light":41,"strength":2.8,"hue":71},
+  {"model":"scout/metal-fragment","line":96,"date":"2026-12-23","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#504841","light":40.7,"strength":1.6,"hue":64},
+  {"model":"scout/metal-fragment","line":96,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#564437","light":40.2,"strength":3.3,"hue":57},
+  {"model":"scout/metal-fragment","line":96,"date":"2026-12-23","material":"orange","plain":true,"name":"ORANGE","how":"name","hex":"#6a4d38","light":44.6,"strength":5.1,"hue":57},
+  {"model":"scout/metal-shavings","line":151,"date":"2026-12-23","material":"rust","plain":true,"name":"rust","how":"name","hex":"#443025","light":32.9,"strength":3.5,"hue":50},
+  {"model":"scout/metal-trash-can-take-2","line":78,"date":"2026-12-10","material":"white","plain":true,"name":"white","how":"name","hex":"#d6d6cd","light":87.4,"strength":1.2,"hue":107},
+  {"model":"scout/metal-trash-can-take-2","line":256,"date":"2026-12-10","material":"grime","plain":false,"name":"// grey grime runs","how":"comment","hex":"#463c32","light":36.3,"strength":2.2,"hue":67},
+  {"model":"scout/milk-crate","line":23,"date":"2026-12-09","material":"red","plain":true,"name":"RED","how":"name","hex":"#a3453d","light":51.3,"strength":12.6,"hue":27},
+  {"model":"scout/modem","line":62,"date":"2026-12-24","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#988968","light":63.5,"strength":5,"hue":86},
+  {"model":"scout/modem","line":63,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#5a4f3e","light":43.4,"strength":3,"hue":79},
+  {"model":"scout/modem","line":199,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#d2cdbe","light":84.8,"strength":2.1,"hue":92},
+  {"model":"scout/mop-bucket","line":158,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#bd9d42","light":70.8,"strength":11.5,"hue":90},
+  {"model":"scout/mop-bucket","line":159,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#423622","light":34,"strength":3.6,"hue":80},
+  {"model":"scout/mop-bucket","line":349,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#aaa898","light":72.9,"strength":2.3,"hue":101},
+  {"model":"scout/motor-oil-bottle","line":203,"date":"2026-12-23","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#9b7c3b","light":60.3,"strength":9.2,"hue":84},
+  {"model":"scout/motor-oil-bottle","line":203,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#c4b693","light":77.9,"strength":5,"hue":89},
+  {"model":"scout/mousetrap","line":106,"date":"2026-12-24","material":"red","plain":true,"name":"red","how":"name","hex":"#813a30","light":44.1,"strength":10,"hue":30},
+  {"model":"scout/multimeter","line":86,"date":"2026-12-24","material":"red","plain":true,"name":"red","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/multimeter","line":87,"date":"2026-12-24","material":"black","plain":true,"name":"black","how":"name","hex":"#393836","light":34.1,"strength":0.4,"hue":85},
+  {"model":"scout/multimeter","line":88,"date":"2026-12-24","material":"steel","plain":true,"name":"steel","how":"name","hex":"#6d6b67","light":52.8,"strength":0.7,"hue":85},
+  {"model":"scout/multimeter","line":100,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#32291c","light":28.7,"strength":2.6,"hue":77},
+  {"model":"scout/multimeter","line":101,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#b0aa9a","light":73.9,"strength":2.3,"hue":90},
+  {"model":"scout/office-chair-take-2","line":145,"date":"2026-12-07","material":"yellow","plain":false,"name":"// yellow foam","how":"comment","hex":"#968054","light":61,"strength":6.6,"hue":84},
+  {"model":"scout/oil-drain-pan","line":84,"date":"2026-12-23","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#22150a","light":21,"strength":2.9,"hue":60},
+  {"model":"scout/oil-drain-pan","line":86,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#70624d","light":50.4,"strength":3.6,"hue":78},
+  {"model":"scout/oil-dry-pile","line":293,"date":"2026-12-23","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#58422d","light":39.7,"strength":4.5,"hue":65},
+  {"model":"scout/oscilloscope","line":97,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#678094","light":58.8,"strength":4.2,"hue":243},
+  {"model":"scout/oscilloscope","line":97,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#423b2e","light":35.6,"strength":2.4,"hue":83},
+  {"model":"scout/oscilloscope","line":97,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#8a806a","light":60.3,"strength":3.4,"hue":86},
+  {"model":"scout/oscilloscope-take-2","line":59,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#78715a","light":54.9,"strength":3.5,"hue":93},
+  {"model":"scout/oscilloscope-take-2","line":60,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#9a9280","light":66.2,"strength":2.8,"hue":87},
+  {"model":"scout/oscilloscope-take-2","line":61,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#322b21","light":29.4,"strength":2,"hue":77},
+  {"model":"scout/oscilloscope-take-2","line":64,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#764a2c","light":45.3,"strength":7.4,"hue":54},
+  {"model":"scout/oscilloscope-take-3","line":59,"date":"2026-12-23","material":"green","plain":false,"name":"// muted grey-green","how":"comment","hex":"#505b4d","light":45.7,"strength":2.6,"hue":139},
+  {"model":"scout/oscilloscope-take-3","line":60,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#5c5e48","light":47.4,"strength":3.4,"hue":112},
+  {"model":"scout/oscilloscope-take-3","line":61,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#938b76","light":63.8,"strength":3.2,"hue":90},
+  {"model":"scout/oscilloscope-take-3","line":62,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#2a241b","light":26.4,"strength":1.8,"hue":78},
+  {"model":"scout/oscilloscope-take-3","line":64,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#523220","light":35.2,"strength":5.5,"hue":50},
+  {"model":"scout/oscilloscope-take-3","line":65,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#322119","light":26.6,"strength":3,"hue":46},
+  {"model":"scout/oscilloscope-take-4","line":59,"date":"2026-12-23","material":"green","plain":false,"name":"// muted grey-green","how":"comment","hex":"#505b4d","light":45.7,"strength":2.6,"hue":139},
+  {"model":"scout/oscilloscope-take-4","line":60,"date":"2026-12-23","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#5c5e48","light":47.4,"strength":3.4,"hue":112},
+  {"model":"scout/oscilloscope-take-4","line":61,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#938b76","light":63.8,"strength":3.2,"hue":90},
+  {"model":"scout/oscilloscope-take-4","line":62,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#2a241b","light":26.4,"strength":1.8,"hue":78},
+  {"model":"scout/oscilloscope-take-4","line":64,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#523220","light":35.2,"strength":5.5,"hue":50},
+  {"model":"scout/oscilloscope-take-4","line":65,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#322119","light":26.6,"strength":3,"hue":46},
+  {"model":"scout/oven-mitt","line":244,"date":"2026-12-23","material":"yellow","plain":true,"name":"MUSTARD","how":"name","hex":"#9a7d44","light":60.5,"strength":8.3,"hue":83},
+  {"model":"scout/pager","line":169,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#705e46","light":49.3,"strength":4.3,"hue":75},
+  {"model":"scout/paper-shopping-bag","line":188,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#402e20","light":31.8,"strength":3.5,"hue":59},
+  {"model":"scout/paper-shopping-bag","line":189,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#241a12","light":22.8,"strength":2.2,"hue":60},
+  {"model":"scout/paper-shopping-bag","line":190,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#3e2c1e","light":31,"strength":3.6,"hue":59},
+  {"model":"scout/paper-shopping-bag","line":191,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#261c14","light":23.6,"strength":2.2,"hue":60},
+  {"model":"scout/paper-shredder","line":225,"date":"2026-12-24","material":"brass","plain":false,"name":"// cut copper","how":"comment","hex":"#8a6a4c","light":54.9,"strength":6,"hue":64},
+  {"model":"scout/paper-stack","line":354,"date":"2026-12-23","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#cfc6b0","light":82.8,"strength":3.2,"hue":88},
+  {"model":"scout/paper-stack","line":354,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a6a092","light":70.7,"strength":2.1,"hue":88},
+  {"model":"scout/paper-stack","line":355,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#766a56","light":53,"strength":3.4,"hue":80},
+  {"model":"scout/paper-towel-holder","line":44,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#462b1d","light":31.9,"strength":4.7,"hue":48},
+  {"model":"scout/paper-towel-roll","line":70,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#c1bdb1","light":79.8,"strength":1.7,"hue":92},
+  {"model":"scout/paper-towel-roll","line":70,"date":"2026-12-24","material":"white","plain":false,"name":"// old off-white","how":"comment","hex":"#c1bdb1","light":79.8,"strength":1.7,"hue":92},
+  {"model":"scout/parts-washer","line":501,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6a3731","light":40,"strength":7.4,"hue":28},
+  {"model":"scout/parts-washer","line":501,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6c6a65","light":52.5,"strength":0.8,"hue":89},
+  {"model":"scout/parts-washer","line":501,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#523d2f","light":37.9,"strength":3.7,"hue":55},
+  {"model":"scout/payphone","line":52,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#848076","light":60,"strength":1.6,"hue":89},
+  {"model":"scout/petri-dish","line":93,"date":"2026-12-23","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#beccc4","light":83.2,"strength":1.9,"hue":161},
+  {"model":"scout/petri-dish","line":94,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#aca086","light":70.9,"strength":3.9,"hue":86},
+  {"model":"scout/photocopier","line":407,"date":"2026-12-24","material":"card","plain":false,"name":"// size card","how":"comment","hex":"#c4c0b0","light":80.7,"strength":2.2,"hue":95},
+  {"model":"scout/photocopier","line":508,"date":"2026-12-24","material":"steel","plain":true,"name":"steel","how":"name","hex":"#706c63","light":53.2,"strength":1.5,"hue":87},
+  {"model":"scout/photocopier","line":508,"date":"2026-12-24","material":"rubber","plain":true,"name":"rubber","how":"name","hex":"#343330","light":32.1,"strength":0.5,"hue":92},
+  {"model":"scout/photocopier","line":508,"date":"2026-12-24","material":"green","plain":true,"name":"green","how":"name","hex":"#607660","light":54.2,"strength":4.3,"hue":145},
+  {"model":"scout/photocopier","line":510,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#654e3d","light":44.3,"strength":4.1,"hue":58},
+  {"model":"scout/pill-bottle","line":80,"date":"2026-12-08","material":"paper","plain":true,"name":"paper","how":"name","hex":"#d9d1b8","light":86,"strength":3.5,"hue":92},
+  {"model":"scout/pitchfork","line":43,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#54524e","light":43.9,"strength":0.7,"hue":85},
+  {"model":"scout/pitchfork","line":43,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_A","how":"name","hex":"#583f2f","light":39.1,"strength":4.4,"hue":54},
+  {"model":"scout/pitchfork","line":43,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_B","how":"name","hex":"#694e3a","light":44.7,"strength":4.8,"hue":58},
+  {"model":"scout/pitchfork","line":43,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#6f665b","light":51.5,"strength":2,"hue":73},
+  {"model":"scout/pizza-slice","line":447,"date":"2026-12-10","material":"grime","plain":false,"name":"// grease","how":"comment","hex":"#7a5320","light":47.5,"strength":8.4,"hue":70},
+  {"model":"scout/planter-box","line":43,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#736757","light":52,"strength":2.9,"hue":75},
+  {"model":"scout/planter-box","line":43,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#495b6c","light":46.3,"strength":3.6,"hue":247},
+  {"model":"scout/planter-box","line":153,"date":"2026-12-24","material":"grime","plain":false,"name":"// dry mud","how":"comment","hex":"#685c4c","light":48.2,"strength":2.9,"hue":75},
+  {"model":"scout/plaster-chunk","line":182,"date":"2026-12-23","material":"green","plain":true,"name":"SAGE","how":"name","hex":"#708065","light":57.9,"strength":4.4,"hue":133},
+  {"model":"scout/plaster-chunk","line":183,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#70624e","light":50.4,"strength":3.5,"hue":77},
+  {"model":"scout/plastic-bale","line":435,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#5a442e","light":40.5,"strength":4.6,"hue":66},
+  {"model":"scout/plastic-bale","line":435,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a89676","light":68.1,"strength":4.9,"hue":82},
+  {"model":"scout/plastic-fragment","line":91,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#393126","light":31.8,"strength":2.2,"hue":76},
+  {"model":"scout/plastic-fragment","line":91,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#655a47","light":47.3,"strength":3.2,"hue":81},
+  {"model":"scout/plastic-fragment","line":91,"date":"2026-12-23","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#423c32","light":35.9,"strength":1.9,"hue":81},
+  {"model":"scout/plastic-wrap-roll","line":129,"date":"2026-12-10","material":"blue","plain":true,"name":"TEAL","how":"name","hex":"#3a8a84","light":58.2,"strength":7.8,"hue":189},
+  {"model":"scout/plastic-wrap-roll","line":129,"date":"2026-12-10","material":"blue","plain":false,"name":"TEAL_D","how":"name","hex":"#1a5454","light":40.9,"strength":5.9,"hue":195},
+  {"model":"scout/plastic-wrap-roll","line":129,"date":"2026-12-10","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#e2d6b6","light":87.8,"strength":4.5,"hue":90},
+  {"model":"scout/plastic-wrap-roll","line":129,"date":"2026-12-10","material":"card","plain":true,"name":"CARD","how":"name","hex":"#b0a080","light":71.1,"strength":4.8,"hue":84},
+  {"model":"scout/play-kitchen","line":30,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#b7af99","light":75.5,"strength":3.2,"hue":90},
+  {"model":"scout/play-kitchen","line":30,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#84927a","light":64.2,"strength":3.8,"hue":132},
+  {"model":"scout/play-kitchen","line":30,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#80705b","light":55.4,"strength":3.7,"hue":74},
+  {"model":"scout/play-kitchen","line":31,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#8f8e86","light":64.5,"strength":1.2,"hue":101},
+  {"model":"scout/play-kitchen","line":31,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#685f50","light":49,"strength":2.6,"hue":81},
+  {"model":"scout/play-kitchen","line":31,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#b0aea6","light":75,"strength":1.1,"hue":95},
+  {"model":"scout/pliers","line":39,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#64625d","light":49.6,"strength":0.8,"hue":89},
+  {"model":"scout/pliers","line":39,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#5f4636","light":41.7,"strength":4.3,"hue":54},
+  {"model":"scout/pliers","line":40,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#7d443c","light":45.4,"strength":8,"hue":29},
+  {"model":"scout/pliers","line":40,"date":"2026-12-24","material":"grime","plain":true,"name":"GREASE","how":"name","hex":"#302420","light":27.3,"strength":2,"hue":39},
+  {"model":"scout/plunger","line":51,"date":"2026-12-23","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#703f30","light":42.4,"strength":7.3,"hue":38},
+  {"model":"scout/plunger","line":52,"date":"2026-12-23","material":"rubber","plain":true,"name":"RUBBER_BROWN","how":"name","hex":"#5c3f30","light":39.6,"strength":4.7,"hue":48},
+  {"model":"scout/plunger","line":55,"date":"2026-12-23","material":"wood","plain":true,"name":"WOOD_GREY","how":"name","hex":"#716b60","light":53,"strength":1.8,"hue":83},
+  {"model":"scout/popcorn-maker","line":301,"date":"2026-12-09","material":"cream","plain":true,"name":"cream","how":"name","hex":"#cdbf9c","light":80.7,"strength":5,"hue":89},
+  {"model":"scout/portable-cassette-player","line":74,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#5d6c79","light":52.4,"strength":2.7,"hue":244},
+  {"model":"scout/portable-cassette-player","line":340,"date":"2026-12-24","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#d0d1c5","light":85.7,"strength":1.6,"hue":111},
+  {"model":"scout/poster","line":28,"date":"2026-12-23","material":"red","plain":true,"name":"RED","how":"name","hex":"#7c2218","light":39.5,"strength":12.6,"hue":30},
+  {"model":"scout/poster","line":28,"date":"2026-12-23","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#121a30","light":22.3,"strength":4.5,"hue":268},
+  {"model":"scout/poster","line":209,"date":"2026-12-23","material":"paper","plain":true,"name":"paper","how":"name","hex":"#ac9466","light":67.7,"strength":6.9,"hue":83},
+  {"model":"scout/potato","line":252,"date":"2026-12-10","material":"dust","plain":true,"name":"dust","how":"name","hex":"#c49e62","light":72.1,"strength":9,"hue":78},
+  {"model":"scout/potato","line":253,"date":"2026-12-10","material":"green","plain":true,"name":"green","how":"name","hex":"#5c842c","light":56.5,"strength":12.5,"hue":130},
+  {"model":"scout/power-drill","line":272,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#4a5968","light":45.7,"strength":3.1,"hue":249},
+  {"model":"scout/power-drill","line":272,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6d6b67","light":52.8,"strength":0.7,"hue":85},
+  {"model":"scout/pressure-cooker","line":44,"date":"2026-12-24","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#898b87","light":63.4,"strength":0.6,"hue":129},
+  {"model":"scout/pressure-cooker","line":44,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#32261f","light":28,"strength":2.2,"hue":52},
+  {"model":"scout/push-button-phone","line":281,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#544938","light":41.2,"strength":3.1,"hue":79},
+  {"model":"scout/push-button-phone","line":281,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#aaa9a2","light":73.4,"strength":1,"hue":100},
+  {"model":"scout/quilt","line":294,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#b8b09a","light":75.8,"strength":3.2,"hue":90},
+  {"model":"scout/record-player","line":97,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#71543c","light":47,"strength":5.3,"hue":61},
+  {"model":"scout/record-player","line":195,"date":"2026-12-24","material":"dust","plain":true,"name":"dust","how":"name","hex":"#aeada8","light":74.7,"strength":0.7,"hue":97},
+  {"model":"scout/record-player","line":256,"date":"2026-12-24","material":"dust","plain":true,"name":"dust","how":"name","hex":"#aeaaa0","light":73.8,"strength":1.5,"hue":89},
+  {"model":"scout/refrigerant-machine","line":17,"date":"2026-12-24","material":"rubber","plain":true,"name":"rubber","how":"name","hex":"#302f2d","light":30.5,"strength":0.4,"hue":85},
+  {"model":"scout/refrigerant-machine","line":17,"date":"2026-12-24","material":"red","plain":true,"name":"red","how":"name","hex":"#66302a","light":38,"strength":7.9,"hue":28},
+  {"model":"scout/refrigerant-machine","line":17,"date":"2026-12-24","material":"blue","plain":true,"name":"blue","how":"name","hex":"#27303a","light":30.5,"strength":2.2,"hue":251},
+  {"model":"scout/refrigerant-machine","line":17,"date":"2026-12-24","material":"steel","plain":true,"name":"steel","how":"name","hex":"#55534f","light":44.3,"strength":0.7,"hue":85},
+  {"model":"scout/refrigerant-machine","line":17,"date":"2026-12-24","material":"aluminium","plain":true,"name":"alu","how":"name","hex":"#76746e","light":55.9,"strength":0.9,"hue":92},
+  {"model":"scout/refrigerant-machine","line":18,"date":"2026-12-24","material":"brass","plain":true,"name":"copper","how":"name","hex":"#49372c","light":35.4,"strength":3.2,"hue":53},
+  {"model":"scout/refrigerant-machine","line":18,"date":"2026-12-24","material":"glass","plain":true,"name":"glass","how":"name","hex":"#535b5b","light":46.4,"strength":1,"hue":197},
+  {"model":"scout/resealable-bag","line":94,"date":"2026-12-10","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#70624a","light":50.3,"strength":4,"hue":81},
+  {"model":"scout/resealable-bag","line":95,"date":"2026-12-10","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#70a0c4","light":68.5,"strength":7.4,"hue":242},
+  {"model":"scout/resealable-bag","line":95,"date":"2026-12-10","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#ceb668","light":78,"strength":10.2,"hue":93},
+  {"model":"scout/robot-vacuum","line":184,"date":"2026-12-09","material":"blue","plain":false,"name":"// faded teal stripe","how":"comment","hex":"#74827f","light":59.4,"strength":1.7,"hue":181},
+  {"model":"scout/rolling-pin","line":54,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#aa9473","light":67.8,"strength":5.3,"hue":78},
+  {"model":"scout/rolling-pin","line":55,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#5e7281","light":54.1,"strength":3.3,"hue":241},
+  {"model":"scout/rotary-phone","line":70,"date":"2026-12-07","material":"grime","plain":false,"name":"// grime","how":"comment","hex":"#322218","light":26.9,"strength":3,"hue":53},
+  {"model":"scout/rotary-phone","line":71,"date":"2026-12-07","material":"rust","plain":false,"name":"// rust bloom","how":"comment","hex":"#8c461e","light":47.5,"strength":10.9,"hue":48},
+  {"model":"scout/rubber-scrap","line":145,"date":"2026-12-23","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#50493e","light":40.9,"strength":2,"hue":79},
+  {"model":"scout/sand-pail","line":43,"date":"2026-12-24","material":"red","plain":true,"name":"BRICK","how":"name","hex":"#93604f","light":54,"strength":7.2,"hue":39},
+  {"model":"scout/sand-pail","line":43,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#4f6a7e","light":51.1,"strength":4.5,"hue":241},
+  {"model":"scout/sand-pail","line":43,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#c3bba4","light":79.2,"strength":3.3,"hue":91},
+  {"model":"scout/sand-pail","line":137,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#567082","light":53.1,"strength":4.2,"hue":239},
+  {"model":"scout/sand-pail","line":137,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#beb6a0","light":77.7,"strength":3.2,"hue":90},
+  {"model":"scout/sand-pail","line":138,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#5d3e2b","light":39.4,"strength":5.3,"hue":52},
+  {"model":"scout/sand-pail","line":138,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#493224","light":34,"strength":4.1,"hue":52},
+  {"model":"scout/sand-pail","line":138,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_L","how":"name","hex":"#6a4c37","light":44.4,"strength":5.2,"hue":56},
+  {"model":"scout/sand-pail","line":139,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#605648","light":45.9,"strength":2.6,"hue":76},
+  {"model":"scout/sawhorse","line":156,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#6d6250","light":50.1,"strength":3.1,"hue":80},
+  {"model":"scout/sawhorse","line":156,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#a8a394","light":71.5,"strength":2.2,"hue":92},
+  {"model":"scout/sawhorse","line":157,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#634836","light":42.6,"strength":4.7,"hue":55},
+  {"model":"scout/scanner","line":82,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#a2a49e","light":71.5,"strength":0.9,"hue":122},
+  {"model":"scout/scrap-pipe","line":170,"date":"2026-12-23","material":"galvanised","plain":true,"name":"ZINC","how":"name","hex":"#706e67","light":53.8,"strength":1.1,"hue":94},
+  {"model":"scout/scrap-pipe","line":174,"date":"2026-12-23","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#765337","light":47.3,"strength":6.3,"hue":59},
+  {"model":"scout/screwdriver","line":234,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6c352e","light":39.9,"strength":8,"hue":29},
+  {"model":"scout/screwdriver","line":234,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#85744e","light":56.5,"strength":5.8,"hue":86},
+  {"model":"scout/screwdriver","line":234,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#72706a","light":54.5,"strength":0.9,"hue":92},
+  {"model":"scout/seed-packet","line":49,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#a89c84","light":69.7,"strength":3.7,"hue":85},
+  {"model":"scout/seed-packet","line":50,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#7a4840","light":45.8,"strength":7,"hue":30},
+  {"model":"scout/seed-packet","line":51,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#5a6555","light":49.2,"strength":2.8,"hue":136},
+  {"model":"scout/septic-tank-lid","line":114,"date":"2026-12-09","material":"grime","plain":false,"name":"// dried mud","how":"comment","hex":"#5f4e34","light":43.4,"strength":4.5,"hue":78},
+  {"model":"scout/server-rack","line":288,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#222425","light":25.9,"strength":0.3,"hue":229},
+  {"model":"scout/shampoo-bottle","line":21,"date":"2026-12-08","material":"cream","plain":true,"name":"cream","how":"name","hex":"#e6dfcb","light":90.4,"strength":2.8,"hue":91},
+  {"model":"scout/shape-sorter","line":78,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#9a8d7a","light":65,"strength":3.1,"hue":77},
+  {"model":"scout/shape-sorter","line":79,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#4a5c6d","light":46.6,"strength":3.5,"hue":247},
+  {"model":"scout/shape-sorter","line":79,"date":"2026-12-24","material":"red","plain":true,"name":"BRICK","how":"name","hex":"#804233","light":45.3,"strength":8.9,"hue":35},
+  {"model":"scout/shape-sorter","line":79,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#9a8252","light":61.8,"strength":7.2,"hue":84},
+  {"model":"scout/sharps-container","line":123,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#4a3724","light":35.3,"strength":4.1,"hue":66},
+  {"model":"scout/shop-light","line":63,"date":"2026-12-24","material":"yellow","plain":true,"name":"ochre","how":"name","hex":"#75664a","light":51.7,"strength":4.5,"hue":83},
+  {"model":"scout/shop-light","line":63,"date":"2026-12-24","material":"aluminium","plain":true,"name":"alu","how":"name","hex":"#706e68","light":53.8,"strength":1,"hue":92},
+  {"model":"scout/shop-light","line":63,"date":"2026-12-24","material":"dust","plain":true,"name":"dust","how":"name","hex":"#8e8776","light":62.5,"strength":2.6,"hue":88},
+  {"model":"scout/shop-paper-roll","line":106,"date":"2026-12-24","material":"grime","plain":true,"name":"OIL","how":"name","hex":"#322a21","light":29.1,"strength":2,"hue":70},
+  {"model":"scout/six-pack-carrier","line":34,"date":"2026-12-08","material":"cream","plain":true,"name":"cream","how":"name","hex":"#d9cba6","light":84.4,"strength":5.2,"hue":90},
+  {"model":"scout/six-pack-carrier","line":34,"date":"2026-12-08","material":"red","plain":true,"name":"red","how":"name","hex":"#97402f","light":48.4,"strength":12.1,"hue":33},
+  {"model":"scout/six-pack-carrier","line":34,"date":"2026-12-08","material":"blue","plain":true,"name":"teal","how":"name","hex":"#46706a","light":51.2,"strength":4.8,"hue":184},
+  {"model":"scout/sledgehammer","line":185,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#504e4a","light":42.4,"strength":0.7,"hue":85},
+  {"model":"scout/sledgehammer","line":185,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#664a36","light":43.4,"strength":4.9,"hue":57},
+  {"model":"scout/sledgehammer","line":186,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#706556","light":51.3,"strength":2.7,"hue":76},
+  {"model":"scout/sledgehammer","line":186,"date":"2026-12-24","material":"grime","plain":true,"name":"GREASE","how":"name","hex":"#44392d","light":35.3,"strength":2.5,"hue":69},
+  {"model":"scout/sleeping-mat","line":266,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#565d3d","light":46.3,"strength":5,"hue":118},
+  {"model":"scout/sleeping-mat","line":267,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#433727","light":34.5,"strength":3.1,"hue":74},
+  {"model":"scout/sleeping-mat","line":267,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#807258","light":55.8,"strength":4.2,"hue":83},
+  {"model":"scout/smoldering-embers","line":56,"date":"2026-12-23","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#806448","light":52.4,"strength":5.5,"hue":66},
+  {"model":"scout/soap-box","line":23,"date":"2026-12-08","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#f0e4d2","light":92.4,"strength":2.7,"hue":78},
+  {"model":"scout/socket-set","line":68,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#3f3f3d","light":36.7,"strength":0.3,"hue":107},
+  {"model":"scout/solvent-can","line":62,"date":"2026-12-23","material":"red","plain":true,"name":"RED","how":"name","hex":"#884434","light":46.9,"strength":9.7,"hue":34},
+  {"model":"scout/solvent-can","line":62,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#c1b494","light":77.2,"strength":4.6,"hue":89},
+  {"model":"scout/solvent-can","line":62,"date":"2026-12-23","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#84857e","light":61.4,"strength":1,"hue":113},
+  {"model":"scout/solvent-can","line":63,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#563724","light":36.9,"strength":5.4,"hue":52},
+  {"model":"scout/solvent-can","line":63,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#39271c","light":29.1,"strength":3.3,"hue":52},
+  {"model":"scout/solvent-can","line":63,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#795739","light":48.6,"strength":6.3,"hue":62},
+  {"model":"scout/solvent-can","line":285,"date":"2026-12-23","material":"dust","plain":false,"name":"// settled dust","how":"comment","hex":"#6e6452","light":50.7,"strength":3,"hue":82},
+  {"model":"scout/spatula","line":244,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#7e7f7a","light":59.4,"strength":0.8,"hue":116},
+  {"model":"scout/spatula","line":245,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#582221","light":33.1,"strength":8,"hue":24},
+  {"model":"scout/spice-rack","line":70,"date":"2026-12-24","material":"wood","plain":true,"name":"PINE","how":"name","hex":"#703f2e","light":42.3,"strength":7.4,"hue":40},
+  {"model":"scout/spice-rack","line":72,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#8c8270","light":61,"strength":2.9,"hue":82},
+  {"model":"scout/spice-rack","line":261,"date":"2026-12-24","material":"glass","plain":true,"name":"GLASS","how":"name","hex":"#8c8e7e","light":64,"strength":2.3,"hue":113},
+  {"model":"scout/spinning-top","line":67,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#863e32","light":45.5,"strength":10.2,"hue":31},
+  {"model":"scout/spinning-top","line":67,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#ada48e","light":72,"strength":3.3,"hue":88},
+  {"model":"scout/spinning-top","line":67,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#44586a","light":45.1,"strength":3.9,"hue":246},
+  {"model":"scout/spinning-top","line":68,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#706c65","light":53.3,"strength":1.2,"hue":82},
+  {"model":"scout/spinning-top","line":69,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#684934","light":43.4,"strength":5.3,"hue":55},
+  {"model":"scout/spinning-top","line":69,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#4e382b","light":36.2,"strength":3.8,"hue":52},
+  {"model":"scout/spinning-top","line":69,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_L","how":"name","hex":"#806046","light":51.5,"strength":5.7,"hue":60},
+  {"model":"scout/spinning-top","line":70,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#5c5246","light":44.5,"strength":2.3,"hue":72},
+  {"model":"scout/spinning-top","line":70,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a4a29a","light":71.2,"strength":1.2,"hue":95},
+  {"model":"scout/splitting-maul","line":48,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#5b5955","light":46.5,"strength":0.7,"hue":85},
+  {"model":"scout/splitting-maul","line":196,"date":"2026-12-24","material":"grime","plain":false,"name":"// old hand grease","how":"comment","hex":"#2d1c14","light":24.6,"strength":3.1,"hue":46},
+  {"model":"scout/spoon","line":73,"date":"2026-12-24","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#866c42","light":54.7,"strength":6.7,"hue":79},
+  {"model":"scout/spoon","line":74,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#25201c","light":24.8,"strength":1.1,"hue":61},
+  {"model":"scout/spoon","line":74,"date":"2026-12-24","material":"brass","plain":true,"name":"BRASS","how":"name","hex":"#9c763e","light":59.2,"strength":8.8,"hue":75},
+  {"model":"scout/sprinkler","line":60,"date":"2026-12-24","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#6f6d68","light":53.5,"strength":0.8,"hue":89},
+  {"model":"scout/sprinkler","line":60,"date":"2026-12-24","material":"aluminium","plain":false,"name":"ALU_LO","how":"name","hex":"#66645f","light":50.3,"strength":0.8,"hue":89},
+  {"model":"scout/sprinkler","line":60,"date":"2026-12-24","material":"aluminium","plain":false,"name":"ALU_HI","how":"name","hex":"#777570","light":56.3,"strength":0.8,"hue":89},
+  {"model":"scout/squeegee","line":57,"date":"2026-12-24","material":"brass","plain":true,"name":"BRASS","how":"name","hex":"#98824d","light":61.5,"strength":7.6,"hue":88},
+  {"model":"scout/squeegee","line":57,"date":"2026-12-24","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#262523","light":26.5,"strength":0.4,"hue":85},
+  {"model":"scout/standing-mat","line":121,"date":"2026-12-23","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#42413f","light":37.6,"strength":0.4,"hue":85},
+  {"model":"scout/standing-mat","line":122,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#706759","light":51.8,"strength":2.4,"hue":79},
+  {"model":"scout/standing-mat","line":123,"date":"2026-12-23","material":"grime","plain":true,"name":"GREASE","how":"name","hex":"#2f281e","light":28.1,"strength":2,"hue":77},
+  {"model":"scout/steel-cable","line":127,"date":"2026-12-23","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#60564b","light":45.9,"strength":2.2,"hue":70},
+  {"model":"scout/steel-cable","line":127,"date":"2026-12-23","material":"steel","plain":false,"name":"STEEL_HI","how":"name","hex":"#898074","light":60.4,"strength":2.1,"hue":75},
+  {"model":"scout/steel-cable","line":127,"date":"2026-12-23","material":"grime","plain":true,"name":"GREASE","how":"name","hex":"#1b1713","light":20.8,"strength":1,"hue":67},
+  {"model":"scout/steel-cable","line":128,"date":"2026-12-23","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#583a26","light":37.8,"strength":5.3,"hue":54},
+  {"model":"scout/steel-cable","line":128,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_LIGHT","how":"name","hex":"#7c4f2e","light":47.1,"strength":7.7,"hue":56},
+  {"model":"scout/steel-cable","line":128,"date":"2026-12-23","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#37271d","light":28.9,"strength":3,"hue":53},
+  {"model":"scout/step-trash-can","line":262,"date":"2026-12-10","material":"rubber","plain":false,"name":"// rubber pad","how":"comment","hex":"#282826","light":27.6,"strength":0.4,"hue":107},
+  {"model":"scout/step-trash-can","line":307,"date":"2026-12-10","material":"grime","plain":false,"name":"// loose dirt","how":"comment","hex":"#786446","light":51.5,"strength":5.1,"hue":77},
+  {"model":"scout/stepladder","line":50,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#756959","light":52.7,"strength":2.9,"hue":75},
+  {"model":"scout/stepladder","line":50,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#3e3429","light":33.2,"strength":2.3,"hue":70},
+  {"model":"scout/stepladder","line":51,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#a09881","light":68,"strength":3.4,"hue":91},
+  {"model":"scout/stepladder","line":51,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#4c5f72","light":47.7,"strength":3.9,"hue":249},
+  {"model":"scout/stone-rubble","line":372,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#897a62","light":58.7,"strength":4,"hue":79},
+  {"model":"scout/stovetop-kettle","line":281,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#2b4265","light":37.7,"strength":6.7,"hue":259},
+  {"model":"scout/stovetop-kettle","line":281,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#211f1e","light":24.1,"strength":0.4,"hue":49},
+  {"model":"scout/stovetop-kettle","line":281,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#2c2522","light":27.1,"strength":1.2,"hue":45},
+  {"model":"scout/stovetop-kettle","line":281,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#6e4428","light":42.9,"strength":7.1,"hue":53},
+  {"model":"scout/stovetop-kettle","line":282,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#462b1c","light":31.9,"strength":4.7,"hue":49},
+  {"model":"scout/street-litter-bin","line":60,"date":"2026-12-10","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#80461e","light":45.7,"strength":9.6,"hue":52},
+  {"model":"scout/street-litter-bin","line":60,"date":"2026-12-10","material":"orange","plain":true,"name":"ORANGE","how":"name","hex":"#b06228","light":57.6,"strength":12.3,"hue":54},
+  {"model":"scout/street-litter-bin","line":158,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#2c1e12","light":24.9,"strength":3,"hue":61},
+  {"model":"scout/street-litter-bin","line":224,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#2e2014","light":25.7,"strength":3,"hue":61},
+  {"model":"scout/street-litter-bin","line":258,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#281c12","light":23.8,"strength":2.6,"hue":61},
+  {"model":"scout/street-litter-bin","line":279,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#24180e","light":22.1,"strength":2.6,"hue":61},
+  {"model":"scout/street-litter-bin","line":286,"date":"2026-12-10","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#281a0e","light":23.2,"strength":3.1,"hue":61},
+  {"model":"scout/stripped-wire-tangle","line":96,"date":"2026-12-23","material":"black","plain":true,"name":"black","how":"name","hex":"#383634","light":33.4,"strength":0.4,"hue":68},
+  {"model":"scout/stripped-wire-tangle","line":96,"date":"2026-12-23","material":"red","plain":true,"name":"red","how":"name","hex":"#744235","light":43.6,"strength":7.3,"hue":35},
+  {"model":"scout/stripped-wire-tangle","line":97,"date":"2026-12-23","material":"red","plain":true,"name":"red","how":"name","hex":"#966c5a","light":56.9,"strength":6,"hue":44},
+  {"model":"scout/stripped-wire-tangle","line":98,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#584c3c","light":42.4,"strength":3,"hue":75},
+  {"model":"scout/stripped-wire-tangle","line":98,"date":"2026-12-23","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#567262","light":52.5,"strength":4.1,"hue":160},
+  {"model":"scout/stripped-wire-tangle","line":98,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#988970","light":63.7,"strength":4,"hue":80},
+  {"model":"scout/strut-compressor","line":59,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#4f5749","light":44.5,"strength":2.5,"hue":132},
+  {"model":"scout/strut-compressor","line":59,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6b6963","light":52.1,"strength":1,"hue":92},
+  {"model":"scout/strut-compressor","line":121,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#5a4334","light":40.4,"strength":4,"hue":54},
+  {"model":"scout/strut-compressor","line":121,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#48372c","light":35.2,"strength":3.1,"hue":54},
+  {"model":"scout/strut-compressor","line":121,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_L","how":"name","hex":"#674e3a","light":44.5,"strength":4.6,"hue":60},
+  {"model":"scout/table-knife","line":83,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#8c8f8d","light":64.7,"strength":0.5,"hue":157},
+  {"model":"scout/table-knife","line":83,"date":"2026-12-24","material":"cream","plain":true,"name":"IVORY","how":"name","hex":"#bba980","light":74,"strength":5.9,"hue":87},
+  {"model":"scout/tablecloth","line":314,"date":"2026-12-23","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#aaa088","light":70.8,"strength":3.6,"hue":88},
+  {"model":"scout/tablecloth","line":314,"date":"2026-12-23","material":"red","plain":true,"name":"RED","how":"name","hex":"#6b3b34","light":41,"strength":6.9,"hue":29},
+  {"model":"scout/tablecloth","line":315,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#524432","light":39.6,"strength":3.4,"hue":74},
+  {"model":"scout/tabletop-radio","line":76,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#5a3e2b","light":39.1,"strength":5,"hue":55},
+  {"model":"scout/tabletop-radio","line":76,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#98938a","light":66.5,"strength":1.4,"hue":82},
+  {"model":"scout/tangled-debris","line":376,"date":"2026-12-23","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#52616c","light":48.4,"strength":2.6,"hue":240},
+  {"model":"scout/tape-measure","line":43,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#97834f","light":61.6,"strength":7.5,"hue":89},
+  {"model":"scout/tape-measure","line":43,"date":"2026-12-24","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#3a3937","light":34.5,"strength":0.4,"hue":85},
+  {"model":"scout/tape-measure","line":44,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#3e3020","light":32,"strength":3.3,"hue":70},
+  {"model":"scout/tape-measure","line":44,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#80745e","light":56.4,"strength":3.6,"hue":83},
+  {"model":"scout/tape-measure","line":44,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#5c4230","light":40.3,"strength":4.6,"hue":56},
+  {"model":"scout/teapot","line":181,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#867c6f","light":59.1,"strength":2.3,"hue":75},
+  {"model":"scout/tennis-racket","line":48,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#58322d","light":36.3,"strength":5.6,"hue":28},
+  {"model":"scout/tennis-racket","line":48,"date":"2026-12-25","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#2d2620","light":27.4,"strength":1.5,"hue":63},
+  {"model":"scout/timing-light","line":67,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/timing-light","line":194,"date":"2026-12-24","material":"glass","plain":false,"name":"// bulb glass","how":"comment","hex":"#7d786a","light":57.3,"strength":2.2,"hue":91},
+  {"model":"scout/timing-light","line":195,"date":"2026-12-24","material":"glass","plain":false,"name":"// broken glass edge","how":"comment","hex":"#868e8f","light":64,"strength":0.9,"hue":206},
+  {"model":"scout/timing-light","line":215,"date":"2026-12-24","material":"brass","plain":false,"name":"// torn copper","how":"comment","hex":"#966e4e","light":57.1,"strength":6.8,"hue":59},
+  {"model":"scout/tire-changer","line":73,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6a3731","light":40,"strength":7.4,"hue":28},
+  {"model":"scout/tire-changer","line":74,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#66635d","light":50.1,"strength":1,"hue":85},
+  {"model":"scout/tire-planter","line":67,"date":"2026-12-24","material":"rubber","plain":true,"name":"RUBBER","how":"name","hex":"#383734","light":33.7,"strength":0.5,"hue":92},
+  {"model":"scout/tire-planter","line":67,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#5e5041","light":44.1,"strength":3,"hue":69},
+  {"model":"scout/tissue-box","line":27,"date":"2026-12-08","material":"blue","plain":true,"name":"TEAL","how":"name","hex":"#5f8f96","light":61.8,"strength":5.3,"hue":207},
+  {"model":"scout/tissue-box","line":27,"date":"2026-12-08","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#e9e0c8","light":90.7,"strength":3.3,"hue":90},
+  {"model":"scout/toilet-bowl-cleaner-bottle","line":148,"date":"2026-12-08","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#2e62a8","light":49.7,"strength":12.5,"hue":257},
+  {"model":"scout/toilet-brush","line":221,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#867a65","light":58.5,"strength":3.4,"hue":82},
+  {"model":"scout/toilet-paper-roll","line":26,"date":"2026-12-10","material":"paper","plain":true,"name":"paper","how":"name","hex":"#c4b690","light":77.8,"strength":5.4,"hue":90},
+  {"model":"scout/tomato-cage","line":37,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6f706b","light":54.3,"strength":0.8,"hue":116},
+  {"model":"scout/tomato-cage","line":37,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#604431","light":41.3,"strength":4.9,"hue":55},
+  {"model":"scout/tomato-cage","line":37,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#4e3729","light":35.9,"strength":4,"hue":52},
+  {"model":"scout/tomato-cage","line":37,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#6e543f","light":46.7,"strength":4.7,"hue":60},
+  {"model":"scout/toner-cartridge","line":60,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#2e2e32","light":30.3,"strength":0.7,"hue":286},
+  {"model":"scout/toner-cartridge","line":80,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#96938a","light":66.3,"strength":1.4,"hue":92},
+  {"model":"scout/tongs","line":28,"date":"2026-12-24","material":"grime","plain":true,"name":"GREASE_H","how":"name","hex":"#66482a","light":42.7,"strength":6,"hue":65},
+  {"model":"scout/tongs","line":28,"date":"2026-12-24","material":"grime","plain":true,"name":"GREASE_M","how":"name","hex":"#3e2a1a","light":30.5,"strength":4,"hue":59},
+  {"model":"scout/tongs","line":28,"date":"2026-12-24","material":"grime","plain":false,"name":"GREASE_D","how":"name","hex":"#211912","light":22.1,"strength":1.8,"hue":63},
+  {"model":"scout/torn-cardboard-piece","line":221,"date":"2026-12-23","material":"card","plain":true,"name":"KRAFT","how":"name","hex":"#927656","light":58.5,"strength":5.8,"hue":70},
+  {"model":"scout/toy-car","line":288,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#304536","light":36.8,"strength":3.7,"hue":153},
+  {"model":"scout/toy-car","line":288,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#423c31","light":35.9,"strength":2,"hue":83},
+  {"model":"scout/toy-car","line":288,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#929189","light":65.5,"strength":1.2,"hue":101},
+  {"model":"scout/toy-train","line":10,"date":"2026-12-24","material":"green","plain":true,"name":"green","how":"name","hex":"#596750","light":49.5,"strength":4,"hue":133},
+  {"model":"scout/toy-train","line":10,"date":"2026-12-24","material":"green","plain":false,"name":"greenDk","how":"name","hex":"#404b39","light":39.7,"strength":3.3,"hue":133},
+  {"model":"scout/toy-train","line":10,"date":"2026-12-24","material":"green","plain":false,"name":"greenLt","how":"name","hex":"#6c7962","light":55.9,"strength":3.8,"hue":132},
+  {"model":"scout/toy-train","line":11,"date":"2026-12-24","material":"black","plain":true,"name":"black","how":"name","hex":"#31322f","light":31.5,"strength":0.5,"hue":122},
+  {"model":"scout/toy-train","line":11,"date":"2026-12-24","material":"black","plain":false,"name":"blackDk","how":"name","hex":"#20211f","light":24.6,"strength":0.4,"hue":129},
+  {"model":"scout/toy-train","line":11,"date":"2026-12-24","material":"black","plain":false,"name":"blackLt","how":"name","hex":"#484943","light":40.2,"strength":1,"hue":115},
+  {"model":"scout/toy-train","line":12,"date":"2026-12-24","material":"red","plain":true,"name":"red","how":"name","hex":"#72413a","light":43.3,"strength":7,"hue":29},
+  {"model":"scout/toy-train","line":12,"date":"2026-12-24","material":"red","plain":false,"name":"redDk","how":"name","hex":"#512e2a","light":34.4,"strength":5.2,"hue":27},
+  {"model":"scout/toy-train","line":12,"date":"2026-12-24","material":"red","plain":false,"name":"redLt","how":"name","hex":"#845650","light":50.2,"strength":6.3,"hue":28},
+  {"model":"scout/toy-train","line":13,"date":"2026-12-24","material":"wood","plain":true,"name":"wood","how":"name","hex":"#7b7263","light":55.6,"strength":2.5,"hue":81},
+  {"model":"scout/toy-train","line":13,"date":"2026-12-24","material":"wood","plain":false,"name":"woodDk","how":"name","hex":"#585043","light":43.5,"strength":2.3,"hue":80},
+  {"model":"scout/toy-train","line":14,"date":"2026-12-24","material":"rust","plain":true,"name":"rust","how":"name","hex":"#694a39","light":43.8,"strength":5,"hue":50},
+  {"model":"scout/toy-train","line":14,"date":"2026-12-24","material":"rust","plain":false,"name":"rustDk","how":"name","hex":"#4b352b","light":35.1,"strength":3.6,"hue":45},
+  {"model":"scout/toy-train","line":14,"date":"2026-12-24","material":"steel","plain":true,"name":"steel","how":"name","hex":"#6c6a64","light":52.4,"strength":1,"hue":92},
+  {"model":"scout/toy-train","line":15,"date":"2026-12-24","material":"grime","plain":true,"name":"dirt","how":"name","hex":"#4a4339","light":38.7,"strength":1.9,"hue":77},
+  {"model":"scout/toy-train","line":15,"date":"2026-12-24","material":"dust","plain":true,"name":"dust","how":"name","hex":"#aaa79e","light":72.8,"strength":1.3,"hue":92},
+  {"model":"scout/toy-train","line":15,"date":"2026-12-24","material":"cream","plain":true,"name":"cream","how":"name","hex":"#b4ad98","light":74.8,"strength":3,"hue":92},
+  {"model":"scout/toy-train-track","line":245,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#908574","light":62.2,"strength":2.8,"hue":79},
+  {"model":"scout/toy-train-track","line":245,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#3e372e","light":34.1,"strength":1.8,"hue":74},
+  {"model":"scout/toy-train-track","line":245,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#aeaaa1","light":73.9,"strength":1.4,"hue":87},
+  {"model":"scout/toy-xylophone","line":36,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#a4a19a","light":70.9,"strength":1.1,"hue":87},
+  {"model":"scout/toy-xylophone","line":36,"date":"2026-12-24","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#423a32","light":35.4,"strength":1.8,"hue":67},
+  {"model":"scout/toy-xylophone","line":36,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#706d67","light":53.6,"strength":1,"hue":85},
+  {"model":"scout/toy-xylophone","line":36,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#634835","light":42.6,"strength":4.7,"hue":56},
+  {"model":"scout/toy-xylophone","line":36,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#4a382c","light":35.7,"strength":3.3,"hue":55},
+  {"model":"scout/toy-xylophone","line":37,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#766758","light":52.4,"strength":3,"hue":67},
+  {"model":"scout/toy-xylophone","line":37,"date":"2026-12-24","material":"wood","plain":false,"name":"WOOD_PALE","how":"name","hex":"#918069","light":60.9,"strength":3.9,"hue":75},
+  {"model":"scout/transmission-jack","line":48,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/transmission-jack","line":48,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#3b3a38","light":34.9,"strength":0.4,"hue":85},
+  {"model":"scout/transmission-jack","line":48,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6b6862","light":51.8,"strength":1,"hue":85},
+  {"model":"scout/typewriter","line":60,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#425847","light":43.7,"strength":3.9,"hue":151},
+  {"model":"scout/typewriter","line":61,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#58554c","light":44.9,"strength":1.5,"hue":92},
+  {"model":"scout/typewriter","line":62,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#654934","light":43,"strength":5,"hue":58},
+  {"model":"scout/typewriter","line":63,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_D","how":"name","hex":"#4e3729","light":35.9,"strength":4,"hue":52},
+  {"model":"scout/typewriter","line":64,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#929088","light":65.3,"strength":1.2,"hue":95},
+  {"model":"scout/upright-vacuum","line":119,"date":"2026-12-09","material":"dust","plain":false,"name":"// dust below the split","how":"comment","hex":"#c8c4b8","light":82,"strength":1.7,"hue":92},
+  {"model":"scout/upright-vacuum","line":130,"date":"2026-12-09","material":"dust","plain":false,"name":"// dust","how":"comment","hex":"#7e7a70","light":58,"strength":1.6,"hue":89},
+  {"model":"scout/utility-knife","line":100,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#97834f","light":61.6,"strength":7.5,"hue":89},
+  {"model":"scout/utility-knife","line":100,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#383128","light":31.8,"strength":1.8,"hue":74},
+  {"model":"scout/utility-lighter","line":273,"date":"2026-12-24","material":"red","plain":true,"name":"BRICK","how":"name","hex":"#6f3a33","light":41.4,"strength":7.6,"hue":29},
+  {"model":"scout/utility-lighter","line":290,"date":"2026-12-24","material":"steel","plain":false,"name":"// barrel steel","how":"comment","hex":"#77746d","light":55.9,"strength":1.1,"hue":88},
+  {"model":"scout/vcr","line":81,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#27282a","light":27.7,"strength":0.4,"hue":265},
+  {"model":"scout/vcr","line":81,"date":"2026-12-24","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#444549","light":39.1,"strength":0.7,"hue":275},
+  {"model":"scout/vcr","line":250,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#8a877f","light":62.4,"strength":1.2,"hue":90},
+  {"model":"scout/vegetable-peeler","line":219,"date":"2026-12-24","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#869679","light":65.2,"strength":4.6,"hue":131},
+  {"model":"scout/vegetable-peeler","line":219,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#7e7d78","light":58.9,"strength":0.8,"hue":97},
+  {"model":"scout/vhs-tape","line":78,"date":"2026-12-24","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#2b2b2a","light":28.9,"strength":0.2,"hue":107},
+  {"model":"scout/vhs-tape","line":78,"date":"2026-12-24","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#969288","light":66,"strength":1.5,"hue":89},
+  {"model":"scout/vhs-tape","line":78,"date":"2026-12-24","material":"grime","plain":true,"name":"GRIME","how":"name","hex":"#524a3e","light":41.3,"strength":2.2,"hue":78},
+  {"model":"scout/vhs-tape","line":79,"date":"2026-12-24","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#c4bda8","light":79.8,"strength":3,"hue":92},
+  {"model":"scout/vinyl-record","line":76,"date":"2026-12-24","material":"cream","plain":true,"name":"cream","how":"name","hex":"#c6b8a0","light":78.8,"strength":3.7,"hue":81},
+  {"model":"scout/wash-tub","line":54,"date":"2026-12-24","material":"galvanised","plain":true,"name":"ZINC","how":"name","hex":"#898f8e","light":64.5,"strength":0.7,"hue":185},
+  {"model":"scout/wash-tub","line":55,"date":"2026-12-24","material":"rust","plain":true,"name":"RUST","how":"name","hex":"#704e37","light":45.5,"strength":5.8,"hue":55},
+  {"model":"scout/wash-tub","line":55,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_DARK","how":"name","hex":"#443026","light":32.9,"strength":3.4,"hue":48},
+  {"model":"scout/wash-tub","line":55,"date":"2026-12-24","material":"rust","plain":false,"name":"RUST_PALE","how":"name","hex":"#866c54","light":55,"strength":4.8,"hue":64},
+  {"model":"scout/washer-fluid-jug","line":200,"date":"2026-12-23","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#65563c","light":46.1,"strength":4.4,"hue":81},
+  {"model":"scout/washer-fluid-jug","line":200,"date":"2026-12-23","material":"dust","plain":true,"name":"DUST","how":"name","hex":"#897a5c","light":58.5,"strength":4.7,"hue":84},
+  {"model":"scout/wastebasket","line":220,"date":"2026-12-10","material":"plastic","plain":false,"name":"// stress-whitened plastic","how":"comment","hex":"#bebeba","light":80,"strength":0.6,"hue":107},
+  {"model":"scout/welding-blanket","line":92,"date":"2026-12-24","material":"yellow","plain":true,"name":"OCHRE","how":"name","hex":"#6b5f4b","light":49.1,"strength":3.4,"hue":80},
+  {"model":"scout/wheel-balancer","line":489,"date":"2026-12-24","material":"blue","plain":true,"name":"BLUE","how":"name","hex":"#46515d","light":43,"strength":2.4,"hue":251},
+  {"model":"scout/wheel-balancer","line":489,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6c6a64","light":52.4,"strength":1,"hue":92},
+  {"model":"scout/wheeled-trash-bin","line":239,"date":"2026-12-10","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#362c20","light":30.1,"strength":2.5,"hue":72},
+  {"model":"scout/wheeled-trash-bin","line":405,"date":"2026-12-10","material":"grime","plain":true,"name":"DIRT","how":"name","hex":"#6e5028","light":45.4,"strength":6.9,"hue":72},
+  {"model":"scout/wrench","line":119,"date":"2026-12-24","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#6d6b67","light":52.8,"strength":0.7,"hue":85},
+  {"model":"scout/yo-yo","line":52,"date":"2026-12-24","material":"red","plain":true,"name":"RED","how":"name","hex":"#6c2e28","light":38.6,"strength":9,"hue":28},
+  {"model":"scout/yo-yo","line":54,"date":"2026-12-24","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#746452","light":51.3,"strength":3.4,"hue":70},
+  {"model":"scout/yo-yo","line":55,"date":"2026-12-24","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#a69b80","light":69.2,"strength":4,"hue":88},
+  {"model":"tiers/bicycle","line":58,"date":"2026-12-25","material":"blue","plain":true,"name":"teal","how":"name","hex":"#128f80","light":58.5,"strength":10.2,"hue":182},
+  {"model":"tiers/bicycle","line":58,"date":"2026-12-25","material":"rubber","plain":true,"name":"rubber","how":"name","hex":"#25262a","light":26.9,"strength":0.8,"hue":275},
+  {"model":"tiers/bicycle","line":58,"date":"2026-12-25","material":"steel","plain":true,"name":"steel","how":"name","hex":"#8d9296","light":65.7,"strength":0.8,"hue":242},
+  {"model":"tiers/bicycle","line":58,"date":"2026-12-25","material":"black","plain":true,"name":"black","how":"name","hex":"#1d1e21","light":23.5,"strength":0.6,"hue":271},
+  {"model":"tiers/bicycle","line":58,"date":"2026-12-25","material":"red","plain":true,"name":"red","how":"name","hex":"#d3161c","light":55.2,"strength":21.6,"hue":27},
+  {"model":"tiers/bicycle","line":150,"date":"2026-12-25","material":"blue","plain":true,"name":"teal","how":"name","hex":"#17a190","light":63.8,"strength":11.1,"hue":182},
+  {"model":"tiers/boombox","line":53,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#ae251d","light":49.1,"strength":17.4,"hue":29},
+  {"model":"tiers/boombox","line":53,"date":"2026-12-25","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#1b1c1e","light":22.6,"strength":0.4,"hue":264},
+  {"model":"tiers/boombox","line":126,"date":"2026-12-25","material":"black","plain":true,"name":"black","how":"name","hex":"#17181a","light":20.9,"strength":0.4,"hue":264},
+  {"model":"tiers/boombox","line":126,"date":"2026-12-25","material":"rubber","plain":true,"name":"rubber","how":"name","hex":"#232326","light":25.7,"strength":0.6,"hue":286},
+  {"model":"tiers/bread-knife","line":151,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a4a9ae","light":73.2,"strength":0.9,"hue":248},
+  {"model":"tiers/bread-knife","line":151,"date":"2026-12-25","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#b27c44","light":63,"strength":9.9,"hue":65},
+  {"model":"tiers/cleaver","line":148,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a0a5aa","light":71.9,"strength":0.9,"hue":248},
+  {"model":"tiers/cleaver","line":148,"date":"2026-12-25","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#783e25","light":43.2,"strength":8.9,"hue":43},
+  {"model":"tiers/cleaver","line":148,"date":"2026-12-25","material":"brass","plain":true,"name":"BRASS","how":"name","hex":"#d4a852","light":75.5,"strength":11.6,"hue":82},
+  {"model":"tiers/hunting-knife","line":141,"date":"2026-12-25","material":"brass","plain":true,"name":"BRASS","how":"name","hex":"#c69434","light":69.8,"strength":12.5,"hue":80},
+  {"model":"tiers/hunting-knife","line":141,"date":"2026-12-25","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#acafb0","light":75.2,"strength":0.4,"hue":220},
+  {"model":"tiers/hunting-knife","line":141,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a0a6ac","light":72.2,"strength":1.1,"hue":248},
+  {"model":"tiers/hunting-knife","line":141,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#ba1e1a","light":50.8,"strength":19,"hue":28},
+  {"model":"tiers/hunting-knife","line":141,"date":"2026-12-25","material":"white","plain":true,"name":"WHITE","how":"name","hex":"#e2dccc","light":89.5,"strength":2.2,"hue":90},
+  {"model":"tiers/hunting-knife","line":141,"date":"2026-12-25","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#1e1b19","light":22.5,"strength":0.6,"hue":56},
+  {"model":"tiers/knife-block","line":91,"date":"2026-12-25","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#945e37","light":53.3,"strength":8.9,"hue":55},
+  {"model":"tiers/knife-block","line":91,"date":"2026-12-25","material":"grime","plain":true,"name":"GREASE","how":"name","hex":"#301f15","light":25.8,"strength":3.2,"hue":51},
+  {"model":"tiers/machete","line":136,"date":"2026-12-25","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#90542b","light":50.7,"strength":9.7,"hue":53},
+  {"model":"tiers/machete","line":136,"date":"2026-12-25","material":"aluminium","plain":true,"name":"ALU","how":"name","hex":"#b8baba","light":78.7,"strength":0.2,"hue":197},
+  {"model":"tiers/machete","line":136,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a0a6ab","light":72.2,"strength":1,"hue":243},
+  {"model":"tiers/milk-carton","line":250,"date":"2026-12-25","material":"card","plain":true,"name":"BOARD","how":"name","hex":"#e4dfd3","light":90.4,"strength":1.7,"hue":88},
+  {"model":"tiers/milk-carton","line":250,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#b3161c","light":49.1,"strength":18.8,"hue":27},
+  {"model":"tiers/milk-carton","line":314,"date":"2026-12-25","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#5c4a35","light":42.2,"strength":4.1,"hue":71},
+  {"model":"tiers/paper-cup","line":163,"date":"2026-12-25","material":"paper","plain":true,"name":"PAPER","how":"name","hex":"#ece8df","light":93.2,"strength":1.3,"hue":87},
+  {"model":"tiers/paper-cup","line":163,"date":"2026-12-25","material":"card","plain":true,"name":"KRAFT","how":"name","hex":"#a87e4e","light":62.4,"strength":8.3,"hue":69},
+  {"model":"tiers/paper-cup","line":163,"date":"2026-12-25","material":"card","plain":false,"name":"KRAFT_EDGE","how":"name","hex":"#ccaa7c","light":75.7,"strength":7.3,"hue":75},
+  {"model":"tiers/paper-cup","line":163,"date":"2026-12-25","material":"plastic","plain":true,"name":"PLASTIC","how":"name","hex":"#1a1918","light":21.4,"strength":0.2,"hue":68},
+  {"model":"tiers/paper-cup","line":350,"date":"2026-12-25","material":"grime","plain":true,"name":"MUD","how":"name","hex":"#5c4a35","light":42.2,"strength":4.1,"hue":71},
+  {"model":"tiers/paring-knife","line":151,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a8adb2","light":74.5,"strength":0.9,"hue":248},
+  {"model":"tiers/paring-knife","line":151,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#b21412","light":48.7,"strength":18.9,"hue":28},
+  {"model":"tiers/pocket-knife","line":136,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#be1a18","light":51.3,"strength":19.6,"hue":28},
+  {"model":"tiers/pocket-knife","line":136,"date":"2026-12-25","material":"brass","plain":true,"name":"BRASS","how":"name","hex":"#c4963e","light":70,"strength":11.8,"hue":81},
+  {"model":"tiers/pocket-knife","line":136,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a0a6ac","light":72.2,"strength":1.1,"hue":248},
+  {"model":"tiers/remote-control","line":18,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#d3261c","light":56,"strength":20.8,"hue":29},
+  {"model":"tiers/snap-off-cutter","line":139,"date":"2026-12-25","material":"yellow","plain":true,"name":"YELLOW","how":"name","hex":"#e4ac14","light":77.6,"strength":15.6,"hue":84},
+  {"model":"tiers/snap-off-cutter","line":139,"date":"2026-12-25","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#222224","light":25.3,"strength":0.4,"hue":286},
+  {"model":"tiers/snap-off-cutter","line":139,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a4a9ae","light":73.2,"strength":0.9,"hue":248},
+  {"model":"tiers/steak-knife","line":151,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#a6abb0","light":73.9,"strength":0.9,"hue":248},
+  {"model":"tiers/steak-knife","line":151,"date":"2026-12-25","material":"wood","plain":true,"name":"WOOD","how":"name","hex":"#3c2a23","light":30.4,"strength":3,"hue":42},
+  {"model":"tiers/teddy-bear","line":144,"date":"2026-12-25","material":"cream","plain":true,"name":"CREAM","how":"name","hex":"#eed09c","light":87.1,"strength":7.5,"hue":81},
+  {"model":"tiers/teddy-bear","line":144,"date":"2026-12-25","material":"red","plain":true,"name":"RED","how":"name","hex":"#c82224","light":53.8,"strength":20,"hue":27},
+  {"model":"tiers/teddy-bear","line":264,"date":"2026-12-25","material":"grime","plain":false,"name":"// grime where it sat","how":"comment","hex":"#463223","light":33.6,"strength":3.8,"hue":58},
+  {"model":"tiers/toaster","line":417,"date":"2026-12-25","material":"black","plain":true,"name":"BLACK","how":"name","hex":"#1f1c1b","light":22.9,"strength":0.5,"hue":39},
+  {"model":"tiers/toaster","line":417,"date":"2026-12-25","material":"green","plain":true,"name":"GREEN","how":"name","hex":"#358d84","light":58.8,"strength":8.4,"hue":186},
+  {"model":"tiers/toaster","line":417,"date":"2026-12-25","material":"steel","plain":true,"name":"STEEL","how":"name","hex":"#c9cdca","light":84.4,"strength":0.6,"hue":154}
+ ]
+}

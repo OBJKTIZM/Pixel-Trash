@@ -1,0 +1,90 @@
+{
+ "object": "pocket knife",
+ "folder": "pocket-knife",
+ "made": {
+  "old: By hand": {
+   "triangles": 55,
+   "vertices": 165,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    113,
+    11,
+    83
+   ],
+   "parts": [
+    [
+     "Handle",
+     44
+    ],
+    [
+     "Blade",
+     11
+    ]
+   ]
+  },
+  "old: Generator": {
+   "triangles": 57,
+   "vertices": 171,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    113,
+    11,
+    83
+   ],
+   "parts": [
+    [
+     "blade",
+     13
+    ],
+    [
+     "handle",
+     44
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 57,
+   "vertices": 61,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    113,
+    11,
+    83
+   ],
+   "parts": [
+    [
+     "blade",
+     13
+    ],
+    [
+     "handle",
+     44
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

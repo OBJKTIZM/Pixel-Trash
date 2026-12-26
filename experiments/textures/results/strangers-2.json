@@ -1,0 +1,91 @@
+{
+ "car-tire": {
+  "original": {
+   "plain": 0.463,
+   "slight": 0.408,
+   "covered": 0.129,
+   "strength": 0.9
+  },
+  "kit": {
+   "plain": 0.569,
+   "slight": 0.265,
+   "covered": 0.166,
+   "strength": 0.9
+  },
+  "kit, half age": {
+   "plain": 0.727,
+   "slight": 0.154,
+   "covered": 0.119,
+   "strength": 0.7
+  },
+  "clean kit against clean original": null
+ },
+ "teddy-bear": {
+  "original": {
+   "plain": 0.741,
+   "slight": 0.057,
+   "covered": 0.202,
+   "strength": 9.4
+  },
+  "kit": {
+   "plain": 0.775,
+   "slight": 0.078,
+   "covered": 0.148,
+   "strength": 9.5
+  },
+  "kit, half age": {
+   "plain": 0.853,
+   "slight": 0.028,
+   "covered": 0.119,
+   "strength": 9.8
+  },
+  "clean kit against clean original": {
+   "plain": 1,
+   "slight": 0,
+   "covered": 0,
+   "strength": 10.5
+  }
+ },
+ "wine-bottle": {
+  "original": {
+   "plain": 0.718,
+   "slight": 0.226,
+   "covered": 0.056,
+   "strength": 5.9
+  },
+  "kit": {
+   "plain": 0.557,
+   "slight": 0.304,
+   "covered": 0.139,
+   "strength": 5.6
+  },
+  "kit, half age": {
+   "plain": 0.726,
+   "slight": 0.198,
+   "covered": 0.076,
+   "strength": 5.9
+  },
+  "clean kit against clean original": null
+ },
+ "wood-crate": {
+  "original": {
+   "plain": 0.398,
+   "slight": 0.399,
+   "covered": 0.203,
+   "strength": 1.6
+  },
+  "kit": {
+   "plain": 0.041,
+   "slight": 0.94,
+   "covered": 0.019,
+   "strength": 1.4
+  },
+  "kit, half age": {
+   "plain": 0.494,
+   "slight": 0.501,
+   "covered": 0.005,
+   "strength": 2.4
+  },
+  "clean kit against clean original": null
+ }
+}

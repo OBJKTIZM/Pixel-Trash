@@ -1,0 +1,125 @@
+{
+ "cleaver": {
+  "By hand": {
+   "plain": 0.698,
+   "slight": 0.095,
+   "covered": 0.207,
+   "moved": 0.69
+  },
+  "Generator": {
+   "plain": 0.758,
+   "slight": 0.098,
+   "covered": 0.144,
+   "moved": 0.21
+  },
+  "Kit": {
+   "plain": 0.656,
+   "slight": 0.07,
+   "covered": 0.274,
+   "moved": 0.22
+  }
+ },
+ "machete": {
+  "By hand": {
+   "plain": 0.618,
+   "slight": 0.046,
+   "covered": 0.336,
+   "moved": 0.22
+  },
+  "Generator": {
+   "plain": 0.604,
+   "slight": 0.106,
+   "covered": 0.29,
+   "moved": 0.41
+  },
+  "Kit": {
+   "plain": 0.604,
+   "slight": 0.035,
+   "covered": 0.361,
+   "moved": 0.11
+  }
+ },
+ "paring knife": {
+  "By hand": {
+   "plain": 0.566,
+   "slight": 0.072,
+   "covered": 0.362,
+   "moved": 0.41
+  },
+  "Generator": {
+   "plain": 0.514,
+   "slight": 0.154,
+   "covered": 0.331,
+   "moved": 0.33
+  },
+  "Kit": {
+   "plain": 0.612,
+   "slight": 0.061,
+   "covered": 0.327,
+   "moved": 0.08
+  }
+ },
+ "hunting knife": {
+  "By hand": {
+   "plain": 0.649,
+   "slight": 0.06,
+   "covered": 0.291,
+   "moved": 0.26
+  },
+  "Generator": {
+   "plain": 0.711,
+   "slight": 0.095,
+   "covered": 0.194,
+   "moved": 0.19
+  },
+  "Kit": {
+   "plain": 0.58,
+   "slight": 0.105,
+   "covered": 0.315,
+   "moved": 0.37
+  }
+ },
+ "oil drum": {
+  "Original": {
+   "plain": 0.252,
+   "slight": 0.31,
+   "covered": 0.438,
+   "moved": 2.89,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.636,
+   "slight": 0.029,
+   "covered": 0.334,
+   "moved": 0.25
+  }
+ },
+ "toaster": {
+  "Original": {
+   "plain": 0.928,
+   "slight": 0.02,
+   "covered": 0.052,
+   "moved": 0.07
+  },
+  "Kit": {
+   "plain": 0.952,
+   "slight": 0.014,
+   "covered": 0.034,
+   "moved": 0.01
+  }
+ },
+ "milk carton": {
+  "Original": {
+   "plain": 0.771,
+   "slight": 0.011,
+   "covered": 0.219,
+   "moved": 0.01
+  },
+  "Kit": {
+   "plain": 0.736,
+   "slight": 0.029,
+   "covered": 0.235,
+   "moved": 0.05
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "object": "car tire",
+ "folder": "car-tire",
+ "made": {
+  "old: Original": {
+   "triangles": 1344,
+   "vertices": 784,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "bumpMap 1024x1024"
+   ],
+   "sizeMm": [
+    660,
+    630,
+    230
+   ],
+   "parts": [
+    [
+     "car-tire",
+     1344
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 1344,
+   "vertices": 784,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "bumpMap 1024x1024"
+   ],
+   "sizeMm": [
+    660,
+    630,
+    230
+   ],
+   "parts": [
+    [
+     "car-tire",
+     1344
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

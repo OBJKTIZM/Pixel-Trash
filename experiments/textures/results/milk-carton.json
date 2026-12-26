@@ -1,0 +1,92 @@
+{
+ "object": "milk carton",
+ "folder": "milk-carton",
+ "made": {
+  "old: Original": {
+   "triangles": 18,
+   "vertices": 38,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 2,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 18,
+   "vertices": 38,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 2,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

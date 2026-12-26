@@ -1,0 +1,98 @@
+{
+ "by hand": {
+  "cleaver": {
+   "plain": 0.698,
+   "slight": 0.187,
+   "covered": 0.207,
+   "moved": 0.69
+  },
+  "machete": {
+   "plain": 0.618,
+   "slight": 0.078,
+   "covered": 0.336,
+   "moved": 0.22
+  },
+  "paring-knife": {
+   "plain": 0.566,
+   "slight": 0.149,
+   "covered": 0.362,
+   "moved": 0.41
+  },
+  "hunting-knife": {
+   "plain": 0.649,
+   "slight": 0.104,
+   "covered": 0.291,
+   "moved": 0.26
+  },
+  "average": {
+   "plain": 0.633,
+   "slight": 0.13,
+   "covered": 0.299,
+   "moved": 0.395
+  }
+ },
+ "generator": {
+  "cleaver": {
+   "plain": 0.758,
+   "slight": 0.23,
+   "covered": 0.144,
+   "moved": 0.21
+  },
+  "machete": {
+   "plain": 0.604,
+   "slight": 0.185,
+   "covered": 0.29,
+   "moved": 0.41
+  },
+  "paring-knife": {
+   "plain": 0.514,
+   "slight": 0.273,
+   "covered": 0.331,
+   "moved": 0.33
+  },
+  "hunting-knife": {
+   "plain": 0.711,
+   "slight": 0.176,
+   "covered": 0.194,
+   "moved": 0.19
+  },
+  "average": {
+   "plain": 0.647,
+   "slight": 0.216,
+   "covered": 0.24,
+   "moved": 0.285
+  }
+ },
+ "kit": {
+  "cleaver": {
+   "plain": 0.656,
+   "slight": 0.106,
+   "covered": 0.274,
+   "moved": 0.22
+  },
+  "machete": {
+   "plain": 0.604,
+   "slight": 0.065,
+   "covered": 0.361,
+   "moved": 0.11
+  },
+  "paring-knife": {
+   "plain": 0.612,
+   "slight": 0.104,
+   "covered": 0.327,
+   "moved": 0.08
+  },
+  "hunting-knife": {
+   "plain": 0.58,
+   "slight": 0.181,
+   "covered": 0.315,
+   "moved": 0.37
+  },
+  "average": {
+   "plain": 0.613,
+   "slight": 0.114,
+   "covered": 0.319,
+   "moved": 0.195
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "object": "paring knife",
+ "folder": "paring-knife",
+ "made": {
+  "old: By hand": {
+   "triangles": 46,
+   "vertices": 138,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 256x128"
+   ],
+   "sizeMm": [
+    184,
+    14,
+    23
+   ],
+   "parts": [
+    [
+     "blade",
+     14
+    ],
+    [
+     "handle",
+     32
+    ]
+   ]
+  },
+  "old: Generator": {
+   "triangles": 49,
+   "vertices": 147,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    184,
+    13,
+    23
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 49,
+   "vertices": 61,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    184,
+    13,
+    23
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

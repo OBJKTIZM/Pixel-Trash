@@ -1,0 +1,234 @@
+{
+ "cleaver": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/cleaver/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/cleaver-family/model.js"
+   }
+  ]
+ },
+ "machete": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/machete/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/machete-family/model.js"
+   }
+  ]
+ },
+ "paring knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/paring-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/paring-knife-family/model.js"
+   }
+  ]
+ },
+ "hunting knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/hunting-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/hunting-knife-family/model.js"
+   }
+  ]
+ },
+ "oil drum": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/spec-weight/bare/oil-drum/model.js"
+   }
+  ]
+ },
+ "toaster": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/tiers/toaster/model.js"
+   }
+  ]
+ },
+ "milk carton": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/tiers/milk-carton/model.js"
+   }
+  ]
+ },
+ "plastic knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/plastic-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/plastic-knife/model.js"
+   }
+  ]
+ },
+ "table knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/table-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/table-knife/model.js"
+   }
+  ]
+ },
+ "kitchen knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/kitchen-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/kitchen-knife/model.js"
+   }
+  ]
+ },
+ "putty knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/putty-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/putty-knife/model.js"
+   }
+  ]
+ },
+ "utility knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/utility-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/utility-knife/model.js"
+   }
+  ]
+ },
+ "bread knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/bread-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/bread-knife-family/model.js"
+   }
+  ]
+ },
+ "steak knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/steak-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/steak-knife-family/model.js"
+   }
+  ]
+ },
+ "pocket knife": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/pocket-knife/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/pocket-knife-family/model.js"
+   }
+  ]
+ },
+ "snap-off cutter": {
+  "class": "small",
+  "old": [
+   {
+    "name": "By hand",
+    "module": "/experiments/tiers/snap-off-cutter/model.js"
+   },
+   {
+    "name": "Generator",
+    "module": "/experiments/tiers/snap-off-cutter-family/model.js"
+   }
+  ]
+ },
+ "car tire": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/spec-weight/bare/car-tire/model.js"
+   }
+  ]
+ },
+ "teddy bear": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/tiers/teddy-bear/model.js"
+   }
+  ]
+ },
+ "wine bottle": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/scout/wine-bottle/model.js"
+   }
+  ]
+ },
+ "wood crate": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Original",
+    "module": "/experiments/scout/wood-crate/model.js"
+   }
+  ]
+ }
+}

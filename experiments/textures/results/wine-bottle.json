@@ -1,0 +1,57 @@
+{
+ "object": "wine bottle",
+ "folder": "wine-bottle",
+ "made": {
+  "old: Original": {
+   "triangles": 432,
+   "vertices": 494,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    75,
+    300,
+    75
+   ],
+   "parts": [
+    [
+     "bottle",
+     432
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 432,
+   "vertices": 388,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    75,
+    300,
+    75
+   ],
+   "parts": [
+    [
+     "bottle",
+     432
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

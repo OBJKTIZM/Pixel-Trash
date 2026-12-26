@@ -1,0 +1,86 @@
+{
+ "object": "table knife",
+ "folder": "table-knife",
+ "made": {
+  "old: Scout": {
+   "triangles": 130,
+   "vertices": 390,
+   "meshes": 1,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    235,
+    11,
+    22
+   ],
+   "parts": [
+    [
+     "knife",
+     130
+    ]
+   ]
+  },
+  "old: Generator": {
+   "triangles": 49,
+   "vertices": 147,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    235,
+    11,
+    22
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 49,
+   "vertices": 61,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    235,
+    11,
+    22
+   ],
+   "parts": [
+    [
+     "blade",
+     17
+    ],
+    [
+     "handle",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

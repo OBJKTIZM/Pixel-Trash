@@ -1,0 +1,310 @@
+{
+ "cleaver": {
+  "By hand": {
+   "plain": 0.698,
+   "slight": 0.095,
+   "covered": 0.207,
+   "moved": 0.69
+  },
+  "Generator": {
+   "plain": 0.758,
+   "slight": 0.098,
+   "covered": 0.144,
+   "moved": 0.21
+  },
+  "Kit": {
+   "plain": 0.616,
+   "slight": 0.082,
+   "covered": 0.302,
+   "moved": 0.23
+  }
+ },
+ "machete": {
+  "By hand": {
+   "plain": 0.618,
+   "slight": 0.046,
+   "covered": 0.336,
+   "moved": 0.22
+  },
+  "Generator": {
+   "plain": 0.604,
+   "slight": 0.106,
+   "covered": 0.29,
+   "moved": 0.41
+  },
+  "Kit": {
+   "plain": 0.494,
+   "slight": 0.142,
+   "covered": 0.364,
+   "moved": 0.5
+  }
+ },
+ "paring knife": {
+  "By hand": {
+   "plain": 0.566,
+   "slight": 0.072,
+   "covered": 0.362,
+   "moved": 0.41
+  },
+  "Generator": {
+   "plain": 0.514,
+   "slight": 0.154,
+   "covered": 0.331,
+   "moved": 0.33
+  },
+  "Kit": {
+   "plain": 0.577,
+   "slight": 0.1,
+   "covered": 0.323,
+   "moved": 0.08
+  }
+ },
+ "hunting knife": {
+  "By hand": {
+   "plain": 0.649,
+   "slight": 0.06,
+   "covered": 0.291,
+   "moved": 0.26
+  },
+  "Generator": {
+   "plain": 0.711,
+   "slight": 0.095,
+   "covered": 0.194,
+   "moved": 0.19
+  },
+  "Kit": {
+   "plain": 0.562,
+   "slight": 0.141,
+   "covered": 0.297,
+   "moved": 0.53
+  }
+ },
+ "plastic knife": {
+  "Scout": {
+   "plain": 0.12,
+   "slight": 0.149,
+   "covered": 0.731,
+   "moved": 1.25,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.591,
+   "slight": 0.115,
+   "covered": 0.294,
+   "moved": 0.53
+  },
+  "Kit": {
+   "plain": 0.632,
+   "slight": 0.075,
+   "covered": 0.293,
+   "moved": 0.65
+  }
+ },
+ "table knife": {
+  "Scout": {
+   "plain": 0.001,
+   "slight": 0.138,
+   "covered": 0.861,
+   "moved": 2.4,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.59,
+   "slight": 0.079,
+   "covered": 0.331,
+   "moved": 0.44
+  },
+  "Kit": {
+   "plain": 0.634,
+   "slight": 0.028,
+   "covered": 0.338,
+   "moved": 0.13
+  }
+ },
+ "kitchen knife": {
+  "Scout": {
+   "plain": 0.009,
+   "slight": 0.066,
+   "covered": 0.925,
+   "moved": 0.52,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.859,
+   "slight": 0.044,
+   "covered": 0.097,
+   "moved": 0.09
+  },
+  "Kit": {
+   "plain": 0.581,
+   "slight": 0.119,
+   "covered": 0.3,
+   "moved": 0.26
+  }
+ },
+ "putty knife": {
+  "Scout": {
+   "plain": 0.032,
+   "slight": 0.047,
+   "covered": 0.921,
+   "moved": 2.9,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.707,
+   "slight": 0.086,
+   "covered": 0.206,
+   "moved": 0.11
+  },
+  "Kit": {
+   "plain": 0.563,
+   "slight": 0.14,
+   "covered": 0.296,
+   "moved": 0.33
+  }
+ },
+ "utility knife": {
+  "Scout": {
+   "plain": 0.019,
+   "slight": 0.023,
+   "covered": 0.958,
+   "moved": 1.44,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Generator": {
+   "plain": 0.802,
+   "slight": 0.046,
+   "covered": 0.152,
+   "moved": 0.12
+  },
+  "Kit": {
+   "plain": 0.704,
+   "slight": 0.06,
+   "covered": 0.236,
+   "moved": 0.47
+  }
+ },
+ "bread knife": {
+  "By hand": {
+   "plain": 0.709,
+   "slight": 0.068,
+   "covered": 0.223,
+   "moved": 0.07
+  },
+  "Generator": {
+   "plain": 0.747,
+   "slight": 0.063,
+   "covered": 0.19,
+   "moved": 0.09
+  },
+  "Kit": {
+   "plain": 0.734,
+   "slight": 0.078,
+   "covered": 0.188,
+   "moved": 0.27
+  }
+ },
+ "steak knife": {
+  "By hand": {
+   "plain": 0.554,
+   "slight": 0.053,
+   "covered": 0.393,
+   "moved": 0.06
+  },
+  "Generator": {
+   "plain": 0.565,
+   "slight": 0.1,
+   "covered": 0.335,
+   "moved": 0.29
+  },
+  "Kit": {
+   "plain": 0.598,
+   "slight": 0.035,
+   "covered": 0.367,
+   "moved": 0.08
+  }
+ },
+ "pocket knife": {
+  "By hand": {
+   "plain": 0.65,
+   "slight": 0.076,
+   "covered": 0.274,
+   "moved": 0.17
+  },
+  "Generator": {
+   "plain": 0.694,
+   "slight": 0.071,
+   "covered": 0.236,
+   "moved": 0.16
+  },
+  "Kit": {
+   "plain": 0.571,
+   "slight": 0.058,
+   "covered": 0.371,
+   "moved": 0.2
+  }
+ },
+ "snap-off cutter": {
+  "By hand": {
+   "plain": 0.72,
+   "slight": 0.051,
+   "covered": 0.228,
+   "moved": 0.25
+  },
+  "Generator": {
+   "plain": 0.665,
+   "slight": 0.102,
+   "covered": 0.234,
+   "moved": 0.21
+  },
+  "Kit": {
+   "plain": 0.561,
+   "slight": 0.143,
+   "covered": 0.296,
+   "moved": 0.04
+  }
+ },
+ "oil drum": {
+  "Original": {
+   "plain": 0.252,
+   "slight": 0.31,
+   "covered": 0.438,
+   "moved": 2.89,
+   "against": "the kit's clean one: this model can't be built clean"
+  },
+  "Kit": {
+   "plain": 0.372,
+   "slight": 0.287,
+   "covered": 0.341,
+   "moved": 1.09
+  }
+ },
+ "toaster": {
+  "Original": {
+   "plain": 0.928,
+   "slight": 0.02,
+   "covered": 0.052,
+   "moved": 0.07
+  },
+  "Kit": {
+   "plain": 0.867,
+   "slight": 0.103,
+   "covered": 0.03,
+   "moved": 0.15
+  }
+ },
+ "milk carton": {
+  "Original": {
+   "plain": 0.771,
+   "slight": 0.011,
+   "covered": 0.219,
+   "moved": 0.01
+  },
+  "Kit": {
+   "plain": 0.648,
+   "slight": 0.124,
+   "covered": 0.227,
+   "moved": 0.56
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "object": "oil drum",
+ "folder": "oil-drum",
+ "made": {
+  "old: Original": {
+   "triangles": 1404,
+   "vertices": 956,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    608,
+    878,
+    612
+   ],
+   "parts": [
+    [
+     "oil-drum",
+     1404
+    ]
+   ]
+  },
+  "lowest": {
+   "triangles": 1404,
+   "vertices": 905,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    608,
+    878,
+    612
+   ],
+   "parts": [
+    [
+     "oil-drum",
+     1404
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 271,
+    "by": {
+     "oil-drum": 271
+    }
+   }
+  }
+ },
+ "errors": []
+}
